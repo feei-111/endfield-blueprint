@@ -17,7 +17,7 @@ export function lookup(term='') {
   const same=items.filter(it=>Object.values(it).some(s=>s.toLowerCase()===q));
   return same.length?same:items.filter(it=>Object.values(it).some(s=>s.toLowerCase().includes(q)));
 }
-function itemId(key) {
+export function itemId(key) {
   requireThat(typeof key === 'string' && key.trim(), '请提供物品名或 ID');
   const match=items.filter(it=>Object.values(it).some(s=>s.toLowerCase()===key.trim().toLowerCase()));
   requireThat(match.length===1, '物品未唯一匹配 '+key+'，请用 find 查找完整名称或 ID。'+lookup(key).slice(0,6).map(x=>x.name+' '+x.id).join('、'));

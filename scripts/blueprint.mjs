@@ -16,7 +16,9 @@ node blueprint.mjs plan spec.json
 node blueprint.mjs make spec.json 输出目录
 node blueprint.mjs make 物品名 每分钟产量 输出目录
 node blueprint.mjs refine 已有成果目录 新输出目录 [追加轮数]
-node blueprint.mjs check 成果目录`;
+node blueprint.mjs check 成果目录
+node blueprint.mjs edit 会话.json [操作.json | JSON | -]
+node blueprint.mjs share 成果目录 [回读文件]`;
 
 function brief(stats,game,dir) {
   return {directory:resolve(dir),base:stats.base,size:stats.size,powerKW:stats.powerKW,targets:stats.targets,
@@ -61,14 +63,28 @@ function loadResult(dir) {
   return {...replay,saved,b:decode(saved)};
 }
 async function refine(dir,out,rounds) {
-  const {spec,context,saved,b,seed,nextStart,changes}=loadResult(dir);
+  const result=loadResult(dir);
+  if(result.design||Object.keys(result.context.locks??{}).length){
+    const {refineDesign}=await import('./design.mjs');
+    return print(await refineDesign(dir,out,rounds));
+  }
+  const {spec,context,saved,b,seed,nextStart,changes}=result;
   const [width,height]=context.size;
   const attemptCount=rounds===undefined?spec.attempts:Number(rounds);
   await make({...spec,mode:'compact',start:nextStart??spec.start??0,attempts:attemptCount},out,
     {method:'previous',context,saved,seed,changes,outline:{width,height},count:b.entityOrder.length});
 }
 async function check(dir) {
-  const {spec,context,b}=loadResult(dir);
+  const {spec,context,b,design}=loadResult(dir);
+  if(design){
+    const {open,validate}=await import('./design-state.mjs');
+    const {measure,noRegression}=await import('./design-analysis.mjs');
+    const s=open({source:dir});
+    validate(s);
+    const result=await measure(s);
+    requireThat(result.pass,'编辑图的约束或仿真复验失败');
+    if(s.baseline){const error=noRegression(s.baseline,result);requireThat(!error,error);}
+  }
   const p=prepare(spec);
   const {stats,game}=await verifyAll(b,p,context);
   const file=join(dir,'game.akeblueprint.json');
@@ -79,7 +95,15 @@ async function check(dir) {
 
 const [command,...args]=process.argv.slice(2);
 try {
-  if(command==='find') {
+  if(command==='edit'){
+    const {edit}=await import('./design.mjs');
+    print(await edit(...args));
+  }else if(command==='share'){
+    const {share}=await import('./design-share.mjs');
+    const {open}=await import('./design-state.mjs');
+    const {b}=open({source:args[0]});
+    print(share(b,{readback:args[1]}));
+  }else if(command==='find') {
     const matches=lookup(args.join(' '));
     if(matches.length===1) {
       const {id}=matches[0];
@@ -102,6 +126,8 @@ try {
   else if(!command || command==='--help') console.log(usage);
   else throw new Error(usage);
 } catch(e) {
-  console.error(process.env.END_FIELD_DEBUG?e.stack:e.message); process.exitCode=1;
+  if(['edit','share'].includes(command))print({ok:false,index:e.index,op:e.op,id:e.id,error:e.message,committed:false});
+  if(process.env.END_FIELD_DEBUG||!['edit','share'].includes(command))console.error(process.env.END_FIELD_DEBUG?e.stack:e.message);
+  process.exitCode=1;
 }
 

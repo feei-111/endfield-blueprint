@@ -1,4 +1,4 @@
 interface:
   display_name: "终末地基建蓝图"
-  short_description: "按目标产量生成明日方舟终末地基建蓝图，并用工业规划仿真器验证"
+  short_description: "生成、编辑和压缩终末地基建蓝图，定位物流瓶颈并用仿真验证产量"
   default_prompt: "使用 $endfield-blueprint 设计一条每分钟产出 30 个紫晶零件的产线，生成可导入的蓝图并验证。"

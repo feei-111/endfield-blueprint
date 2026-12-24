@@ -20,7 +20,7 @@ skill = [
         "SKILL.md", "LICENSE", "THIRD-PARTY.txt", "package.json", "package-lock.json",
         "requirements.txt", "agents/openai.yaml", "references/usage.md",
         "references/four-ovens.json", "references/industrial-planner.patch",
-        "scripts/cpsat.py",
+        "scripts/cpsat.py", "references/editor.md", "references/sharing.md", "references/bottle-design.json",
     )
 ]
 skill.extend((root / "scripts").glob("*.mjs"))

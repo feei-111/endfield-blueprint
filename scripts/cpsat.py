@@ -36,12 +36,22 @@ def solve(job):
             xs.append(ix)
             ys.append(iy)
         coords.append((x, y, r, right, bottom))
+        if "fixed" in node:
+            for var, val in zip((x, y, r), node["fixed"]):
+                m.add(var == val)
+        if "region" in node:
+            left, top, rw, rh = node["region"]
+            m.add(x >= left)
+            m.add(y >= top)
+            m.add(right <= left + rw)
+            m.add(bottom <= top + rh)
         if node["warehouse"]:
             m.add(r == 0)
             m.add(y == 0)
             sources.append(x)
         if node.get("range"):
-            m.add(r == 0)
+            if "fixed" not in node:
+                m.add(r == 0)
             rect = node["range"]
             posts.append((x + rect["x"], y + rect["y"], rect["width"], rect["height"]))
         if "hint" in node:
@@ -69,7 +79,7 @@ def solve(job):
                 for expr in (x < px + pw, y < py + ph, right > px, bottom > py):
                     m.add(expr).only_enforce_if(used)
             m.add_bool_or(covers)
-    for a, b in zip(posts, posts[1:]):
+    for a, b in ([] if job.get("editing") else zip(posts, posts[1:])):
         m.add(a[0] <= b[0])
     if gas := job.get("gas"):
         sx, sy = coords[gas["index"]][:2]

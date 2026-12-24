@@ -24,6 +24,10 @@ const result = await build({
     export {resolvePlacementValidations} from "@/editor/placement-validation";
     export {createEditorStateReadWrite} from "@/editor/state-impl";
     export {createWorkspaceState} from "@/domain/document/workspace-state";
+    export {createFactorioDenseBlueprintEngine} from "@/simulation/factorio-dense/blueprint-engine";
+    export {resolveDeviceOperatingStatus} from "@/simulation/projection";
+    export {resolveEntityRangeGridRect} from "@/shared/geometry/entity-range";
+    export {findDirectPortConnections} from "@/shared/port-connections";
     export {executeFactorioDenseBlueprint} from "@/simulation/factorio-dense/blueprint-execution";
     export {resolveEntityGridRect,collectPoweredEntityIds} from "@/shared/geometry/power-range";
     export {getPlannerPorts,itemLogisticsKind,transportCapacity} from "@/blueprint-planner/geometry";

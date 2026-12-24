@@ -1,0 +1,347 @@
+{
+  "settings": {
+    "warmup": 180,
+    "observe": 300,
+    "ticks": 2,
+    "powerMode": "infinite",
+    "cycleSkip": false
+  },
+  "parts": [
+    {
+      "size": [
+        6,
+        8
+      ],
+      "area": 48,
+      "utilization": 0.7708,
+      "powerKW": 30,
+      "actual": 30,
+      "inputs": {
+        "item_quartz_sand": 30
+      },
+      "lines": 3,
+      "windows": [
+        38,
+        37,
+        38,
+        37
+      ],
+      "efficiency": {
+        "work": 1,
+        "idle": 0,
+        "blocked": 0
+      },
+      "pass": true
+    },
+    {
+      "size": [
+        3,
+        14
+      ],
+      "area": 42,
+      "utilization": 0.9048,
+      "powerKW": 30,
+      "actual": 30,
+      "inputs": {
+        "item_quartz_sand": 30
+      },
+      "lines": 4,
+      "windows": [
+        38,
+        37,
+        38,
+        37
+      ],
+      "efficiency": {
+        "work": 1,
+        "idle": 0,
+        "blocked": 0
+      },
+      "pass": true
+    }
+  ],
+  "repair": [
+    {
+      "size": [
+        6,
+        8
+      ],
+      "area": 48,
+      "utilization": 0.7708,
+      "powerKW": 30,
+      "actual": 0,
+      "inputs": {
+        "item_quartz_sand": 0
+      },
+      "lines": 3,
+      "windows": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "efficiency": {
+        "work": 0,
+        "idle": 1,
+        "blocked": 0
+      },
+      "pass": false
+    },
+    {
+      "size": [
+        6,
+        8
+      ],
+      "area": 48,
+      "utilization": 0.7917,
+      "powerKW": 30,
+      "actual": 30,
+      "inputs": {
+        "item_quartz_sand": 30
+      },
+      "lines": 4,
+      "windows": [
+        38,
+        37,
+        38,
+        37
+      ],
+      "efficiency": {
+        "work": 1,
+        "idle": 0,
+        "blocked": 0
+      },
+      "pass": true
+    }
+  ],
+  "bottles": [
+    {
+      "size": [
+        6,
+        15
+      ],
+      "area": 90,
+      "utilization": 0.6,
+      "powerKW": 25,
+      "actual": 30,
+      "inputs": {
+        "item_iron_ore": 60
+      },
+      "lines": 8,
+      "windows": [
+        38,
+        37,
+        38,
+        37
+      ],
+      "efficiency": {
+        "work": 1,
+        "idle": 0,
+        "blocked": 0
+      },
+      "pass": true
+    },
+    {
+      "size": [
+        6,
+        13
+      ],
+      "area": 78,
+      "utilization": 0.6538,
+      "powerKW": 25,
+      "actual": 30,
+      "inputs": {
+        "item_iron_ore": 60
+      },
+      "lines": 5,
+      "windows": [
+        38,
+        37,
+        38,
+        37
+      ],
+      "efficiency": {
+        "work": 1,
+        "idle": 0,
+        "blocked": 0
+      },
+      "pass": true
+    },
+    {
+      "size": [
+        6,
+        10
+      ],
+      "area": 60,
+      "utilization": 0.8667,
+      "powerKW": 25,
+      "actual": 30,
+      "inputs": {
+        "item_iron_ore": 60
+      },
+      "lines": 6,
+      "windows": [
+        38,
+        37,
+        38,
+        37
+      ],
+      "efficiency": {
+        "work": 1,
+        "idle": 0,
+        "blocked": 0
+      },
+      "pass": true
+    }
+  ],
+  "share": {
+    "verifiedInClient": false,
+    "issued": false,
+    "akeGeometry": true,
+    "akeSimulation": true,
+    "catalog": {
+      "checked": 4,
+      "unchangedMatches": 1,
+      "newDesignMatches": 0
+    }
+  },
+  "external": {
+    "size": [
+      29,
+      15
+    ],
+    "area": 435,
+    "utilization": 0.931,
+    "powerKW": 280,
+    "actual": 120,
+    "inputs": {
+      "item_gas_inert": 30,
+      "item_liquid_water": 180
+    },
+    "lines": 146,
+    "windows": [
+      1800,
+      1800,
+      1800,
+      1800
+    ],
+    "efficiency": {
+      "work": 1,
+      "idle": 0,
+      "blocked": 0
+    },
+    "pass": true
+  },
+  "akeRestored": {
+    "before": [
+      {
+        "itemId": "item_xiranite_powder",
+        "name": "息壤",
+        "perMinute": 120,
+        "theoretical": 120,
+        "actual": 0,
+        "amount": 0,
+        "attainment": 0,
+        "windows": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "beforeConditions": {
+      "warmup": 450,
+      "observe": 120,
+      "ticks": 2,
+      "powerMode": "infinite",
+      "cycleSkip": false
+    },
+    "after": [
+      {
+        "itemId": "item_xiranite_powder",
+        "name": "息壤",
+        "perMinute": 120,
+        "theoretical": 120,
+        "actual": 120,
+        "amount": 7200,
+        "attainment": 1,
+        "windows": [
+          1800,
+          1800,
+          1800,
+          1800
+        ]
+      }
+    ],
+    "afterConditions": {
+      "warmup": 450,
+      "observe": 3600,
+      "ticks": 2,
+      "powerMode": "infinite",
+      "cycleSkip": false
+    },
+    "inputs": {
+      "item_gas_inert": 6,
+      "item_liquid_water": 180
+    },
+    "powerKW": 280,
+    "exchange": {
+      "format": "akeblueprint/1",
+      "issueCodes": [
+        "SLOT_LINK_UNSUPPORTED",
+        "UNLINKED_DARK_PIPE",
+        "SLOT_IGNORE_STOCK_UNSUPPORTED",
+        "SLOT_INITIAL_STOCK_UNSUPPORTED"
+      ],
+      "geometry": true,
+      "simulated": false,
+      "reason": "仿真未通过 completed 息壤 0/120 ",
+      "supplement": {
+        "patches": [
+          {
+            "entityId": "game-node:2",
+            "storageGroupId": "item_input_buffer",
+            "slotId": "input_item_slot_1",
+            "itemType": "item_plant_grass_1",
+            "count": 50,
+            "ignoreStock": false
+          },
+          {
+            "entityId": "game-node:27",
+            "storageGroupId": "item_input_buffer",
+            "slotId": "input_item_slot_1",
+            "itemType": "item_plant_grass_1",
+            "count": 50,
+            "ignoreStock": false
+          },
+          {
+            "entityId": "game-node:1",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_gas_inert",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "game-node:29",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_liquid_water",
+            "count": 1,
+            "ignoreStock": true
+          }
+        ],
+        "passed": true,
+        "targets": [
+          {
+            "itemId": "item_xiranite_powder",
+            "name": "息壤",
+            "perMinute": 120,
+            "actual": 120
+          }
+        ]
+      }
+    }
+  }
+}

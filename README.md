@@ -1,6 +1,6 @@
 # Endfield Blueprint · 终末地基建蓝图生成器
 
-[English](README_EN.md) · [让 AI 安装](#让-ai-自动安装) · [手动安装](#手动安装) · [调用示例](#调用-skill) · [示例蓝图](examples) · [参数与验收](references/usage.md) · [算法与测试](docs/architecture.md) · [MIT](LICENSE)
+[v1.1.0 更新说明](docs/releases/v1.1.0.md) · [AI 蓝图编辑器](references/editor.md) · [English](README_EN.md) · [让 AI 安装](#让-ai-自动安装) · [手动安装](#手动安装) · [调用示例](#调用-skill) · [示例蓝图](examples) · [参数与验收](references/usage.md) · [算法与测试](docs/architecture.md) · [MIT](LICENSE)
 
 给出产物、每分钟产量和场地限制，工具会计算配方、摆放设备、连接传送带和管道，再用 IndustrialPlanner 的仿真引擎测量实际产量。可以直接运行命令行，也可以让支持 [SKILL.md](SKILL.md) 和本地命令执行的 AI 助手完成规划。
 
@@ -86,6 +86,31 @@ $endfield-blueprint 在武陵用 4 台天有洪炉生产息壤，每分钟 120 �
 $endfield-blueprint 把 output/parts 里的产线再优化 4 轮，保留原来的约束和原图。
 结果放到 output/parts-compact，复测后比较两版的占地、功耗和产量。
 ```
+
+## 让 AI 直接改图
+
+可以让 AI 读取已有原生图、AKE 文件或项目成果目录。编辑器保存设备锁和逻辑线路编号，每次修改后可查询局部、重接线路、查看端口流量、复测并比较多个方案。
+
+```text
+$endfield-blueprint 打开 output/parts，先实测产量，锁住仓库取货口。
+检查空地和绕路，预览需要移动的设备，再重布线。保留原产量、功耗上限和原料边界。
+比较改造前后的占地和入仓量，把通过验证的最小方案放到 output/improved。
+```
+
+以下操作从空图搭建蓝铁瓶产线，并对同一组设备继续优化。文件与目录名需尚未占用。
+
+```sh
+node scripts/blueprint.mjs edit design.json references/bottle-design.json
+node scripts/blueprint.mjs edit design.json '{"op":"save","path":"before.json"}'
+node scripts/blueprint.mjs edit design.json '{"op":"optimize","rounds":4}'
+node scripts/blueprint.mjs edit design.json '{"op":"compare","sources":["before.json"]}'
+node scripts/blueprint.mjs edit design.json '{"op":"export","dir":"output/improved"}'
+node scripts/blueprint.mjs check output/improved
+```
+
+[编辑器操作表](references/editor.md) · [分享码与 AKE 核对](references/sharing.md) · [真实蓝图改造数据](benchmarks/editor.json)
+
+实测蓝铁瓶从 90 格经局部搜索压到 78 格，再用可选 CP-SAT 压到 60 格。三版均为 25 kW，蓝铁矿 60/min，蓝铁瓶 30/min。缺少 OR-Tools 时仍可手动编辑、自动布线和局部搜索。
 
 ## 命令行生成第一张蓝图
 

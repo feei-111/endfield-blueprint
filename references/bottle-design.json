@@ -1,0 +1,17 @@
+[
+ {"op":"new","spec":{"targets":{"蓝铁瓶":30},"onlyInputs":["蓝铁矿"],"maxSize":[9,16],"exactCounts":{"精炼炉":2,"塑形机":1,"供电桩":1}}},
+ {"op":"add","id":"ore-A","type":"unloader_1","item":"蓝铁矿","x":0,"y":0},
+ {"op":"add","id":"ore-B","type":"unloader_1","item":"蓝铁矿","x":3,"y":0},
+ {"op":"add","id":"furnace-A","type":"furnance_1","recipe":"r_furnace_iron_nugget_from_iron_ore_basic","x":0,"y":2},
+ {"op":"add","id":"furnace-B","type":"furnance_1","recipe":"r_furnace_iron_nugget_from_iron_ore_basic","x":3,"y":2},
+ {"op":"add","id":"shape","type":"shaper_1","recipe":"r_shaper_iron_bottle_from_iron_nugget_basic","x":1,"y":7},
+ {"op":"add","id":"storage","type":"storager_1","x":1,"y":12},
+ {"op":"add","id":"pole","type":"power_diffuser_1","x":4,"y":7},
+ {"op":"connect","id":"feed-A","from":"ore-A","to":"furnace-A"},
+ {"op":"connect","id":"feed-B","from":"ore-B","to":"furnace-B"},
+ {"op":"connect","id":"ingot-A","from":"furnace-A","to":"shape"},
+ {"op":"connect","id":"ingot-B","from":"furnace-B","to":"shape"},
+ {"op":"connect","id":"out","from":"shape","to":"storage"},
+ {"op":"lock","ids":["ore-A","ore-B"]},
+ {"op":"simulate"}
+]

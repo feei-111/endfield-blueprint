@@ -1,6 +1,7 @@
 import * as E from './engine.mjs';
 import {availableParallelism} from 'node:os';
 import {Worker} from 'node:worker_threads';
+import {isDeepStrictEqual} from 'node:util';
 import {registry as r, definition, label, rect, flow, round, itemName, requireThat,checkCounts} from './planning.mjs';
 
 export function decode(text) {
@@ -73,6 +74,8 @@ export function inspect(b,p,ctx) {
   requireThat(b.baseId===p.base.id,'蓝图基地与输入不一致');
   const entities=Object.values(b.entities);
   checkCounts(p.expected,entities);
+  for(const [id,pinned] of Object.entries(ctx.locks??{}))
+    requireThat(isDeepStrictEqual(pinned,b.entities[id]),'锁定设备已变化 '+id);
   if(p.request.options.warehousePortPlacement==='full-side'){
     requireThat(entities.some(e=>e.definitionId==='unloader_1'||e.definitionId==='loader_1'),
       '要求存取口占满一边，但图中没有仓库存取口');
@@ -164,7 +167,7 @@ async function simulateInspected(b,p,ctx,physical) {
 }
 
 const sameSlot=(a,b)=>a.entityId===b.entityId && a.storageGroupId===b.storageGroupId && a.slotId===b.slotId;
-function preload(b) {
+export function preload(b) {
   const slots=[];
   for (const e of Object.values(b.entities)) {
     definition(e).storageSlotGroups.forEach((g,i)=>g.slots.forEach((s,j)=>{
@@ -191,7 +194,7 @@ function supplyPatches(b,ctx) {
 }
 
 // 交换格式重建了 ID。按设备、格位和旋转一一匹配，仅重命名引用以复用同一组测点。
-function restoreIds(source,d) {
+export function restoreIds(source,d) {
   const key=e=>[e.definitionId,e.position.x,e.position.y,e.rotation].join(',');
   const originals=new Map(Object.values(source.entities).map(e=>[key(e),e.id]));
   const ids=new Map();
@@ -244,6 +247,9 @@ async function readback(b,p,ctx,capacity,alongsideNative) {
     requireThat(E.parseBlueprintTransferText(text,r),'网页无法回读交换文件');
     const decoded=restoreIds(b,E.convertGameBlueprint(JSON.parse(text),r,{baseId:b.baseId}));
     summary.geometry=true;
+    // Geometry was checked against every original ID above. Configuration loss
+    // belongs in the exchange audit and must not turn into a false lock error.
+    if(ctx.locks)ctx={...ctx,locks:undefined};
     const patches=supplyPatches(b,ctx);
     let supplemented;
     if(patches.length){

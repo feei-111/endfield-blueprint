@@ -17,7 +17,7 @@ const junction=e=>r.queries.isBeltFamily(e.definitionId)||r.queries.isPipeFamily
 
 // 普通直线、转弯和桥拆成路径；有设置的物流器件、分汇流、阀门作为独立节点。
 // 拒绝孤线或外部连接不明的图，不能为压缩面积默默去掉一条支路。
-export function extractNetwork(b){
+export function extractNetwork(b,{partial=false}={}){
   const machines=[],routes=[],ends=new Map(),pieces=new Map(),used=new Set(),original=new Map();
   for(const e of Object.values(b.entities)){
     const {definitionId:id,position:{x,y}}=e;
@@ -43,18 +43,18 @@ export function extractNetwork(b){
       const key=at(kind,x,y),p=pieces.get(key);
       if(!p||(!p.bridge&&p.d!==d))break;
       const lane=key+'/'+(d%2);
-      if(used.has(lane))return;
+      if(used.has(lane)){if(partial)break;return;}
       used.add(lane);
       const z=p.bridge?d:p.z;
       path.push({x,y,d,z});
       x+=[0,1,0,-1][z]; y+=[-1,0,1,0][z]; d=z;
     }
     const end=ends.get(channel(kind,{x,y},d));
-    if(!end){if(path.length)return;continue;}
+    if(!end){if(path.length&&!partial)return;continue;}
     if(!path.length&&!junction(e)&&!junction(end.e))continue;
     routes.push({kind,from:e.id,to:end.e.id,source,target:end.port,path});
   }
-  for(const key of pieces.keys())if(!used.has(key+'/0')&&!used.has(key+'/1'))return;
+  if(!partial)for(const key of pieces.keys())if(!used.has(key+'/0')&&!used.has(key+'/1'))return;
   return {machines,routes,original};
 }
 
@@ -92,7 +92,7 @@ function project(route,a,c,cut,b){
   if(result.length&&cell.x+ex===x&&cell.y+ey===y&&d===(edges.indexOf(edge)^2))return result;
 }
 
-function arrange(network,b,placed,size,variant,cut){
+export function arrange(network,b,placed,size,variant,cut){
   const [width,height]=size;
   const grid=new Router(size,placed);
   const machines=new Map(placed.map(e=>[e.id,e])),pending=[];
@@ -110,7 +110,7 @@ function arrange(network,b,placed,size,variant,cut){
   };
   for(const route of network.routes){
     const {from,to,kind}=route;
-    const path=project(route,machines.get(from),machines.get(to),cut,b);
+    const path=!route.force&&project(route,machines.get(from),machines.get(to),cut,b);
     if(!path||path.some(({x,y,d,z})=>x<0||x>=width||y<0||y>=height||!free(grid.at(x,y),d,z,kind))){
       pending.push(route);continue;
     }
@@ -124,7 +124,17 @@ function arrange(network,b,placed,size,variant,cut){
   pending.sort((a,b)=>(a.path.length-b.path.length)*(variant%2?1:-1));
   for(const route of pending){
     const {from,to,source,target,kind}=route,a=machines.get(from),c=machines.get(to);
-    const out=endpoint(grid,a,'output',source),into=endpoint(grid,c,'input',target);
+    const select=(e,dir,port,strict)=>{
+      if(!strict&&port)return endpoint(grid,e,dir,port);
+      const list=grid.get(e.id,dir,kind);
+      const points=ports(e,dir).filter(q=>q.kind===kind);
+      return list.filter((_,i)=>{
+        const q=points[i];
+        if(port)return q.groupIndex===port.groupIndex&&q.portIndex===port.portIndex;
+        return e.config['portGroups['+q.groupIndex+'].ports['+q.portIndex+'].acceptRule']?.base?.kind!=='none';
+      });
+    };
+    const out=select(a,'output',source,route.strict),into=select(c,'input',target,route.strict);
     if((junction(a)||junction(c))&&out.some(s=>into.some(t=>t.cell===s.cell-grid.delta[s.dir]&&t.dir===s.dir)))continue;
     const other=kind==='pipe'?'belt':'pipe';
     // 两个独立层共用有向寻路内核。管桥不能与传送带或设备同格。
@@ -140,6 +150,8 @@ function arrange(network,b,placed,size,variant,cut){
 
 function rebuild(p,best,network,placed,size,variant,cut){
   const {b,context}=best;
+  if(context.locks && placed.some(e=>Object.hasOwn(context.locks,e.id)&&
+    (!same(e.position,b.entities[e.id].position)||e.rotation!==b.entities[e.id].rotation)))return;
   if(context.connections.length||context.run.scene.externalEntities.some(e=>!bus(e)))return;
   if(size.some((v,i)=>!Number.isInteger(v)||v<1||v>p.size[i]))return;
   const [w,h]=size;
@@ -202,7 +214,7 @@ const transform=(e,axis,offset)=>({...e,position:{...e.position,[axis]:e.positio
 const overlap=(a,b)=>a.x<b.x+b.width&&b.x<a.x+a.width&&a.y<b.y+b.height&&b.y<a.y+a.height;
 
 // 选择横纵切口。切口两边保持相对位置，只拆出横跨切口的设备及与它们相关的路径。
-function *cuts(network,size,variant){
+function *cuts(network,size,variant,locks={}){
   const options=[],[width,height]=size;
   const shapes=network.machines.map(e=>({e,t:rect(e)}));
   for(const axis of ['x','y']){
@@ -215,6 +227,7 @@ function *cuts(network,size,variant){
         for(const {e,t} of shapes){
           if(loose.length>3)break;
           if(t[axis]+t[edge]<=cut)fixed.push(e);
+          else if(Object.hasOwn(locks,e.id))break;
           else if(t[axis]>=cut+gap)fixed.push(transform(e,axis,gap));
           else if(station(e))break;
           else loose.push(e);
@@ -266,7 +279,7 @@ export function lns(p,best,{variant=0,deadline=Infinity,limit=450}={}){
   if(!network||ctx.connections.length||ctx.run.scene.externalEntities.some(e=>!bus(e)))return;
   let tries=0,choice;
   const seen=new Set();
-  for(const cut of cuts(network,ctx.size,variant)){
+  for(const cut of cuts(network,ctx.size,variant,ctx.locks)){
     if(Date.now()>=deadline)return choice;
     if(choice&&cut.loss<=choice.localInfo.savedCells)continue;
     let budget=0;

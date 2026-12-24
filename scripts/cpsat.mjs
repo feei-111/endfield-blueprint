@@ -143,7 +143,7 @@ function network(p,best,variant){
   return {job,a,byproducts,flip};
 }
 
-function solve(job,python){
+export function solve(job,python=process.env.ENDFIELD_PYTHON||'python3'){
   return new Promise(resolveResult=>{
     const env={...process.env,OPENBLAS_NUM_THREADS:'1',OMP_NUM_THREADS:'1',
       PYTHONPATH:[packages,process.env.PYTHONPATH].filter(Boolean).join(delimiter)};

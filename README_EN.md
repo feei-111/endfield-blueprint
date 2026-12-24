@@ -1,6 +1,6 @@
 # Endfield Blueprint
 
-[简体中文](README.md) · [AI installation](#ask-your-ai-assistant-to-install-it) · [Manual installation](#install-manually) · [Usage](#use-the-skill) · [Examples](examples) · [MIT](LICENSE)
+[v1.1.0 release notes (中文)](docs/releases/v1.1.0.md) · [Blueprint editor](#edit-an-existing-blueprint-or-start-with-an-empty-grid) · [简体中文](README.md) · [AI installation](#ask-your-ai-assistant-to-install-it) · [Manual installation](#install-manually) · [Usage](#use-the-skill) · [Examples](examples) · [MIT](LICENSE)
 
 Plan production lines for *Arknights: Endfield*. Set the target rates, footprint and machine counts. The planner selects recipes, places buildings, routes belts and pipes, and measures throughput in the IndustrialPlanner simulator. Run the CLI directly or use an AI client that reads local skills and executes commands.
 
@@ -88,6 +88,21 @@ $endfield-blueprint Optimize output/parts for four more rounds with the same con
 Keep the original intact and save the result in output/parts-compact.
 Recheck it and compare footprint, power and throughput.
 ```
+
+## Edit an existing blueprint or start with an empty grid
+
+The JSON editor keeps stable device and route IDs, locks, pending connections and measurements between calls. It can import standalone native JSON and AKE, then check production using an explicit specification. A saved session preserves editing state. Export a verified directory for the simulator.
+
+```sh
+node scripts/blueprint.mjs edit design.json references/bottle-design.json
+node scripts/blueprint.mjs edit design.json '{"op":"save","path":"before.json"}'
+node scripts/blueprint.mjs edit design.json '{"op":"optimize","rounds":4}'
+node scripts/blueprint.mjs edit design.json '{"op":"compare","sources":["before.json"]}'
+node scripts/blueprint.mjs edit design.json '{"op":"export","dir":"output/improved"}'
+node scripts/blueprint.mjs check output/improved
+```
+
+[Editor commands in Chinese](references/editor.md) · [Measured results](benchmarks/editor.json) · [Exchange and client verification](references/sharing.md)
 
 ## Run the CLI offline
 
