@@ -1,0 +1,1105 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "base": "武陵",
+    "targets": {
+      "息壤": 120
+    },
+    "external": [
+      "惰气"
+    ],
+    "onlyInputs": [
+      "清水",
+      "惰气"
+    ],
+    "exactCounts": {
+      "天有洪炉": 4,
+      "单口暗管": 1,
+      "双口暗管": 1,
+      "单口暗管入口": 0,
+      "双口暗管入口": 0
+    },
+    "maxSize": [
+      28,
+      15
+    ],
+    "observe": 3600
+  },
+  "variant": 44,
+  "outline": {
+    "width": 28,
+    "height": 15
+  },
+  "search": {
+    "mode": "auto",
+    "workers": 0,
+    "attempts": 0,
+    "evaluations": 0,
+    "refinements": 0,
+    "simulations": 1,
+    "gpu": {
+      "mode": "auto",
+      "batches": 0,
+      "evaluations": 0,
+      "wideAttempts": 0
+    },
+    "moduleLayouts": 45,
+    "firstLayoutMs": 10,
+    "firstVerifiedMs": 373,
+    "lns": {
+      "attempts": 0,
+      "candidates": 0
+    },
+    "cpu": {
+      "limit": 16,
+      "initial": 8,
+      "peak": 0,
+      "refills": 0,
+      "completed": 0,
+      "changes": [],
+      "busyMs": 0,
+      "elapsedMs": 0
+    },
+    "nextStart": 0,
+    "method": "paired-ovens",
+    "searchMs": 373,
+    "verifiedExportMs": 389
+  },
+  "base": "武陵协议核心区",
+  "size": [
+    28,
+    15
+  ],
+  "powerKW": 280,
+  "counts": {
+    "天有洪炉": 4,
+    "精炼炉": 2,
+    "采种机": 2,
+    "种植机": 2,
+    "协议储存箱": 2,
+    "供电桩": 2,
+    "气体散布机": 1,
+    "暗管出口": 1,
+    "多口暗管出口": 1,
+    "逆时针转角带": 11,
+    "直线传送带": 26,
+    "顺时针转角带": 11,
+    "桥接器": 6,
+    "顺时针转角管": 13,
+    "直线管道": 61,
+    "管道准入口": 1,
+    "逆时针转角管": 11,
+    "管道桥接器": 2,
+    "管道分流器": 4
+  },
+  "targets": [
+    {
+      "itemId": "item_xiranite_powder",
+      "name": "息壤",
+      "perMinute": 120,
+      "actual": 120
+    }
+  ],
+  "inputs": [
+    {
+      "itemId": "item_gas_inert",
+      "name": "惰气",
+      "perMinute": 6,
+      "actual": 6
+    },
+    {
+      "itemId": "item_liquid_water",
+      "name": "清水",
+      "perMinute": 180,
+      "actual": 180
+    }
+  ],
+  "ports": [
+    {
+      "id": "boundary:gas0",
+      "entityId": "gas0",
+      "role": "supply",
+      "itemId": "item_gas_inert",
+      "name": "惰气",
+      "perMinute": 6,
+      "actual": 6,
+      "x": 0,
+      "y": 11
+    },
+    {
+      "id": "boundary:water0",
+      "entityId": "water0",
+      "role": "supply",
+      "itemId": "item_liquid_water",
+      "name": "清水",
+      "perMinute": 180,
+      "actual": 180,
+      "x": 23,
+      "y": 12
+    },
+    {
+      "id": "boundary:box0",
+      "entityId": "box0",
+      "role": "product",
+      "itemId": "item_xiranite_powder",
+      "name": "息壤",
+      "perMinute": 60,
+      "actual": 60,
+      "x": 3,
+      "y": 12
+    },
+    {
+      "id": "boundary:box1",
+      "entityId": "box1",
+      "role": "product",
+      "itemId": "item_xiranite_powder",
+      "name": "息壤",
+      "perMinute": 60,
+      "actual": 60,
+      "x": 20,
+      "y": 12
+    }
+  ],
+  "streams": [
+    {
+      "entityId": "gas0",
+      "port": "out_e_1",
+      "name": "惰气",
+      "perMinute": 6,
+      "windowAmounts": [
+        90,
+        90,
+        90,
+        90
+      ]
+    },
+    {
+      "entityId": "water0",
+      "port": "out_e_1",
+      "name": "清水",
+      "perMinute": 90,
+      "windowAmounts": [
+        1350,
+        1350,
+        1350,
+        1350
+      ]
+    },
+    {
+      "entityId": "water0",
+      "port": "out_e_2",
+      "name": "清水",
+      "perMinute": 90,
+      "windowAmounts": [
+        1350,
+        1350,
+        1350,
+        1350
+      ]
+    }
+  ],
+  "startup": [
+    {
+      "entityId": "seed0",
+      "storageGroupId": "item_input_buffer",
+      "slotId": "input_item_slot_1",
+      "itemType": "item_plant_grass_1",
+      "count": 50,
+      "ignoreStock": false,
+      "x": 1,
+      "y": 0,
+      "device": "采种机",
+      "name": "锦草"
+    },
+    {
+      "entityId": "seed1",
+      "storageGroupId": "item_input_buffer",
+      "slotId": "input_item_slot_1",
+      "itemType": "item_plant_grass_1",
+      "count": 50,
+      "ignoreStock": false,
+      "x": 22,
+      "y": 0,
+      "device": "采种机",
+      "name": "锦草"
+    }
+  ],
+  "connections": [],
+  "bus": "存取线：无需接入，协议储存箱自动入仓",
+  "engine": "factorio-dense",
+  "ticksPerSecond": 2,
+  "warmup": 450,
+  "observed": 3600,
+  "cycleSkip": {
+    "skippedTicks": 7000,
+    "periodTicks": 20,
+    "checks": 45
+  },
+  "powerMode": "infinite",
+  "diagnostics": [],
+  "deviceStatuses": [
+    {
+      "entityId": "oven0",
+      "status": "normal"
+    },
+    {
+      "entityId": "oven1",
+      "status": "normal"
+    },
+    {
+      "entityId": "furnace0",
+      "status": "normal"
+    },
+    {
+      "entityId": "seed0",
+      "status": "normal"
+    },
+    {
+      "entityId": "plant0",
+      "status": "normal"
+    },
+    {
+      "entityId": "box0",
+      "status": "normal"
+    },
+    {
+      "entityId": "post0",
+      "status": "normal"
+    },
+    {
+      "entityId": "oven2",
+      "status": "normal"
+    },
+    {
+      "entityId": "oven3",
+      "status": "normal"
+    },
+    {
+      "entityId": "furnace1",
+      "status": "normal"
+    },
+    {
+      "entityId": "seed1",
+      "status": "normal"
+    },
+    {
+      "entityId": "plant1",
+      "status": "normal"
+    },
+    {
+      "entityId": "box1",
+      "status": "normal"
+    },
+    {
+      "entityId": "post1",
+      "status": "normal"
+    },
+    {
+      "entityId": "diffuser0",
+      "status": "normal"
+    },
+    {
+      "entityId": "gas0",
+      "status": "idle"
+    },
+    {
+      "entityId": "water0",
+      "status": "idle"
+    },
+    {
+      "entityId": "belt37",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt38",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt39",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt50",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt51",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt52",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt67",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt82",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt97",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt112",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt127",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt142",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt151",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt157",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt158",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt171",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt172",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt178",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt181",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt187",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt188",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt201",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt202",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt208",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt217",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt218",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt219",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt223",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt227",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt231",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt232",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt238",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt247",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt262",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt277",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt283",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt287",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt291",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt292",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt307",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt322",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt337",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt352",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt367",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt380",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt381",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt382",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt397",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt410",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt457",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt458",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt459",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt469",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt470",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe38",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe39",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe40",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe41",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe42",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe43",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe44",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe45",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe46",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe47",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe48",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe49",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe50",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe51",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe68",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe74",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe75",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe81",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe98",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe104",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe105",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe111",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe128",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe134",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe135",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe141",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe158",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe164",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe171",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe188",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe194",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe195",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe201",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe202",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe203",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe204",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe205",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe206",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe207",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe208",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe217",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe218",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe238",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe247",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe268",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe277",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe298",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe307",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe328",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe332",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe333",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe334",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe335",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe336",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe337",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe358",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe364",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe365",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe366",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe367",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe368",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe374",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe380",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe381",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe382",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe383",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe384",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe385",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe387",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe388",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe397",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe398",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe404",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe410",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe427",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe428",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe434",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe440",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe457",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe458",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe459",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe460",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe461",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe462",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe463",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe464",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe465",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe466",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe467",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe468",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe469",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe470",
+      "status": "normal"
+    }
+  ],
+  "probes": [
+    {
+      "id": "item_xiranite_powder",
+      "amount": 7200,
+      "perMinute": 120
+    },
+    {
+      "id": "boundary:gas0",
+      "amount": 360,
+      "perMinute": 6
+    },
+    {
+      "id": "boundary:water0",
+      "amount": 10800,
+      "perMinute": 180
+    },
+    {
+      "id": "boundary:box0",
+      "amount": 3600,
+      "perMinute": 60
+    },
+    {
+      "id": "stash-submit:box0",
+      "amount": 0,
+      "perMinute": 0
+    },
+    {
+      "id": "boundary:box1",
+      "amount": 3600,
+      "perMinute": 60
+    },
+    {
+      "id": "stash-submit:box1",
+      "amount": 0,
+      "perMinute": 0
+    },
+    {
+      "id": "oven:oven0",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "oven:oven1",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "oven:oven2",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "oven:oven3",
+      "amount": 1800,
+      "perMinute": 30
+    }
+  ],
+  "exchange": {
+    "format": "akeblueprint/1",
+    "issueCodes": [
+      "BLUEPRINT_DESCRIPTION_UNSUPPORTED",
+      "SLOT_LINK_UNSUPPORTED",
+      "UNLINKED_DARK_PIPE",
+      "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "SLOT_IGNORE_STOCK_UNSUPPORTED"
+    ],
+    "geometry": true,
+    "simulated": false,
+    "reason": "仿真未通过 completed 息壤 0/120 ",
+    "supplement": {
+      "patches": [
+        {
+          "entityId": "seed0",
+          "storageGroupId": "item_input_buffer",
+          "slotId": "input_item_slot_1",
+          "itemType": "item_plant_grass_1",
+          "count": 50,
+          "ignoreStock": false
+        },
+        {
+          "entityId": "seed1",
+          "storageGroupId": "item_input_buffer",
+          "slotId": "input_item_slot_1",
+          "itemType": "item_plant_grass_1",
+          "count": 50,
+          "ignoreStock": false
+        },
+        {
+          "entityId": "gas0",
+          "storageGroupId": "unloader_buffer",
+          "slotId": "slot_1",
+          "itemType": "item_gas_inert",
+          "count": 1,
+          "ignoreStock": true
+        },
+        {
+          "entityId": "water0",
+          "storageGroupId": "unloader_buffer",
+          "slotId": "slot_1",
+          "itemType": "item_liquid_water",
+          "count": 1,
+          "ignoreStock": true
+        }
+      ],
+      "passed": true,
+      "targets": [
+        {
+          "itemId": "item_xiranite_powder",
+          "name": "息壤",
+          "perMinute": 120,
+          "actual": 120
+        }
+      ]
+    }
+  },
+  "issues": [
+    {
+      "code": "BLUEPRINT_DESCRIPTION_UNSUPPORTED",
+      "severity": "warning",
+      "path": "description",
+      "message": "游戏蓝图不支持保存蓝图说明文本，导出后将丢失说明内容。"
+    },
+    {
+      "code": "SLOT_LINK_UNSUPPORTED",
+      "severity": "warning",
+      "linkId": "supply-gas0",
+      "entityId": "gas0",
+      "position": {
+        "x": 0,
+        "y": 11
+      },
+      "path": "slotLinks",
+      "message": "设备 udpipe_unloader_1 的仓库选料链接无法写入游戏蓝图，导出后将丢失该链接。"
+    },
+    {
+      "code": "SLOT_LINK_UNSUPPORTED",
+      "severity": "warning",
+      "linkId": "supply-water0",
+      "entityId": "water0",
+      "position": {
+        "x": 23,
+        "y": 12
+      },
+      "path": "slotLinks",
+      "message": "设备 udpipe_unloader_2 的仓库选料链接无法写入游戏蓝图，导出后将丢失该链接。"
+    },
+    {
+      "code": "UNLINKED_DARK_PIPE",
+      "severity": "warning",
+      "entityId": "gas0",
+      "position": {
+        "x": 0,
+        "y": 11
+      },
+      "message": "该暗管未与图内另一端配对，导出后将不包含暗管配对引用。"
+    },
+    {
+      "code": "UNLINKED_DARK_PIPE",
+      "severity": "warning",
+      "entityId": "water0",
+      "position": {
+        "x": 23,
+        "y": 12
+      },
+      "message": "该暗管未与图内另一端配对，导出后将不包含暗管配对引用。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "seed0",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "seed1",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 22,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "gas0",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 0,
+        "y": 11
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "water0",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 23,
+        "y": 12
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    }
+  ]
+}

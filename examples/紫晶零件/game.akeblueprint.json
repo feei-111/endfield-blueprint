@@ -1,0 +1,198 @@
+{
+  "format": "akeblueprint/1",
+  "blueprint_name": "紫晶零件 30/min",
+  "blue_print_data": {
+    "name": "紫晶零件 30/min",
+    "bp_size": {
+      "x_len": 3,
+      "z_len": 14
+    },
+    "nodes": [
+      {
+        "template_id": "unloader_1",
+        "node_id": 1,
+        "transform": {
+          "position": {
+            "x": 0,
+            "z": 13
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 1.5,
+              "z": 13.5
+            },
+            "rotation": {}
+          }
+        },
+        "coms": [
+          {
+            "com_type": 6,
+            "com_pos": 15,
+            "selector": {
+              "selected_item_id": "item_quartz_sand"
+            }
+          }
+        ],
+        "product_icon": "item_quartz_sand"
+      },
+      {
+        "template_id": "furnance_1",
+        "node_id": 2,
+        "transform": {
+          "position": {
+            "x": 0,
+            "z": 9
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 1.5,
+              "z": 10.5
+            },
+            "rotation": {}
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "component_mc_1",
+        "node_id": 3,
+        "transform": {
+          "position": {
+            "x": 0,
+            "z": 5
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 1.5,
+              "z": 6.5
+            },
+            "rotation": {}
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "storager_1",
+        "node_id": 4,
+        "transform": {
+          "position": {
+            "x": 0,
+            "z": 0
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 1.5,
+              "z": 1.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "power_diffuser_1",
+        "node_id": 5,
+        "transform": {
+          "position": {
+            "x": 1,
+            "z": 3
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 2,
+              "z": 4
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 6,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 0,
+              "z": 8
+            },
+            {
+              "x": 0,
+              "z": 8
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 7,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 0,
+              "z": 4
+            },
+            {
+              "x": 0,
+              "z": 3
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 8,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 1,
+              "z": 12
+            },
+            {
+              "x": 1,
+              "z": 12
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "share_code": ""
+}

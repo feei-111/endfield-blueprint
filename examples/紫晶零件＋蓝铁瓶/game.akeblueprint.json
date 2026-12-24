@@ -1,0 +1,380 @@
+{
+  "format": "akeblueprint/1",
+  "blueprint_name": "紫晶零件 30/min + 蓝铁瓶 15/min",
+  "blue_print_data": {
+    "name": "紫晶零件 30/min + 蓝铁瓶 15/min",
+    "bp_size": {
+      "x_len": 14,
+      "z_len": 6
+    },
+    "nodes": [
+      {
+        "template_id": "unloader_1",
+        "node_id": 1,
+        "transform": {
+          "position": {
+            "x": 0,
+            "z": 5
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 1.5,
+              "z": 5.5
+            },
+            "rotation": {}
+          }
+        },
+        "coms": [
+          {
+            "com_type": 6,
+            "com_pos": 15,
+            "selector": {
+              "selected_item_id": "item_iron_ore"
+            }
+          }
+        ],
+        "product_icon": "item_iron_ore"
+      },
+      {
+        "template_id": "furnance_1",
+        "node_id": 2,
+        "transform": {
+          "position": {
+            "x": 0,
+            "z": 1
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 1.5,
+              "z": 2.5
+            },
+            "rotation": {}
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "unloader_1",
+        "node_id": 3,
+        "transform": {
+          "position": {
+            "x": 3,
+            "z": 5
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 4.5,
+              "z": 5.5
+            },
+            "rotation": {}
+          }
+        },
+        "coms": [
+          {
+            "com_type": 6,
+            "com_pos": 15,
+            "selector": {
+              "selected_item_id": "item_quartz_sand"
+            }
+          }
+        ],
+        "product_icon": "item_quartz_sand"
+      },
+      {
+        "template_id": "shaper_1",
+        "node_id": 4,
+        "transform": {
+          "position": {
+            "x": 5,
+            "z": 0
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 4.5,
+              "z": 1.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "furnance_1",
+        "node_id": 5,
+        "transform": {
+          "position": {
+            "x": 8,
+            "z": 3
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 7.5,
+              "z": 4.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "power_diffuser_1",
+        "node_id": 6,
+        "transform": {
+          "position": {
+            "x": 6,
+            "z": 1
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 7,
+              "z": 2
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "storager_1",
+        "node_id": 7,
+        "transform": {
+          "position": {
+            "x": 10,
+            "z": 0
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 9.5,
+              "z": 1.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        }
+      },
+      {
+        "template_id": "component_mc_1",
+        "node_id": 8,
+        "transform": {
+          "position": {
+            "x": 12,
+            "z": 3
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 11.5,
+              "z": 4.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "storager_1",
+        "node_id": 9,
+        "transform": {
+          "position": {
+            "x": 11,
+            "z": 0
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 12.5,
+              "z": 1.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 10,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 1,
+              "z": 4
+            },
+            {
+              "x": 1,
+              "z": 4
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 11,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 2,
+              "z": 0
+            },
+            {
+              "x": 2,
+              "z": 0
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 12,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 4,
+              "z": 4
+            },
+            {
+              "x": 5,
+              "z": 4
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 13,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 6,
+              "z": 0
+            },
+            {
+              "x": 7,
+              "z": 0
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 14,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 9,
+              "z": 5
+            },
+            {
+              "x": 9,
+              "z": 5
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 15,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 13,
+              "z": 3
+            },
+            {
+              "x": 13,
+              "z": 3
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "share_code": ""
+}

@@ -1,0 +1,107 @@
+#!/usr/bin/env node
+import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {registry,revision,lookup,bases,prepare,requireThat,label,flow} from './planning.mjs';
+import {verifyAll,decode,exchange} from './verify.mjs';
+import {render} from './layout.mjs';
+import {search} from './search.mjs';
+import {balanceBranches} from './branch.mjs';
+import {libraryFor} from './library.mjs';
+
+const read=file=>JSON.parse(readFileSync(file,'utf8'));
+const print=o=>console.log(JSON.stringify(o,null,2));
+const usage=`node blueprint.mjs find [物品关键词]
+node blueprint.mjs bases
+node blueprint.mjs plan spec.json
+node blueprint.mjs make spec.json 输出目录
+node blueprint.mjs make 物品名 每分钟产量 输出目录
+node blueprint.mjs refine 已有成果目录 新输出目录 [追加轮数]
+node blueprint.mjs check 成果目录`;
+
+function brief(stats,game,dir) {
+  return {directory:resolve(dir),base:stats.base,size:stats.size,powerKW:stats.powerKW,targets:stats.targets,
+    inputs:stats.inputs,streams:stats.streams,counts:stats.counts,byproducts:stats.ports.filter(q=>q.role==='byproduct'),startup:stats.startup,
+    bus:stats.bus,connections:stats.connections,warmup:stats.warmup,observed:stats.observed,
+    cycleSkip:stats.cycleSkip,powerMode:stats.powerMode,exchange:game.summary};
+}
+async function make(spec,dir,previous) {
+  requireThat(dir,'缺少输出目录');
+  const files=['blueprint.json','game.akeblueprint.json','report.json','replay.json','layout.html'];
+  const conflict=files.find(name=>existsSync(join(dir,name)));
+  requireThat(!conflict,'输出目录已有 '+conflict+'，请为新方案指定其他目录');
+  const begin=performance.now();
+  const p=prepare(spec);
+  const library=libraryFor(p,dir);
+  const best=await search(p,previous,library);
+  best.game??=await exchange(best.b,p,best.context);
+  const {saved,context,b,stats,variant,outline,game,changes}=await balanceBranches(best,p);
+  best.search.verifiedExportMs=Math.round(performance.now()-begin);
+  const report={revision,spec,variant,outline,changes,search:best.search,...stats,exchange:game.summary,issues:game.issues};
+  const page=render(b,report,context);
+  mkdirSync(dir,{recursive:true});
+  const save=(file,data)=>writeFileSync(join(dir,file),typeof data==='string'?data:JSON.stringify(data,null,2)+'\n');
+  save('blueprint.json',saved.endsWith('\n')?saved:saved+'\n');
+  // 保存 EDA 搜索态供下轮压缩。后处理改动过线路时只保留成图，避免复用过时路由。
+  save('replay.json',{revision,spec,context,nextStart:best.search.nextStart,seed:changes?undefined:best.seed,
+    moduleKey:library?.key,changes});
+  if(game.blueprint) save('game.akeblueprint.json',game.blueprint);
+  save('report.json',report);
+  save('layout.html',page);
+  if(library && (game.summary.simulated||game.summary.supplement?.passed)){
+    try {library.record(variant,context.size,b.entityOrder.length);}
+    catch(e){console.error('已保存蓝图，模块索引写入失败',e.message);}
+  }
+  print({...brief(stats,game,dir),search:best.search});
+}
+function loadResult(dir) {
+  requireThat(dir,'缺少成果目录');
+  const replay=read(join(dir,'replay.json'));
+  requireThat(replay.revision===revision,'回放与当前引擎版本不一致');
+  const saved=readFileSync(join(dir,'blueprint.json'),'utf8');
+  return {...replay,saved,b:decode(saved)};
+}
+async function refine(dir,out,rounds) {
+  const {spec,context,saved,b,seed,nextStart,changes}=loadResult(dir);
+  const [width,height]=context.size;
+  const attemptCount=rounds===undefined?spec.attempts:Number(rounds);
+  await make({...spec,mode:'compact',start:nextStart??spec.start??0,attempts:attemptCount},out,
+    {method:'previous',context,saved,seed,changes,outline:{width,height},count:b.entityOrder.length});
+}
+async function check(dir) {
+  const {spec,context,b}=loadResult(dir);
+  const p=prepare(spec);
+  const {stats,game}=await verifyAll(b,p,context);
+  const file=join(dir,'game.akeblueprint.json');
+  if(game.blueprint || existsSync(file))
+    requireThat(existsSync(file) && JSON.stringify(read(file))===JSON.stringify(game.blueprint),'交换文件与当前蓝图不符');
+  print(brief(stats,game,dir));
+}
+
+const [command,...args]=process.argv.slice(2);
+try {
+  if(command==='find') {
+    const matches=lookup(args.join(' '));
+    if(matches.length===1) {
+      const {id}=matches[0];
+      const recipes=registry.recipeDefinitions.filter(rc=>rc.outputs.some(o=>o.itemId===id))
+        .map(rc=>({id:rc.id,device:label(registry.queries.findEntityDefinition(rc.machineId)??{id:rc.machineId,nameKey:''}),seconds:rc.durationSeconds,
+          inputs:rc.inputs.map(({itemId,amount})=>({itemId,amount,name:label(registry.queries.findItemDefinition(itemId)??{id:itemId,nameKey:''})})),
+          amount:rc.outputs.find(o=>o.itemId===id).amount}));
+      matches[0]={...matches[0],recipes};
+    }
+    print(matches);
+  } else if(command==='bases') print(bases.map(b=>({id:b.id,name:b.tag+b.name})));
+  else if(command==='plan') {
+    const p=prepare(read(args[0]));
+    print({base:p.base.tag+p.base.name,targets:p.request.plan.targets.map(flow),netInputs:p.net,environment:p.environment,
+      steps:p.steps,exactCounts:p.expected,options:p.request.options});
+  } else if(command==='make' && args.length===2) await make(read(args[0]),args[1]);
+  else if(command==='make' && args.length===3) await make({targets:{[args[0]]:Number(args[1])}},args[2]);
+  else if(command==='refine' && [2,3].includes(args.length)) await refine(...args);
+  else if(command==='check') await check(args[0]);
+  else if(!command || command==='--help') console.log(usage);
+  else throw new Error(usage);
+} catch(e) {
+  console.error(process.env.END_FIELD_DEBUG?e.stack:e.message); process.exitCode=1;
+}
+

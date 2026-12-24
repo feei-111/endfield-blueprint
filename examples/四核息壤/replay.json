@@ -1,0 +1,519 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "base": "武陵",
+    "targets": {
+      "息壤": 120
+    },
+    "external": [
+      "惰气"
+    ],
+    "onlyInputs": [
+      "清水",
+      "惰气"
+    ],
+    "exactCounts": {
+      "天有洪炉": 4,
+      "单口暗管": 1,
+      "双口暗管": 1,
+      "单口暗管入口": 0,
+      "双口暗管入口": 0
+    },
+    "maxSize": [
+      28,
+      15
+    ],
+    "observe": 3600
+  },
+  "context": {
+    "run": {
+      "engine": {
+        "kind": "factorio-dense",
+        "ticksPerSecond": 2
+      },
+      "collectAnalysis": true,
+      "scene": {
+        "externalEntities": [],
+        "externalSlotLinks": [],
+        "initialSlots": [],
+        "scheduledSlots": [],
+        "powerMode": "infinite"
+      },
+      "probes": [
+        {
+          "id": "item_xiranite_powder",
+          "itemId": "item_xiranite_powder",
+          "direction": "input",
+          "entityIds": [
+            "box0",
+            "box1"
+          ]
+        },
+        {
+          "id": "boundary:gas0",
+          "itemId": "item_gas_inert",
+          "direction": "output",
+          "entityIds": [
+            "gas0"
+          ]
+        },
+        {
+          "id": "boundary:water0",
+          "itemId": "item_liquid_water",
+          "direction": "output",
+          "entityIds": [
+            "water0"
+          ]
+        },
+        {
+          "id": "boundary:box0",
+          "itemId": "item_xiranite_powder",
+          "direction": "input",
+          "entityIds": [
+            "box0"
+          ]
+        },
+        {
+          "id": "stash-submit:box0",
+          "entityIds": [
+            "box0"
+          ],
+          "itemId": "item_xiranite_powder",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:box1",
+          "itemId": "item_xiranite_powder",
+          "direction": "input",
+          "entityIds": [
+            "box1"
+          ]
+        },
+        {
+          "id": "stash-submit:box1",
+          "entityIds": [
+            "box1"
+          ],
+          "itemId": "item_xiranite_powder",
+          "direction": "output"
+        },
+        {
+          "id": "oven:oven0",
+          "entityIds": [
+            "oven0"
+          ],
+          "itemId": "item_xiranite_powder",
+          "direction": "output"
+        },
+        {
+          "id": "oven:oven1",
+          "entityIds": [
+            "oven1"
+          ],
+          "itemId": "item_xiranite_powder",
+          "direction": "output"
+        },
+        {
+          "id": "oven:oven2",
+          "entityIds": [
+            "oven2"
+          ],
+          "itemId": "item_xiranite_powder",
+          "direction": "output"
+        },
+        {
+          "id": "oven:oven3",
+          "entityIds": [
+            "oven3"
+          ],
+          "itemId": "item_xiranite_powder",
+          "direction": "output"
+        }
+      ],
+      "warmupSeconds": 450,
+      "observationSeconds": 3600,
+      "inventorySampleCount": 9,
+      "maxWallTimeMs": 120000,
+      "activeActivityIds": []
+    },
+    "boundaries": [
+      {
+        "id": "boundary:gas0",
+        "entityId": "gas0",
+        "role": "supply",
+        "itemId": "item_gas_inert",
+        "name": "惰气",
+        "perMinute": 6
+      },
+      {
+        "id": "boundary:water0",
+        "entityId": "water0",
+        "role": "supply",
+        "itemId": "item_liquid_water",
+        "name": "清水",
+        "perMinute": 180
+      },
+      {
+        "id": "boundary:box0",
+        "entityId": "box0",
+        "role": "product",
+        "itemId": "item_xiranite_powder",
+        "name": "息壤",
+        "perMinute": 60
+      },
+      {
+        "id": "boundary:box1",
+        "entityId": "box1",
+        "role": "product",
+        "itemId": "item_xiranite_powder",
+        "name": "息壤",
+        "perMinute": 60
+      }
+    ],
+    "nodes": [
+      {
+        "entity": {
+          "id": "oven0"
+        },
+        "recipeId": "xiranite_oven_xiranite_powder_2",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_carbon_mtl",
+            "name": "碳块",
+            "perMinute": 30
+          },
+          {
+            "itemId": "item_liquid_water",
+            "name": "清水",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_xiranite_powder",
+            "name": "息壤",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "oven1"
+        },
+        "recipeId": "xiranite_oven_xiranite_powder_2",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_carbon_mtl",
+            "name": "碳块",
+            "perMinute": 30
+          },
+          {
+            "itemId": "item_liquid_water",
+            "name": "清水",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_xiranite_powder",
+            "name": "息壤",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "furnace0"
+        },
+        "recipeId": "r_furnace_carbon_mtl_from_grass_1_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_plant_grass_1",
+            "name": "锦草",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_carbon_mtl",
+            "name": "碳块",
+            "perMinute": 60
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "seed0"
+        },
+        "recipeId": "r_seedcol_grass_seed_1_from_grass_1_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_plant_grass_1",
+            "name": "锦草",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_grass_seed_1",
+            "name": "锦草种子",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "plant0"
+        },
+        "recipeId": "r_hydro_planter_grass_1_from_seed_1_and_water_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_plant_grass_seed_1",
+            "name": "锦草种子",
+            "perMinute": 30
+          },
+          {
+            "itemId": "item_liquid_water",
+            "name": "清水",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_grass_1",
+            "name": "锦草",
+            "perMinute": 60
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "box0"
+        },
+        "recipeId": null,
+        "purpose": "product",
+        "inputs": [
+          {
+            "itemId": "item_xiranite_powder",
+            "name": "息壤",
+            "perMinute": 60
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "entity": {
+          "id": "post0"
+        },
+        "recipeId": null,
+        "purpose": "power",
+        "inputs": [],
+        "outputs": []
+      },
+      {
+        "entity": {
+          "id": "oven2"
+        },
+        "recipeId": "xiranite_oven_xiranite_powder_2",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_carbon_mtl",
+            "name": "碳块",
+            "perMinute": 30
+          },
+          {
+            "itemId": "item_liquid_water",
+            "name": "清水",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_xiranite_powder",
+            "name": "息壤",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "oven3"
+        },
+        "recipeId": "xiranite_oven_xiranite_powder_2",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_carbon_mtl",
+            "name": "碳块",
+            "perMinute": 30
+          },
+          {
+            "itemId": "item_liquid_water",
+            "name": "清水",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_xiranite_powder",
+            "name": "息壤",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "furnace1"
+        },
+        "recipeId": "r_furnace_carbon_mtl_from_grass_1_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_plant_grass_1",
+            "name": "锦草",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_carbon_mtl",
+            "name": "碳块",
+            "perMinute": 60
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "seed1"
+        },
+        "recipeId": "r_seedcol_grass_seed_1_from_grass_1_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_plant_grass_1",
+            "name": "锦草",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_grass_seed_1",
+            "name": "锦草种子",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "plant1"
+        },
+        "recipeId": "r_hydro_planter_grass_1_from_seed_1_and_water_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_plant_grass_seed_1",
+            "name": "锦草种子",
+            "perMinute": 30
+          },
+          {
+            "itemId": "item_liquid_water",
+            "name": "清水",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_grass_1",
+            "name": "锦草",
+            "perMinute": 60
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "box1"
+        },
+        "recipeId": null,
+        "purpose": "product",
+        "inputs": [
+          {
+            "itemId": "item_xiranite_powder",
+            "name": "息壤",
+            "perMinute": 60
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "entity": {
+          "id": "post1"
+        },
+        "recipeId": null,
+        "purpose": "power",
+        "inputs": [],
+        "outputs": []
+      },
+      {
+        "entity": {
+          "id": "diffuser0"
+        },
+        "recipeId": "r_gas_diffuser_inert_gas_environment_basic",
+        "purpose": "environment",
+        "inputs": [
+          {
+            "itemId": "item_gas_inert",
+            "name": "惰气",
+            "perMinute": 6
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "entity": {
+          "id": "gas0"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_gas_inert",
+            "name": "惰气",
+            "perMinute": 6
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "water0"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_liquid_water",
+            "name": "清水",
+            "perMinute": 180
+          }
+        ]
+      }
+    ],
+    "connections": [],
+    "size": [
+      28,
+      15
+    ],
+    "supplyAudit": {
+      "operatingLimits": []
+    }
+  },
+  "nextStart": 0,
+  "moduleKey": "9ad0c2ec69d6e7a03133f47034b42c2e435f1910a965e5e37bc5ab955c554803"
+}

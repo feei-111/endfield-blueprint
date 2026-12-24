@@ -1,0 +1,400 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "targets": {
+      "赤铜零件": 30
+    },
+    "base": "武陵",
+    "maxSize": [
+      12,
+      10
+    ],
+    "mode": "compact",
+    "library": false,
+    "gpu": "off",
+    "workers": 4,
+    "attempts": 4,
+    "evaluations": 2500
+  },
+  "variant": 0,
+  "outline": {
+    "width": 10,
+    "height": 8
+  },
+  "search": {
+    "mode": "compact",
+    "workers": 4,
+    "attempts": 4,
+    "evaluations": 7798,
+    "refinements": 0,
+    "simulations": 4,
+    "gpu": {
+      "mode": "off",
+      "batches": 0,
+      "evaluations": 0,
+      "wideAttempts": 0
+    },
+    "lns": {
+      "attempts": 4,
+      "candidates": 4
+    },
+    "cpu": {
+      "limit": 4,
+      "initial": 4,
+      "peak": 4,
+      "refills": 5,
+      "completed": 9,
+      "changes": [],
+      "busyMs": 1822,
+      "elapsedMs": 818
+    },
+    "cpSat": {
+      "status": "OPTIMAL",
+      "branches": 3160,
+      "solveMs": 73,
+      "nodes": 7,
+      "links": 5,
+      "maxPath": 2,
+      "ms": 767,
+      "area": 80
+    },
+    "firstLayoutMs": 131,
+    "firstVerifiedMs": 197,
+    "nextStart": 4,
+    "method": "cp-sat",
+    "searchMs": 822,
+    "verifiedExportMs": 832
+  },
+  "base": "武陵协议核心区",
+  "size": [
+    10,
+    8
+  ],
+  "powerKW": 30,
+  "counts": {
+    "配件机": 1,
+    "精炼炉": 1,
+    "仓库取货口": 1,
+    "暗管出口": 1,
+    "协议储存箱": 1,
+    "暗管入口": 1,
+    "供电桩": 1,
+    "直线传送带": 1,
+    "顺时针转角带": 2,
+    "顺时针转角管": 1,
+    "逆时针转角管": 2,
+    "直线管道": 1
+  },
+  "targets": [
+    {
+      "itemId": "item_copper_cmpt",
+      "name": "赤铜零件",
+      "perMinute": 30,
+      "actual": 30
+    }
+  ],
+  "inputs": [
+    {
+      "itemId": "item_copper_ore",
+      "name": "赤铜矿",
+      "perMinute": 30,
+      "actual": 30
+    },
+    {
+      "itemId": "item_liquid_water",
+      "name": "清水",
+      "perMinute": 30,
+      "actual": 30
+    }
+  ],
+  "ports": [
+    {
+      "id": "boundary:cp-in2",
+      "entityId": "cp-in2",
+      "role": "supply",
+      "itemId": "item_copper_ore",
+      "name": "赤铜矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 4,
+      "y": 7
+    },
+    {
+      "id": "boundary:cp-in3",
+      "entityId": "cp-in3",
+      "role": "supply",
+      "itemId": "item_liquid_water",
+      "name": "清水",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 7,
+      "y": 4
+    },
+    {
+      "id": "boundary:cp-box4",
+      "entityId": "cp-box4",
+      "role": "product",
+      "itemId": "item_copper_cmpt",
+      "name": "赤铜零件",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 7,
+      "y": 1
+    },
+    {
+      "entityId": "cp-drain5",
+      "role": "byproduct",
+      "id": "boundary:cp-drain5",
+      "itemId": "item_liquid_sewage",
+      "name": "污水",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 0,
+      "y": 5
+    }
+  ],
+  "streams": [
+    {
+      "entityId": "cp-in3",
+      "port": "out_e_1",
+      "name": "清水",
+      "perMinute": 30,
+      "windowAmounts": [
+        37,
+        38,
+        37,
+        38
+      ]
+    }
+  ],
+  "startup": [],
+  "connections": [],
+  "bus": "存取线：请在包围盒外下侧自行放置",
+  "engine": "factorio-dense",
+  "ticksPerSecond": 2,
+  "warmup": 180,
+  "observed": 300,
+  "powerMode": "infinite",
+  "diagnostics": [],
+  "deviceStatuses": [
+    {
+      "entityId": "cp-m0",
+      "status": "normal"
+    },
+    {
+      "entityId": "cp-m1",
+      "status": "normal"
+    },
+    {
+      "entityId": "cp-in2",
+      "status": "idle"
+    },
+    {
+      "entityId": "cp-in3",
+      "status": "idle"
+    },
+    {
+      "entityId": "cp-box4",
+      "status": "normal"
+    },
+    {
+      "entityId": "cp-drain5",
+      "status": "idle"
+    },
+    {
+      "entityId": "cp-post0",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt29",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt79",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt99",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe40",
+      "status": "normal"
+    },
+    {
+      "entityId": "pipe52",
+      "status": "blocked"
+    },
+    {
+      "entityId": "pipe56",
+      "status": "idle"
+    },
+    {
+      "entityId": "pipe57",
+      "status": "idle"
+    },
+    {
+      "entityId": "bus0",
+      "status": "idle"
+    },
+    {
+      "entityId": "bus1",
+      "status": "idle"
+    },
+    {
+      "entityId": "bus-source",
+      "status": "idle"
+    }
+  ],
+  "probes": [
+    {
+      "id": "item_copper_cmpt",
+      "amount": 150,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:cp-in2",
+      "amount": 150,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:cp-in3",
+      "amount": 150,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:cp-box4",
+      "amount": 150,
+      "perMinute": 30
+    },
+    {
+      "id": "stash-submit:cp-box4",
+      "amount": 0,
+      "perMinute": 0
+    },
+    {
+      "id": "boundary:cp-drain5",
+      "amount": 150,
+      "perMinute": 30
+    }
+  ],
+  "exchange": {
+    "format": "akeblueprint/1",
+    "issueCodes": [
+      "BLUEPRINT_DESCRIPTION_UNSUPPORTED",
+      "SLOT_LINK_UNSUPPORTED",
+      "UNLINKED_DARK_PIPE",
+      "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "SLOT_CONFIG_UNSUPPORTED",
+      "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED"
+    ],
+    "geometry": true,
+    "simulated": false,
+    "reason": "仿真未通过 completed 赤铜零件 0/30 ",
+    "supplement": {
+      "patches": [
+        {
+          "entityId": "cp-in3",
+          "storageGroupId": "unloader_buffer",
+          "slotId": "slot_1",
+          "itemType": "item_liquid_water",
+          "count": 1,
+          "ignoreStock": true
+        }
+      ],
+      "passed": true,
+      "targets": [
+        {
+          "itemId": "item_copper_cmpt",
+          "name": "赤铜零件",
+          "perMinute": 30,
+          "actual": 30
+        }
+      ]
+    }
+  },
+  "issues": [
+    {
+      "code": "BLUEPRINT_DESCRIPTION_UNSUPPORTED",
+      "severity": "warning",
+      "path": "description",
+      "message": "游戏蓝图不支持保存蓝图说明文本，导出后将丢失说明内容。"
+    },
+    {
+      "code": "SLOT_LINK_UNSUPPORTED",
+      "severity": "warning",
+      "linkId": "supply-cp-in3",
+      "entityId": "cp-in3",
+      "position": {
+        "x": 7,
+        "y": 4
+      },
+      "path": "slotLinks",
+      "message": "设备 udpipe_unloader_1 的仓库选料链接无法写入游戏蓝图，导出后将丢失该链接。"
+    },
+    {
+      "code": "UNLINKED_DARK_PIPE",
+      "severity": "warning",
+      "entityId": "cp-in3",
+      "position": {
+        "x": 7,
+        "y": 4
+      },
+      "message": "该暗管未与图内另一端配对，导出后将不包含暗管配对引用。"
+    },
+    {
+      "code": "UNLINKED_DARK_PIPE",
+      "severity": "warning",
+      "entityId": "cp-drain5",
+      "position": {
+        "x": 0,
+        "y": 5
+      },
+      "message": "该暗管未与图内另一端配对，导出后将不包含暗管配对引用。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "cp-in2",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 4,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "cp-in2",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 4,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "cp-in3",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 7,
+        "y": 4
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "cp-drain5",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 0,
+        "y": 5
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    }
+  ]
+}

@@ -1,0 +1,4912 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "targets": {
+      "高容谷地电池": 6
+    },
+    "base": "四号谷地",
+    "onlyInputs": [
+      "蓝铁矿",
+      "源矿"
+    ],
+    "observe": 3600,
+    "mode": "compact",
+    "start": 0,
+    "attempts": 1
+  },
+  "variant": 0,
+  "outline": {
+    "width": 45,
+    "height": 37
+  },
+  "search": {
+    "mode": "compact",
+    "workers": 3,
+    "attempts": 1,
+    "evaluations": 50000,
+    "refinements": 0,
+    "simulations": 2,
+    "gpu": {
+      "mode": "auto",
+      "batches": 0,
+      "evaluations": 0,
+      "wideAttempts": 0
+    },
+    "firstLayoutMs": 0,
+    "firstVerifiedMs": 2124,
+    "previousArea": 1710,
+    "lns": {
+      "attempts": 1,
+      "candidates": 1,
+      "selected": {
+        "moved": 32,
+        "rewired": 4,
+        "shortened": 10,
+        "kept": 38,
+        "savedCells": 45,
+        "axis": "y",
+        "cut": 10,
+        "gap": 1,
+        "loose": 2,
+        "tries": 228
+      }
+    },
+    "cpu": {
+      "limit": 16,
+      "initial": 3,
+      "peak": 3,
+      "refills": 0,
+      "completed": 3,
+      "changes": [],
+      "busyMs": 15993,
+      "elapsedMs": 11385
+    },
+    "cpSat": {
+      "status": "unsupported",
+      "ms": 0,
+      "reason": "CP-SAT 不适用当前配方、设备配置或物流拓扑"
+    },
+    "nextStart": 1,
+    "method": "lns",
+    "searchMs": 13511,
+    "verifiedExportMs": 13523
+  },
+  "base": "四号谷地协议核心区",
+  "size": [
+    45,
+    37
+  ],
+  "powerKW": 505,
+  "counts": {
+    "精炼炉": 6,
+    "粉碎机": 12,
+    "种植机": 4,
+    "采种机": 2,
+    "研磨机": 5,
+    "配件机": 2,
+    "封装机": 1,
+    "仓库取货口": 10,
+    "汇流器": 2,
+    "供电桩": 8,
+    "分流器": 1,
+    "协议储存箱": 1,
+    "直线传送带": 376,
+    "逆时针转角带": 66,
+    "顺时针转角带": 68,
+    "桥接器": 89
+  },
+  "targets": [
+    {
+      "itemId": "item_proc_battery_3",
+      "name": "高容谷地电池",
+      "perMinute": 6,
+      "actual": 6
+    }
+  ],
+  "inputs": [
+    {
+      "itemId": "item_iron_ore",
+      "name": "蓝铁矿",
+      "perMinute": 120,
+      "actual": 120
+    },
+    {
+      "itemId": "item_originium_ore",
+      "name": "源矿",
+      "perMinute": 180,
+      "actual": 180
+    }
+  ],
+  "ports": [
+    {
+      "id": "boundary:0",
+      "entityId": "eda-source-32",
+      "role": "supply",
+      "itemId": "item_iron_ore",
+      "name": "蓝铁矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 32,
+      "y": 0
+    },
+    {
+      "id": "boundary:1",
+      "entityId": "eda-source-33",
+      "role": "supply",
+      "itemId": "item_iron_ore",
+      "name": "蓝铁矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 29,
+      "y": 0
+    },
+    {
+      "id": "boundary:2",
+      "entityId": "eda-source-34",
+      "role": "supply",
+      "itemId": "item_iron_ore",
+      "name": "蓝铁矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 11,
+      "y": 0
+    },
+    {
+      "id": "boundary:3",
+      "entityId": "eda-source-35",
+      "role": "supply",
+      "itemId": "item_iron_ore",
+      "name": "蓝铁矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 38,
+      "y": 0
+    },
+    {
+      "id": "boundary:4",
+      "entityId": "eda-source-36",
+      "role": "supply",
+      "itemId": "item_originium_ore",
+      "name": "源矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 20,
+      "y": 0
+    },
+    {
+      "id": "boundary:5",
+      "entityId": "eda-source-37",
+      "role": "supply",
+      "itemId": "item_originium_ore",
+      "name": "源矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 17,
+      "y": 0
+    },
+    {
+      "id": "boundary:6",
+      "entityId": "eda-source-38",
+      "role": "supply",
+      "itemId": "item_originium_ore",
+      "name": "源矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 14,
+      "y": 0
+    },
+    {
+      "id": "boundary:7",
+      "entityId": "eda-source-39",
+      "role": "supply",
+      "itemId": "item_originium_ore",
+      "name": "源矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 35,
+      "y": 0
+    },
+    {
+      "id": "boundary:8",
+      "entityId": "eda-source-40",
+      "role": "supply",
+      "itemId": "item_originium_ore",
+      "name": "源矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 23,
+      "y": 0
+    },
+    {
+      "id": "boundary:9",
+      "entityId": "eda-source-41",
+      "role": "supply",
+      "itemId": "item_originium_ore",
+      "name": "源矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 26,
+      "y": 0
+    },
+    {
+      "id": "boundary:10",
+      "entityId": "eda-output-42",
+      "role": "product",
+      "itemId": "item_proc_battery_3",
+      "name": "高容谷地电池",
+      "perMinute": 6,
+      "actual": 6,
+      "x": 2,
+      "y": 9
+    }
+  ],
+  "streams": [],
+  "startup": [
+    {
+      "entityId": "eda-device-20",
+      "storageGroupId": "item_input_buffer",
+      "slotId": "input_item_slot_1",
+      "itemType": "item_plant_moss_seed_3",
+      "count": 50,
+      "ignoreStock": false,
+      "x": 31,
+      "y": 31,
+      "device": "种植机",
+      "name": "砂叶种子"
+    },
+    {
+      "entityId": "eda-device-21",
+      "storageGroupId": "item_input_buffer",
+      "slotId": "input_item_slot_1",
+      "itemType": "item_plant_moss_seed_3",
+      "count": 50,
+      "ignoreStock": false,
+      "x": 38,
+      "y": 26,
+      "device": "种植机",
+      "name": "砂叶种子"
+    },
+    {
+      "entityId": "eda-device-22",
+      "storageGroupId": "item_input_buffer",
+      "slotId": "input_item_slot_1",
+      "itemType": "item_plant_moss_seed_3",
+      "count": 50,
+      "ignoreStock": false,
+      "x": 24,
+      "y": 31,
+      "device": "种植机",
+      "name": "砂叶种子"
+    },
+    {
+      "entityId": "eda-device-23",
+      "storageGroupId": "item_input_buffer",
+      "slotId": "input_item_slot_1",
+      "itemType": "item_plant_moss_seed_3",
+      "count": 50,
+      "ignoreStock": false,
+      "x": 35,
+      "y": 18,
+      "device": "种植机",
+      "name": "砂叶种子"
+    },
+    {
+      "entityId": "eda-device-24",
+      "storageGroupId": "item_input_buffer",
+      "slotId": "input_item_slot_1",
+      "itemType": "item_plant_moss_3",
+      "count": 50,
+      "ignoreStock": false,
+      "x": 37,
+      "y": 31,
+      "device": "采种机",
+      "name": "砂叶"
+    },
+    {
+      "entityId": "eda-device-25",
+      "storageGroupId": "item_input_buffer",
+      "slotId": "input_item_slot_1",
+      "itemType": "item_plant_moss_3",
+      "count": 50,
+      "ignoreStock": false,
+      "x": 31,
+      "y": 24,
+      "device": "采种机",
+      "name": "砂叶"
+    }
+  ],
+  "connections": [],
+  "bus": "存取线：直线；上侧贴合基地内置存取线",
+  "engine": "factorio-dense",
+  "ticksPerSecond": 2,
+  "warmup": 1182,
+  "observed": 3600,
+  "cycleSkip": {
+    "skippedTicks": 6720,
+    "periodTicks": 120,
+    "checks": 106
+  },
+  "powerMode": "infinite",
+  "diagnostics": [],
+  "deviceStatuses": [
+    {
+      "entityId": "eda-device-4",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-5",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-7",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-17",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-18",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-20",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-23",
+      "status": "blocked"
+    },
+    {
+      "entityId": "eda-device-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-25",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-device-8",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-9",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-13",
+      "status": "blocked"
+    },
+    {
+      "entityId": "eda-device-26",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-27",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-3",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-0",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-1",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-device-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-source-32",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-source-33",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-source-34",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-source-35",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-source-36",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-source-37",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-source-38",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-source-39",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-source-40",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-source-41",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-output-42",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-junction-43",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-power-reserved-0",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-power-0",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-power-1",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-power-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-power-3",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-power-4",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-power-5",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-power-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-7",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-17",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-25",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-27",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-32",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-33",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-34",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-39",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-40",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-41",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-43",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-44",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-45",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-46",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-49",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-50",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-51",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-52",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-53",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-54",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-55",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-56",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-57",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-80",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-81",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-82",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-83",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-84",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-85",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-86",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-89",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-90",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-91",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-92",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-93",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-94",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-100",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-102",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-103",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-104",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-111",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-112",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-119",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-120",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-121",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-122",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-123",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-124",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-125",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-126",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-127",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-128",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-129",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-133",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-134",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-142",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-143",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-144",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-145",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-146",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-147",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-148",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-149",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-157",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-161",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-162",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-163",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-164",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-174",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-176",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-215",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-223",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-224",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-225",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-228",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-231",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-232",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-238",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-241",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-243",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-244",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-245",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-255",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-256",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-260",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-263",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-264",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-267",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-272",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-273",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-274",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-275",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-276",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-277",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-278",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-280",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-281",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-282",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-285",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-290",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-291",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-292",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-293",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-294",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-295",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-296",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-297",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-298",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-299",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-300",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-302",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-303",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-304",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-305",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-308",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-309",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-330",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-337",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-338",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-340",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-342",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-343",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-344",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-345",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-346",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-347",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-348",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-351",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-354",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-355",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-356",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-357",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-358",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-359",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-360",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-361",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-362",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-368",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-369",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-372",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-374",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-375",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-376",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-383",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-384",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-385",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-387",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-388",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-389",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-392",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-398",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-399",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-400",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-402",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-405",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-412",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-413",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-414",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-415",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-416",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-420",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-421",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-422",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-423",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-424",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-425",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-426",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-427",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-450",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-453",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-456",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-457",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-458",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-460",
+      "status": "idle"
+    },
+    {
+      "entityId": "eda-route-464",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-468",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-471",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-472",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-473",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-474",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-482",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-483",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-484",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-485",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-486",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-488",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-489",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-490",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-491",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-504",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-506",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-508",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-509",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-514",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-518",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-519",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-520",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-523",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-525",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-526",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-527",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-528",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-529",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-530",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-531",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-532",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-533",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-534",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-536",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-537",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-543",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-554",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-555",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-556",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-558",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-559",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-560",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-561",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-569",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-570",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-571",
+      "status": "normal"
+    },
+    {
+      "entityId": "eda-route-572",
+      "status": "normal"
+    },
+    {
+      "entityId": "branch-37,28",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-1-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-2-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-3-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-4-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-5-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-6-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-2",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-3",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-3",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-9-3",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-10-3",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-11-3",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-3",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-4",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-4",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-5",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-5",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-15-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-16-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-17-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-41-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-42-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-43-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-44-6",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-7",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-44-7",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-8",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-44-8",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-9",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-9",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-44-9",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-9-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-10-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-16-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-17-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-27-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-28-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-29-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-30-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-31-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-32-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-39-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-40-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-44-10",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-11-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-15-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-16-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-17-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-20-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-21-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-22-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-23-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-28-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-29-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-30-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-32-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-39-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-43-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-44-11",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-0-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-2-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-3-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-4-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-5-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-6-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-9-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-10-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-11-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-15-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-21-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-22-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-30-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-44-12",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-2-13",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-12-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-20-13",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-21-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-33-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-34-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-35-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-36-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-37-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-38-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-39-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-44-13",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-2-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-3-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-4-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-5-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-6-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-16-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-17-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-30-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-31-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-32-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-33-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-40-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-44-14",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-0-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-2-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-3-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-4-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-5-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-6-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-16-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-17-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-20-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-21-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-22-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-23-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-31-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-40-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-41-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-42-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-43-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-44-15",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-0-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-16",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-2-16",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-7-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-17-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-23-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-25-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-26-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-27-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-28-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-29-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-30-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-31-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-32-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-33-16",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-34-16",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-35-16",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-37-16",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-13-17",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-20-17",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-33-17",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-34-17",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-35-17",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-36-17",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-37-17",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-39-17",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-40-17",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-41-17",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-18",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-18",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-20-18",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-22-18",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-23-18",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-18",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-31-18",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-32-18",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-34-18",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-40-18",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-6-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-21-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-22-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-23-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-25-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-26-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-27-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-31-19",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-6-20",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-20",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-20",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-20",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-20",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-20",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-9-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-10-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-11-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-23-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-40-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-41-21",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-15-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-16-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-17-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-23-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-25-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-29-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-30-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-31-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-32-22",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-15-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-20-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-21-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-22-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-23-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-25-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-29-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-30-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-31-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-34-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-35-23",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-36-23",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-7-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-15-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-16-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-17-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-25-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-30-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-36-24",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-0-25",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-25",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-2-25",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-25",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-25",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-25",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-25",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-25-25",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-26",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-26",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-26",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-26",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-26",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-26",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-36-26",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-37-26",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-9-27",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-10-27",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-11-27",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-27",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-27",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-37-27",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-9-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-15-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-16-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-17-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-25-28",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-2-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-9-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-10-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-11-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-25-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-35-29",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-2-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-19-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-20-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-21-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-22-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-23-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-24-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-25-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-36-30",
+      "status": "idle"
+    },
+    {
+      "entityId": "lns-belt-37-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-43-30",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-1-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-2-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-3-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-4-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-5-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-6-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-30-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-43-31",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-36-32",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-42-32",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-43-32",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-11-33",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-12-33",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-13-33",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-14-33",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-15-33",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-16-33",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-17-33",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-18-33",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-3-35",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-4-35",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-5-35",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-6-35",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-7-35",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-8-35",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-42-35",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-28-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-29-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-30-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-31-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-32-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-33-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-34-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-35-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-36-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-37-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-38-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-39-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-40-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-41-36",
+      "status": "normal"
+    },
+    {
+      "entityId": "lns-belt-42-36",
+      "status": "normal"
+    }
+  ],
+  "probes": [
+    {
+      "id": "item_proc_battery_3",
+      "amount": 360,
+      "perMinute": 6
+    },
+    {
+      "id": "stash-submit:eda-output-42",
+      "amount": 0,
+      "perMinute": 0
+    },
+    {
+      "id": "boundary:0",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:1",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:2",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:3",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:4",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:5",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:6",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:7",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:8",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:9",
+      "amount": 1800,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:10",
+      "amount": 360,
+      "perMinute": 6
+    }
+  ],
+  "exchange": {
+    "format": "akeblueprint/1",
+    "issueCodes": [
+      "BLUEPRINT_DESCRIPTION_UNSUPPORTED",
+      "RECIPE_UNSUPPORTED_IN_GAME_BLUEPRINT",
+      "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "SLOT_CONFIG_UNSUPPORTED",
+      "SLOT_IGNORE_STOCK_UNSUPPORTED"
+    ],
+    "geometry": true,
+    "simulated": false,
+    "reason": "仿真未通过 completed 高容谷地电池 0/6 ",
+    "supplement": {
+      "patches": [
+        {
+          "entityId": "eda-device-20",
+          "storageGroupId": "item_input_buffer",
+          "slotId": "input_item_slot_1",
+          "itemType": "item_plant_moss_seed_3",
+          "count": 50,
+          "ignoreStock": false
+        },
+        {
+          "entityId": "eda-device-21",
+          "storageGroupId": "item_input_buffer",
+          "slotId": "input_item_slot_1",
+          "itemType": "item_plant_moss_seed_3",
+          "count": 50,
+          "ignoreStock": false
+        },
+        {
+          "entityId": "eda-device-22",
+          "storageGroupId": "item_input_buffer",
+          "slotId": "input_item_slot_1",
+          "itemType": "item_plant_moss_seed_3",
+          "count": 50,
+          "ignoreStock": false
+        },
+        {
+          "entityId": "eda-device-23",
+          "storageGroupId": "item_input_buffer",
+          "slotId": "input_item_slot_1",
+          "itemType": "item_plant_moss_seed_3",
+          "count": 50,
+          "ignoreStock": false
+        },
+        {
+          "entityId": "eda-device-24",
+          "storageGroupId": "item_input_buffer",
+          "slotId": "input_item_slot_1",
+          "itemType": "item_plant_moss_3",
+          "count": 50,
+          "ignoreStock": false
+        },
+        {
+          "entityId": "eda-device-25",
+          "storageGroupId": "item_input_buffer",
+          "slotId": "input_item_slot_1",
+          "itemType": "item_plant_moss_3",
+          "count": 50,
+          "ignoreStock": false
+        }
+      ],
+      "passed": true,
+      "targets": [
+        {
+          "itemId": "item_proc_battery_3",
+          "name": "高容谷地电池",
+          "perMinute": 6,
+          "actual": 6
+        }
+      ]
+    }
+  },
+  "issues": [
+    {
+      "code": "BLUEPRINT_DESCRIPTION_UNSUPPORTED",
+      "severity": "warning",
+      "path": "description",
+      "message": "游戏蓝图不支持保存蓝图说明文本，导出后将丢失说明内容。"
+    },
+    {
+      "code": "RECIPE_UNSUPPORTED_IN_GAME_BLUEPRINT",
+      "severity": "warning",
+      "entityId": "eda-device-4",
+      "path": "channelRecipes.default",
+      "position": {
+        "x": 38,
+        "y": 7
+      },
+      "message": "设备 furnance_1 的手动配方（r_furnace_iron_nugget_from_iron_ore_basic）无法在游戏蓝图中唯一表达，重新导入后可能恢复自动或空配方。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-4",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 38,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-4",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 38,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-4",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 38,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "RECIPE_UNSUPPORTED_IN_GAME_BLUEPRINT",
+      "severity": "warning",
+      "entityId": "eda-device-5",
+      "path": "channelRecipes.default",
+      "position": {
+        "x": 29,
+        "y": 2
+      },
+      "message": "设备 furnance_1 的手动配方（r_furnace_iron_nugget_from_iron_ore_basic）无法在游戏蓝图中唯一表达，重新导入后可能恢复自动或空配方。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-5",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 29,
+        "y": 2
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-5",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 29,
+        "y": 2
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-5",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 29,
+        "y": 2
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "RECIPE_UNSUPPORTED_IN_GAME_BLUEPRINT",
+      "severity": "warning",
+      "entityId": "eda-device-6",
+      "path": "channelRecipes.default",
+      "position": {
+        "x": 13,
+        "y": 3
+      },
+      "message": "设备 furnance_1 的手动配方（r_furnace_iron_nugget_from_iron_ore_basic）无法在游戏蓝图中唯一表达，重新导入后可能恢复自动或空配方。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-6",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 13,
+        "y": 3
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-6",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 13,
+        "y": 3
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-6",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 13,
+        "y": 3
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "RECIPE_UNSUPPORTED_IN_GAME_BLUEPRINT",
+      "severity": "warning",
+      "entityId": "eda-device-7",
+      "path": "channelRecipes.default",
+      "position": {
+        "x": 39,
+        "y": 3
+      },
+      "message": "设备 furnance_1 的手动配方（r_furnace_iron_nugget_from_iron_ore_basic）无法在游戏蓝图中唯一表达，重新导入后可能恢复自动或空配方。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-7",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 39,
+        "y": 3
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-7",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 39,
+        "y": 3
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-7",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 39,
+        "y": 3
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-14",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 1,
+        "y": 32
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-14",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 1,
+        "y": 32
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-14",
+      "path": "portGroups[1].ports[2].priorityGroup",
+      "position": {
+        "x": 1,
+        "y": 32
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-15",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 4,
+        "y": 16
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-15",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 4,
+        "y": 16
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-15",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 4,
+        "y": 16
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-16",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 14,
+        "y": 16
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-16",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 14,
+        "y": 16
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-16",
+      "path": "portGroups[1].ports[1].priorityGroup",
+      "position": {
+        "x": 14,
+        "y": 16
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-17",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 40,
+        "y": 11
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-17",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 40,
+        "y": 11
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-17",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 40,
+        "y": 11
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-18",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 19,
+        "y": 2
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-18",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 19,
+        "y": 2
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-18",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 19,
+        "y": 2
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-19",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 26,
+        "y": 23
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-19",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 26,
+        "y": 23
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-19",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 26,
+        "y": 23
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-20",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 31,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-20",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 31,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-20",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 31,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-20",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 31,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-20",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 31,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-21",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 38,
+        "y": 26
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-21",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 38,
+        "y": 26
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-21",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 38,
+        "y": 26
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-21",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 38,
+        "y": 26
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-21",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 38,
+        "y": 26
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-22",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 24,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-22",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 24,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-22",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 24,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-22",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 24,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-22",
+      "path": "portGroups[1].ports[4].priorityGroup",
+      "position": {
+        "x": 24,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-23",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 35,
+        "y": 18
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-23",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 35,
+        "y": 18
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-23",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 35,
+        "y": 18
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-23",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 35,
+        "y": 18
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-23",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 35,
+        "y": 18
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-24",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 37,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-24",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 37,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-24",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 37,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-24",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 37,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-24",
+      "path": "portGroups[1].ports[1].priorityGroup",
+      "position": {
+        "x": 37,
+        "y": 31
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-25",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 31,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-25",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 31,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-25",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 31,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-25",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 31,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-25",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 31,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-8",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 41,
+        "y": 18
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-8",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 41,
+        "y": 18
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-8",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 41,
+        "y": 18
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-9",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 28,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-9",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 28,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-9",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 28,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-10",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 9,
+        "y": 4
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-10",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 9,
+        "y": 4
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-10",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 9,
+        "y": 4
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-11",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 28,
+        "y": 19
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-11",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 28,
+        "y": 19
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-11",
+      "path": "portGroups[1].ports[2].priorityGroup",
+      "position": {
+        "x": 28,
+        "y": 19
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-12",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 9,
+        "y": 30
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-12",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 9,
+        "y": 30
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-12",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 9,
+        "y": 30
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-13",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 12,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-13",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 12,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-13",
+      "path": "portGroups[1].ports[1].priorityGroup",
+      "position": {
+        "x": 12,
+        "y": 7
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-26",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 24,
+        "y": 12
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-26",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 24,
+        "y": 12
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-26",
+      "path": "portGroups[1].ports[5].priorityGroup",
+      "position": {
+        "x": 24,
+        "y": 12
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-27",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 4,
+        "y": 3
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-27",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 4,
+        "y": 3
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-27",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 4,
+        "y": 3
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-28",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 3,
+        "y": 25
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-28",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 3,
+        "y": 25
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-28",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 3,
+        "y": 25
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-29",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 8,
+        "y": 15
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-29",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 8,
+        "y": 15
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-29",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 8,
+        "y": 15
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-30",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 20,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-30",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 20,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-30",
+      "path": "portGroups[1].ports[5].priorityGroup",
+      "position": {
+        "x": 20,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-2",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 19,
+        "y": 20
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-2",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 19,
+        "y": 20
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-2",
+      "path": "portGroups[1].ports[1].priorityGroup",
+      "position": {
+        "x": 19,
+        "y": 20
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-3",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 15,
+        "y": 25
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-3",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 15,
+        "y": 25
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-3",
+      "path": "portGroups[1].ports[2].priorityGroup",
+      "position": {
+        "x": 15,
+        "y": 25
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-0",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 9,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-0",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 9,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-0",
+      "path": "portGroups[1].ports[2].priorityGroup",
+      "position": {
+        "x": 9,
+        "y": 24
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-1",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 15,
+        "y": 19
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-1",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 15,
+        "y": 19
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-1",
+      "path": "portGroups[1].ports[0].priorityGroup",
+      "position": {
+        "x": 15,
+        "y": 19
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "MANUAL_RECIPE_ONLY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-31",
+      "path": "recipeChannels[0].manualRecipeOnly",
+      "position": {
+        "x": 2,
+        "y": 19
+      },
+      "message": "游戏蓝图不支持通道仅手动配方开关，导出后将丢失。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-31",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 2,
+        "y": 19
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-device-31",
+      "path": "portGroups[1].ports[5].priorityGroup",
+      "position": {
+        "x": 2,
+        "y": 19
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-32",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 32,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-32",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 32,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-32",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 32,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-32",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 32,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-32",
+      "path": "portGroups[0].ports[0].priorityGroup",
+      "position": {
+        "x": 32,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-33",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 29,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-33",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 29,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-33",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 29,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-33",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 29,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-33",
+      "path": "portGroups[0].ports[0].priorityGroup",
+      "position": {
+        "x": 29,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-34",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 11,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-34",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 11,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-34",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 11,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-34",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 11,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-34",
+      "path": "portGroups[0].ports[0].priorityGroup",
+      "position": {
+        "x": 11,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-35",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 38,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-35",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 38,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-35",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 38,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-35",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 38,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-35",
+      "path": "portGroups[0].ports[0].priorityGroup",
+      "position": {
+        "x": 38,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-36",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 20,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-36",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 20,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-36",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 20,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-36",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 20,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-36",
+      "path": "portGroups[0].ports[0].priorityGroup",
+      "position": {
+        "x": 20,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-37",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 17,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-37",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 17,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-37",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 17,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-37",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 17,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-37",
+      "path": "portGroups[0].ports[0].priorityGroup",
+      "position": {
+        "x": 17,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-38",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 14,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-38",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 14,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-38",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 14,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-38",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 14,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-38",
+      "path": "portGroups[0].ports[0].priorityGroup",
+      "position": {
+        "x": 14,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-39",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 35,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-39",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 35,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-39",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 35,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-39",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 35,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-39",
+      "path": "portGroups[0].ports[0].priorityGroup",
+      "position": {
+        "x": 35,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-40",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 23,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-40",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 23,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-40",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 23,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-40",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 23,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-40",
+      "path": "portGroups[0].ports[0].priorityGroup",
+      "position": {
+        "x": 23,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-41",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 26,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "SLOT_INITIAL_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-41",
+      "path": "storageSlotGroups[0].slots[0].initialItemType",
+      "position": {
+        "x": 26,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持保存槽位预置初始库存，导出后槽位将为空。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-41",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 26,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-41",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 26,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_PRIORITY_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-source-41",
+      "path": "portGroups[0].ports[0].priorityGroup",
+      "position": {
+        "x": 26,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持自定义端口优先级，导出后将恢复默认优先级。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-output-42",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 2,
+        "y": 9
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-output-42",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 2,
+        "y": 9
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    },
+    {
+      "code": "CUSTOM_PORT_ACCEPT_RULE_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "eda-junction-43",
+      "path": "portGroups[0].ports[0].acceptRule",
+      "position": {
+        "x": 36,
+        "y": 16
+      },
+      "message": "游戏蓝图不支持该端口的自定义物品过滤规则，导出后将恢复默认。"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+# Optional local dependencies
+node_modules/
+.python/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Generated plans, local module references and release archives
+.endfield-modules/
+/output/
+/dist/
+*.zip
+*.log
+*.cpuprofile
+coverage/
+
+# Local settings and temporary files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.playwright-mcp/

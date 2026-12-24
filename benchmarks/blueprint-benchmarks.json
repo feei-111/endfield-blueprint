@@ -1,0 +1,873 @@
+{
+  "node": "26.15.0",
+  "cpu": "Intel Core Ultra 9 275HX",
+  "industrialPlanner": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "method": "本机新旧 CLI 交替启动，计进程启动至文件生成完成的墙钟时间。时间为秒，含仿真与导出后复测。仅测新版四核成图，旧版仅有通用搜索基准。",
+  "cases": {
+    "purple": {
+      "spec": {
+        "targets": {
+          "紫晶零件": 30
+        }
+      },
+      "old": [
+        {
+          "sec": 1.88,
+          "area": 48,
+          "size": [
+            6,
+            8
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        },
+        {
+          "sec": 1.935,
+          "area": 48,
+          "size": [
+            6,
+            8
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        },
+        {
+          "sec": 1.906,
+          "area": 48,
+          "size": [
+            6,
+            8
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        }
+      ],
+      "new": [
+        {
+          "sec": 0.156,
+          "area": 48,
+          "size": [
+            6,
+            8
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "firstLayoutMs": 2,
+          "firstVerifiedMs": 43,
+          "evaluations": 0,
+          "workers": 0,
+          "refinements": 0,
+          "verifiedExportMs": 90
+        },
+        {
+          "sec": 0.163,
+          "area": 48,
+          "size": [
+            6,
+            8
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "firstLayoutMs": 2,
+          "firstVerifiedMs": 44,
+          "evaluations": 0,
+          "workers": 0,
+          "refinements": 0,
+          "verifiedExportMs": 93
+        },
+        {
+          "sec": 0.164,
+          "area": 48,
+          "size": [
+            6,
+            8
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "firstLayoutMs": 3,
+          "firstVerifiedMs": 46,
+          "evaluations": 0,
+          "workers": 0,
+          "refinements": 0,
+          "verifiedExportMs": 96
+        }
+      ],
+      "oldMedianSeconds": 1.906,
+      "newMedianSeconds": 0.163,
+      "timeReductionPercent": 91.4
+    },
+    "multi": {
+      "spec": {
+        "targets": {
+          "紫晶零件": 30,
+          "蓝铁瓶": 15
+        },
+        "base": "四号谷地",
+        "maxSize": [
+          14,
+          12
+        ]
+      },
+      "old": [
+        {
+          "sec": 3.077,
+          "area": 99,
+          "size": [
+            9,
+            11
+          ],
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        },
+        {
+          "sec": 3.028,
+          "area": 99,
+          "size": [
+            9,
+            11
+          ],
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        },
+        {
+          "sec": 3.028,
+          "area": 99,
+          "size": [
+            9,
+            11
+          ],
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        }
+      ],
+      "new": [
+        {
+          "sec": 0.17,
+          "area": 96,
+          "size": [
+            12,
+            8
+          ],
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "firstLayoutMs": 2,
+          "firstVerifiedMs": 60,
+          "evaluations": 0,
+          "workers": 0,
+          "refinements": 0,
+          "verifiedExportMs": 102
+        },
+        {
+          "sec": 0.163,
+          "area": 96,
+          "size": [
+            12,
+            8
+          ],
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "firstLayoutMs": 2,
+          "firstVerifiedMs": 56,
+          "evaluations": 0,
+          "workers": 0,
+          "refinements": 0,
+          "verifiedExportMs": 98
+        },
+        {
+          "sec": 0.182,
+          "area": 96,
+          "size": [
+            12,
+            8
+          ],
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "firstLayoutMs": 2,
+          "firstVerifiedMs": 67,
+          "evaluations": 0,
+          "workers": 0,
+          "refinements": 0,
+          "verifiedExportMs": 116
+        }
+      ],
+      "oldMedianSeconds": 3.028,
+      "newMedianSeconds": 0.17,
+      "timeReductionPercent": 94.4
+    },
+    "red": {
+      "spec": {
+        "targets": {
+          "赤铜零件": 30
+        },
+        "base": "武陵",
+        "maxSize": [
+          12,
+          10
+        ]
+      },
+      "old": [
+        {
+          "sec": 2.898,
+          "area": 72,
+          "size": [
+            8,
+            9
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda"
+        },
+        {
+          "sec": 2.902,
+          "area": 72,
+          "size": [
+            8,
+            9
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda"
+        },
+        {
+          "sec": 2.903,
+          "area": 72,
+          "size": [
+            8,
+            9
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda"
+        }
+      ],
+      "new": [
+        {
+          "sec": 1.328,
+          "area": 72,
+          "size": [
+            9,
+            8
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda-refine",
+          "firstLayoutMs": 344,
+          "firstVerifiedMs": 399,
+          "evaluations": 46793,
+          "workers": 4,
+          "refinements": 4,
+          "verifiedExportMs": 1247
+        },
+        {
+          "sec": 1.365,
+          "area": 72,
+          "size": [
+            9,
+            8
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda-refine",
+          "firstLayoutMs": 357,
+          "firstVerifiedMs": 418,
+          "evaluations": 46793,
+          "workers": 4,
+          "refinements": 4,
+          "verifiedExportMs": 1283
+        },
+        {
+          "sec": 1.351,
+          "area": 72,
+          "size": [
+            9,
+            8
+          ],
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda-refine",
+          "firstLayoutMs": 356,
+          "firstVerifiedMs": 412,
+          "evaluations": 46793,
+          "workers": 4,
+          "refinements": 4,
+          "verifiedExportMs": 1273
+        }
+      ],
+      "oldMedianSeconds": 2.902,
+      "newMedianSeconds": 1.351,
+      "timeReductionPercent": 53.4
+    },
+    "sip": {
+      "spec": {
+        "targets": {
+          "瓶装霞莓饮": 6
+        },
+        "base": "武陵",
+        "maxSize": [
+          12,
+          12
+        ]
+      },
+      "old": [
+        {
+          "sec": 2.625,
+          "area": 96,
+          "size": [
+            12,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        },
+        {
+          "sec": 2.734,
+          "area": 96,
+          "size": [
+            12,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        },
+        {
+          "sec": 2.724,
+          "area": 96,
+          "size": [
+            12,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        }
+      ],
+      "new": [
+        {
+          "sec": 1.44,
+          "area": 96,
+          "size": [
+            12,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "firstLayoutMs": 345,
+          "firstVerifiedMs": 413,
+          "evaluations": 45379,
+          "workers": 4,
+          "refinements": 4,
+          "verifiedExportMs": 1354
+        },
+        {
+          "sec": 1.454,
+          "area": 96,
+          "size": [
+            12,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "firstLayoutMs": 342,
+          "firstVerifiedMs": 412,
+          "evaluations": 45379,
+          "workers": 4,
+          "refinements": 4,
+          "verifiedExportMs": 1366
+        },
+        {
+          "sec": 1.429,
+          "area": 96,
+          "size": [
+            12,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "firstLayoutMs": 339,
+          "firstVerifiedMs": 414,
+          "evaluations": 45379,
+          "workers": 4,
+          "refinements": 4,
+          "verifiedExportMs": 1352
+        }
+      ],
+      "oldMedianSeconds": 2.724,
+      "newMedianSeconds": 1.44,
+      "timeReductionPercent": 47.1
+    },
+    "pack": {
+      "spec": {
+        "targets": {
+          "高容谷地电池": 6
+        },
+        "base": "四号谷地",
+        "external": [
+          "钢制零件",
+          "致密源石粉末"
+        ],
+        "onlyInputs": [
+          "钢制零件",
+          "致密源石粉末"
+        ],
+        "maxSize": [
+          16,
+          10
+        ]
+      },
+      "old": [
+        {
+          "sec": 3.569,
+          "area": 120,
+          "size": [
+            15,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        },
+        {
+          "sec": 3.582,
+          "area": 120,
+          "size": [
+            15,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        },
+        {
+          "sec": 3.614,
+          "area": 120,
+          "size": [
+            15,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda"
+        }
+      ],
+      "new": [
+        {
+          "sec": 2.297,
+          "area": 120,
+          "size": [
+            15,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "firstLayoutMs": 760,
+          "firstVerifiedMs": 838,
+          "evaluations": 55642,
+          "workers": 4,
+          "refinements": 2,
+          "verifiedExportMs": 2219
+        },
+        {
+          "sec": 2.31,
+          "area": 120,
+          "size": [
+            15,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "firstLayoutMs": 761,
+          "firstVerifiedMs": 845,
+          "evaluations": 55642,
+          "workers": 4,
+          "refinements": 2,
+          "verifiedExportMs": 2228
+        },
+        {
+          "sec": 2.271,
+          "area": 120,
+          "size": [
+            15,
+            8
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "firstLayoutMs": 754,
+          "firstVerifiedMs": 837,
+          "evaluations": 55642,
+          "workers": 4,
+          "refinements": 2,
+          "verifiedExportMs": 2188
+        }
+      ],
+      "oldMedianSeconds": 3.582,
+      "newMedianSeconds": 2.297,
+      "timeReductionPercent": 35.9
+    },
+    "x": {
+      "spec": {
+        "base": "武陵",
+        "targets": {
+          "息壤": 120
+        },
+        "external": [
+          "惰气"
+        ],
+        "onlyInputs": [
+          "清水",
+          "惰气"
+        ],
+        "exactCounts": {
+          "天有洪炉": 4,
+          "单口暗管": 1,
+          "双口暗管": 1,
+          "单口暗管入口": 0,
+          "双口暗管入口": 0
+        },
+        "maxSize": [
+          28,
+          15
+        ],
+        "observe": 3600
+      },
+      "new": [
+        {
+          "sec": 4.765,
+          "area": 420,
+          "size": [
+            28,
+            15
+          ],
+          "measured": [
+            120
+          ],
+          "exchange": "supplement",
+          "method": "paired-ovens",
+          "firstLayoutMs": 8,
+          "firstVerifiedMs": 2313,
+          "evaluations": 0,
+          "workers": 0,
+          "refinements": 0,
+          "verifiedExportMs": 4678
+        },
+        {
+          "sec": 4.754,
+          "area": 420,
+          "size": [
+            28,
+            15
+          ],
+          "measured": [
+            120
+          ],
+          "exchange": "supplement",
+          "method": "paired-ovens",
+          "firstLayoutMs": 9,
+          "firstVerifiedMs": 2266,
+          "evaluations": 0,
+          "workers": 0,
+          "refinements": 0,
+          "verifiedExportMs": 4668
+        },
+        {
+          "sec": 4.845,
+          "area": 420,
+          "size": [
+            28,
+            15
+          ],
+          "measured": [
+            120
+          ],
+          "exchange": "supplement",
+          "method": "paired-ovens",
+          "firstLayoutMs": 9,
+          "firstVerifiedMs": 2318,
+          "evaluations": 0,
+          "workers": 0,
+          "refinements": 0,
+          "verifiedExportMs": 4759
+        }
+      ],
+      "newMedianSeconds": 4.765
+    },
+    "battery": {
+      "spec": {
+        "targets": {
+          "高容谷地电池": 6
+        },
+        "base": "四号谷地",
+        "onlyInputs": [
+          "蓝铁矿",
+          "源矿"
+        ],
+        "observe": 1200
+      },
+      "old": [
+        {
+          "sec": 23.635,
+          "area": 1710,
+          "size": [
+            45,
+            38
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "supplement",
+          "method": "eda"
+        },
+        {
+          "sec": 23.431,
+          "area": 1710,
+          "size": [
+            45,
+            38
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "supplement",
+          "method": "eda"
+        }
+      ],
+      "new": [
+        {
+          "sec": 18.832,
+          "area": 1710,
+          "size": [
+            45,
+            38
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "supplement",
+          "method": "eda",
+          "firstLayoutMs": 1534,
+          "firstVerifiedMs": 5886,
+          "evaluations": 7560,
+          "workers": 1,
+          "refinements": 0,
+          "verifiedExportMs": 18725
+        },
+        {
+          "sec": 18.587,
+          "area": 1710,
+          "size": [
+            45,
+            38
+          ],
+          "measured": [
+            6
+          ],
+          "exchange": "supplement",
+          "method": "eda",
+          "firstLayoutMs": 1547,
+          "firstVerifiedMs": 5972,
+          "evaluations": 7560,
+          "workers": 1,
+          "refinements": 0,
+          "verifiedExportMs": 18488
+        }
+      ],
+      "oldMedianSeconds": 23.533,
+      "newMedianSeconds": 18.7095,
+      "timeReductionPercent": 20.5
+    }
+  },
+  "kernel": {
+    "description": "单线程搜索四核息壤，外框固定为 28×15，禁用技能模块组合。相同 6 个布局编号各 5 万次评估。两版均未布通。",
+    "before": {
+      "seconds": 22.549207598000002,
+      "results": [
+        {
+          "variant": 0,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3655,
+          "cost": 2300.037276060301,
+          "routes": 0
+        },
+        {
+          "variant": 1,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3363,
+          "cost": 1955.8123506351305,
+          "routes": 0
+        },
+        {
+          "variant": 2,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3219,
+          "cost": 1828.7804074452004,
+          "routes": 0
+        },
+        {
+          "variant": 3,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3551,
+          "cost": 2141.3054382969526,
+          "routes": 0
+        },
+        {
+          "variant": 4,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3481,
+          "cost": 1468.9927143696984,
+          "routes": 0
+        },
+        {
+          "variant": 5,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3200,
+          "cost": 2198.3890621703617,
+          "routes": 0
+        }
+      ]
+    },
+    "after": {
+      "seconds": 18.513786253000003,
+      "results": [
+        {
+          "variant": 0,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3655,
+          "cost": 2300.037276060301,
+          "routes": 0
+        },
+        {
+          "variant": 1,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3363,
+          "cost": 1955.8123506351305,
+          "routes": 0
+        },
+        {
+          "variant": 2,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3219,
+          "cost": 1828.7804074452004,
+          "routes": 0
+        },
+        {
+          "variant": 3,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3551,
+          "cost": 2141.3054382969526,
+          "routes": 0
+        },
+        {
+          "variant": 4,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3481,
+          "cost": 1468.9927143696984,
+          "routes": 0
+        },
+        {
+          "variant": 5,
+          "found": false,
+          "evaluations": 50000,
+          "moves": 3200,
+          "cost": 2198.3890621703617,
+          "routes": 0
+        }
+      ]
+    }
+  }
+}

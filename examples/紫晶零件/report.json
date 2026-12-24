@@ -1,0 +1,236 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "targets": {
+      "紫晶零件": 30
+    },
+    "mode": "compact",
+    "library": false,
+    "gpu": "off",
+    "workers": 4,
+    "attempts": 4,
+    "evaluations": 2500
+  },
+  "variant": 0,
+  "outline": {
+    "width": 3,
+    "height": 14
+  },
+  "search": {
+    "mode": "compact",
+    "workers": 4,
+    "attempts": 4,
+    "evaluations": 9000,
+    "refinements": 0,
+    "simulations": 2,
+    "gpu": {
+      "mode": "off",
+      "batches": 0,
+      "evaluations": 0,
+      "wideAttempts": 0
+    },
+    "moduleLayouts": 1,
+    "firstLayoutMs": 2,
+    "firstVerifiedMs": 39,
+    "lns": {
+      "attempts": 4,
+      "candidates": 0
+    },
+    "cpu": {
+      "limit": 4,
+      "initial": 4,
+      "peak": 4,
+      "refills": 5,
+      "completed": 9,
+      "changes": [],
+      "busyMs": 1400,
+      "elapsedMs": 776
+    },
+    "cpSat": {
+      "status": "OPTIMAL",
+      "branches": 2120,
+      "solveMs": 32,
+      "nodes": 5,
+      "links": 3,
+      "maxPath": 2,
+      "ms": 727,
+      "area": 42
+    },
+    "nextStart": 4,
+    "method": "cp-sat",
+    "searchMs": 819,
+    "verifiedExportMs": 830
+  },
+  "base": "四号谷地协议核心区",
+  "size": [
+    3,
+    14
+  ],
+  "powerKW": 30,
+  "counts": {
+    "配件机": 1,
+    "精炼炉": 1,
+    "仓库取货口": 1,
+    "协议储存箱": 1,
+    "供电桩": 1,
+    "直线传送带": 4
+  },
+  "targets": [
+    {
+      "itemId": "item_glass_cmpt",
+      "name": "紫晶零件",
+      "perMinute": 30,
+      "actual": 30
+    }
+  ],
+  "inputs": [
+    {
+      "itemId": "item_quartz_sand",
+      "name": "紫晶矿",
+      "perMinute": 30,
+      "actual": 30
+    }
+  ],
+  "ports": [
+    {
+      "id": "boundary:cp-in2",
+      "entityId": "cp-in2",
+      "role": "supply",
+      "itemId": "item_quartz_sand",
+      "name": "紫晶矿",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 0,
+      "y": 0
+    },
+    {
+      "id": "boundary:cp-box3",
+      "entityId": "cp-box3",
+      "role": "product",
+      "itemId": "item_glass_cmpt",
+      "name": "紫晶零件",
+      "perMinute": 30,
+      "actual": 30,
+      "x": 0,
+      "y": 11
+    }
+  ],
+  "streams": [],
+  "startup": [],
+  "connections": [],
+  "bus": "存取线：上侧贴合基地内置存取线",
+  "engine": "factorio-dense",
+  "ticksPerSecond": 2,
+  "warmup": 180,
+  "observed": 300,
+  "powerMode": "infinite",
+  "diagnostics": [],
+  "deviceStatuses": [
+    {
+      "entityId": "cp-m0",
+      "status": "normal"
+    },
+    {
+      "entityId": "cp-m1",
+      "status": "normal"
+    },
+    {
+      "entityId": "cp-in2",
+      "status": "idle"
+    },
+    {
+      "entityId": "cp-box3",
+      "status": "normal"
+    },
+    {
+      "entityId": "cp-post0",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt12",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt31",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt51",
+      "status": "normal"
+    },
+    {
+      "entityId": "belt56",
+      "status": "normal"
+    }
+  ],
+  "probes": [
+    {
+      "id": "item_glass_cmpt",
+      "amount": 150,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:cp-in2",
+      "amount": 150,
+      "perMinute": 30
+    },
+    {
+      "id": "boundary:cp-box3",
+      "amount": 150,
+      "perMinute": 30
+    },
+    {
+      "id": "stash-submit:cp-box3",
+      "amount": 0,
+      "perMinute": 0
+    }
+  ],
+  "exchange": {
+    "format": "akeblueprint/1",
+    "issueCodes": [
+      "BLUEPRINT_DESCRIPTION_UNSUPPORTED",
+      "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "SLOT_CONFIG_UNSUPPORTED"
+    ],
+    "geometry": true,
+    "simulated": true,
+    "targets": [
+      {
+        "itemId": "item_glass_cmpt",
+        "name": "紫晶零件",
+        "perMinute": 30,
+        "actual": 30
+      }
+    ]
+  },
+  "issues": [
+    {
+      "code": "BLUEPRINT_DESCRIPTION_UNSUPPORTED",
+      "severity": "warning",
+      "path": "description",
+      "message": "游戏蓝图不支持保存蓝图说明文本，导出后将丢失说明内容。"
+    },
+    {
+      "code": "SLOT_IGNORE_STOCK_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "cp-in2",
+      "path": "storageSlotGroups[0].slots[0].ignoreStock",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位无限库存设置（ignoreStock），导出后将恢复默认有限库存。"
+    },
+    {
+      "code": "SLOT_CONFIG_UNSUPPORTED",
+      "severity": "warning",
+      "entityId": "cp-in2",
+      "path": "storageSlotGroups[0].slots[0].lock",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "message": "游戏蓝图不支持槽位配置 lock，导出后将恢复默认行为。"
+    }
+  ]
+}

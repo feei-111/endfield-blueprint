@@ -1,0 +1,1728 @@
+{
+  "date": "2026-12-24",
+  "node": "26.15.0",
+  "cpu": "Intel Core Ultra 9 275HX",
+  "industrialPlanner": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "method": "上一版技能包与本轮新版 CLI 交替启动，记录从启动到写入成果的秒数及中位数。每次使用单独的输出父目录，不命中跨任务索引。默认 auto，以下 11 组不需要 GPU。对照完成后修正了宽批次回退、测试线程启动参数及复用游标，这三处不改变表中输入的搜索策略。",
+  "cases": {
+    "purple": {
+      "spec": {
+        "targets": {
+          "紫晶零件": 30
+        }
+      },
+      "before": [
+        {
+          "seconds": 0.152,
+          "size": [
+            6,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.14,
+          "size": [
+            6,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 1,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.14,
+          "size": [
+            6,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        }
+      ],
+      "after": [
+        {
+          "seconds": 0.146,
+          "size": [
+            6,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.146,
+          "size": [
+            6,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.144,
+          "size": [
+            6,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        }
+      ],
+      "beforeSeconds": 0.14,
+      "afterSeconds": 0.146,
+      "reductionPercent": -4.3
+    },
+    "multi": {
+      "spec": {
+        "targets": {
+          "紫晶零件": 30,
+          "蓝铁瓶": 15
+        },
+        "base": "四号谷地",
+        "maxSize": [
+          14,
+          12
+        ]
+      },
+      "before": [
+        {
+          "seconds": 0.147,
+          "size": [
+            12,
+            8
+          ],
+          "power": 50,
+          "observed": 300,
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.146,
+          "size": [
+            12,
+            8
+          ],
+          "power": 50,
+          "observed": 300,
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.145,
+          "size": [
+            12,
+            8
+          ],
+          "power": 50,
+          "observed": 300,
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        }
+      ],
+      "after": [
+        {
+          "seconds": 0.148,
+          "size": [
+            12,
+            8
+          ],
+          "power": 50,
+          "observed": 300,
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.147,
+          "size": [
+            12,
+            8
+          ],
+          "power": 50,
+          "observed": 300,
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.146,
+          "size": [
+            12,
+            8
+          ],
+          "power": 50,
+          "observed": 300,
+          "measured": [
+            30,
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-chains",
+          "layoutMs": 2,
+          "evaluations": 0
+        }
+      ],
+      "beforeSeconds": 0.146,
+      "afterSeconds": 0.147,
+      "reductionPercent": -0.7
+    },
+    "red": {
+      "spec": {
+        "targets": {
+          "赤铜零件": 30
+        },
+        "base": "武陵",
+        "maxSize": [
+          12,
+          10
+        ]
+      },
+      "before": [
+        {
+          "seconds": 1.212,
+          "size": [
+            9,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda-refine",
+          "layoutMs": 314,
+          "evaluations": 46793
+        },
+        {
+          "seconds": 1.24,
+          "size": [
+            9,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda-refine",
+          "layoutMs": 315,
+          "evaluations": 46793
+        },
+        {
+          "seconds": 1.219,
+          "size": [
+            9,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda-refine",
+          "layoutMs": 302,
+          "evaluations": 46793
+        }
+      ],
+      "after": [
+        {
+          "seconds": 1.231,
+          "size": [
+            9,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda-refine",
+          "layoutMs": 317,
+          "evaluations": 46793
+        },
+        {
+          "seconds": 1.26,
+          "size": [
+            9,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda-refine",
+          "layoutMs": 346,
+          "evaluations": 46793
+        },
+        {
+          "seconds": 1.222,
+          "size": [
+            9,
+            8
+          ],
+          "power": 30,
+          "observed": 300,
+          "measured": [
+            30
+          ],
+          "exchange": "supplement",
+          "method": "eda-refine",
+          "layoutMs": 316,
+          "evaluations": 46793
+        }
+      ],
+      "beforeSeconds": 1.219,
+      "afterSeconds": 1.231,
+      "reductionPercent": -1.0
+    },
+    "sip": {
+      "spec": {
+        "targets": {
+          "瓶装霞莓饮": 6
+        },
+        "base": "武陵",
+        "maxSize": [
+          12,
+          12
+        ]
+      },
+      "before": [
+        {
+          "seconds": 1.242,
+          "size": [
+            12,
+            8
+          ],
+          "power": 40,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 305,
+          "evaluations": 45379
+        },
+        {
+          "seconds": 1.249,
+          "size": [
+            12,
+            8
+          ],
+          "power": 40,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 306,
+          "evaluations": 45379
+        },
+        {
+          "seconds": 1.25,
+          "size": [
+            12,
+            8
+          ],
+          "power": 40,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 306,
+          "evaluations": 45379
+        }
+      ],
+      "after": [
+        {
+          "seconds": 0.155,
+          "size": [
+            12,
+            8
+          ],
+          "power": 40,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.15,
+          "size": [
+            12,
+            8
+          ],
+          "power": 40,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.143,
+          "size": [
+            12,
+            8
+          ],
+          "power": 40,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        }
+      ],
+      "beforeSeconds": 1.249,
+      "afterSeconds": 0.15,
+      "reductionPercent": 88.0
+    },
+    "pack": {
+      "spec": {
+        "targets": {
+          "高容谷地电池": 6
+        },
+        "base": "四号谷地",
+        "external": [
+          "钢制零件",
+          "致密源石粉末"
+        ],
+        "onlyInputs": [
+          "钢制零件",
+          "致密源石粉末"
+        ],
+        "maxSize": [
+          16,
+          10
+        ]
+      },
+      "before": [
+        {
+          "seconds": 1.935,
+          "size": [
+            15,
+            8
+          ],
+          "power": 25,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 685,
+          "evaluations": 55642
+        },
+        {
+          "seconds": 1.902,
+          "size": [
+            15,
+            8
+          ],
+          "power": 25,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 670,
+          "evaluations": 55642
+        },
+        {
+          "seconds": 1.888,
+          "size": [
+            15,
+            8
+          ],
+          "power": 25,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 656,
+          "evaluations": 55642
+        }
+      ],
+      "after": [
+        {
+          "seconds": 0.167,
+          "size": [
+            15,
+            8
+          ],
+          "power": 25,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 4,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.169,
+          "size": [
+            15,
+            8
+          ],
+          "power": 25,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 4,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.169,
+          "size": [
+            15,
+            8
+          ],
+          "power": 25,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 4,
+          "evaluations": 0
+        }
+      ],
+      "beforeSeconds": 1.902,
+      "afterSeconds": 0.169,
+      "reductionPercent": 91.1
+    },
+    "x": {
+      "spec": {
+        "base": "武陵",
+        "targets": {
+          "息壤": 120
+        },
+        "external": [
+          "惰气"
+        ],
+        "onlyInputs": [
+          "清水",
+          "惰气"
+        ],
+        "exactCounts": {
+          "天有洪炉": 4,
+          "单口暗管": 1,
+          "双口暗管": 1,
+          "单口暗管入口": 0,
+          "双口暗管入口": 0
+        },
+        "maxSize": [
+          28,
+          15
+        ],
+        "observe": 3600
+      },
+      "before": [
+        {
+          "seconds": 3.186,
+          "size": [
+            28,
+            15
+          ],
+          "power": 280,
+          "observed": 3600,
+          "measured": [
+            120
+          ],
+          "exchange": "supplement",
+          "method": "paired-ovens",
+          "layoutMs": 7,
+          "evaluations": 0
+        },
+        {
+          "seconds": 3.224,
+          "size": [
+            28,
+            15
+          ],
+          "power": 280,
+          "observed": 3600,
+          "measured": [
+            120
+          ],
+          "exchange": "supplement",
+          "method": "paired-ovens",
+          "layoutMs": 7,
+          "evaluations": 0
+        },
+        {
+          "seconds": 3.22,
+          "size": [
+            28,
+            15
+          ],
+          "power": 280,
+          "observed": 3600,
+          "measured": [
+            120
+          ],
+          "exchange": "supplement",
+          "method": "paired-ovens",
+          "layoutMs": 7,
+          "evaluations": 0
+        }
+      ],
+      "after": [
+        {
+          "seconds": 1.8,
+          "size": [
+            28,
+            15
+          ],
+          "power": 280,
+          "observed": 3600,
+          "measured": [
+            120
+          ],
+          "exchange": "supplement",
+          "method": "paired-ovens",
+          "layoutMs": 7,
+          "evaluations": 0
+        },
+        {
+          "seconds": 1.794,
+          "size": [
+            28,
+            15
+          ],
+          "power": 280,
+          "observed": 3600,
+          "measured": [
+            120
+          ],
+          "exchange": "supplement",
+          "method": "paired-ovens",
+          "layoutMs": 8,
+          "evaluations": 0
+        },
+        {
+          "seconds": 1.821,
+          "size": [
+            28,
+            15
+          ],
+          "power": 280,
+          "observed": 3600,
+          "measured": [
+            120
+          ],
+          "exchange": "supplement",
+          "method": "paired-ovens",
+          "layoutMs": 7,
+          "evaluations": 0
+        }
+      ],
+      "beforeSeconds": 3.22,
+      "afterSeconds": 1.8,
+      "reductionPercent": 44.1
+    },
+    "battery": {
+      "spec": {
+        "targets": {
+          "高容谷地电池": 6
+        },
+        "base": "四号谷地",
+        "onlyInputs": [
+          "蓝铁矿",
+          "源矿"
+        ],
+        "observe": 1200
+      },
+      "before": [
+        {
+          "seconds": 13.614,
+          "size": [
+            45,
+            38
+          ],
+          "power": 505,
+          "observed": 1200,
+          "measured": [
+            6
+          ],
+          "exchange": "supplement",
+          "method": "eda",
+          "layoutMs": 1292,
+          "evaluations": 7560
+        },
+        {
+          "seconds": 13.272,
+          "size": [
+            45,
+            38
+          ],
+          "power": 505,
+          "observed": 1200,
+          "measured": [
+            6
+          ],
+          "exchange": "supplement",
+          "method": "eda",
+          "layoutMs": 1209,
+          "evaluations": 7560
+        }
+      ],
+      "after": [
+        {
+          "seconds": 7.737,
+          "size": [
+            45,
+            38
+          ],
+          "power": 505,
+          "observed": 1200,
+          "measured": [
+            6
+          ],
+          "exchange": "supplement",
+          "method": "eda",
+          "layoutMs": 1134,
+          "evaluations": 7560
+        },
+        {
+          "seconds": 7.712,
+          "size": [
+            45,
+            38
+          ],
+          "power": 505,
+          "observed": 1200,
+          "measured": [
+            6
+          ],
+          "exchange": "supplement",
+          "method": "eda",
+          "layoutMs": 1147,
+          "evaluations": 7560
+        }
+      ],
+      "beforeSeconds": 13.443,
+      "afterSeconds": 7.7245,
+      "reductionPercent": 42.5
+    },
+    "mixed": {
+      "spec": {
+        "targets": {
+          "蓝铁瓶": 60,
+          "紫晶质瓶": 30
+        }
+      },
+      "before": [
+        {
+          "seconds": 2.121,
+          "size": [
+            18,
+            17
+          ],
+          "power": 70,
+          "observed": 300,
+          "measured": [
+            60,
+            30
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 778,
+          "evaluations": 67548
+        },
+        {
+          "seconds": 2.097,
+          "size": [
+            18,
+            17
+          ],
+          "power": 70,
+          "observed": 300,
+          "measured": [
+            60,
+            30
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 767,
+          "evaluations": 67548
+        },
+        {
+          "seconds": 2.116,
+          "size": [
+            18,
+            17
+          ],
+          "power": 70,
+          "observed": 300,
+          "measured": [
+            60,
+            30
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 747,
+          "evaluations": 67548
+        }
+      ],
+      "after": [
+        {
+          "seconds": 0.206,
+          "size": [
+            18,
+            11
+          ],
+          "power": 75,
+          "observed": 300,
+          "measured": [
+            60,
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 4,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.197,
+          "size": [
+            18,
+            11
+          ],
+          "power": 75,
+          "observed": 300,
+          "measured": [
+            60,
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.215,
+          "size": [
+            18,
+            11
+          ],
+          "power": 75,
+          "observed": 300,
+          "measured": [
+            60,
+            30
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 4,
+          "evaluations": 0
+        }
+      ],
+      "beforeSeconds": 2.116,
+      "afterSeconds": 0.206,
+      "reductionPercent": 90.3
+    },
+    "low": {
+      "spec": {
+        "targets": {
+          "低容谷地电池": 6
+        }
+      },
+      "before": [
+        {
+          "seconds": 1.382,
+          "size": [
+            9,
+            14
+          ],
+          "power": 60,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda-refine",
+          "layoutMs": 353,
+          "evaluations": 49692
+        },
+        {
+          "seconds": 1.359,
+          "size": [
+            9,
+            14
+          ],
+          "power": 60,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda-refine",
+          "layoutMs": 339,
+          "evaluations": 49692
+        },
+        {
+          "seconds": 1.355,
+          "size": [
+            9,
+            14
+          ],
+          "power": 60,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda-refine",
+          "layoutMs": 336,
+          "evaluations": 49692
+        }
+      ],
+      "after": [
+        {
+          "seconds": 0.176,
+          "size": [
+            9,
+            14
+          ],
+          "power": 60,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.167,
+          "size": [
+            9,
+            14
+          ],
+          "power": 60,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.165,
+          "size": [
+            9,
+            14
+          ],
+          "power": 60,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        }
+      ],
+      "beforeSeconds": 1.359,
+      "afterSeconds": 0.167,
+      "reductionPercent": 87.7
+    },
+    "mid": {
+      "spec": {
+        "targets": {
+          "中容谷地电池": 6
+        }
+      },
+      "before": [
+        {
+          "seconds": 2.073,
+          "size": [
+            18,
+            13
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda-refine",
+          "layoutMs": 783,
+          "evaluations": 54755
+        },
+        {
+          "seconds": 2.064,
+          "size": [
+            18,
+            13
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda-refine",
+          "layoutMs": 785,
+          "evaluations": 54755
+        },
+        {
+          "seconds": 2.06,
+          "size": [
+            18,
+            13
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "eda-refine",
+          "layoutMs": 773,
+          "evaluations": 54755
+        }
+      ],
+      "after": [
+        {
+          "seconds": 0.231,
+          "size": [
+            15,
+            15
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.226,
+          "size": [
+            15,
+            15
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.247,
+          "size": [
+            15,
+            15
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            6
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        }
+      ],
+      "beforeSeconds": 2.064,
+      "afterSeconds": 0.231,
+      "reductionPercent": 88.8
+    },
+    "steel": {
+      "spec": {
+        "targets": {
+          "钢制零件": 15
+        },
+        "external": [
+          "砂叶粉末"
+        ]
+      },
+      "before": [
+        {
+          "seconds": 1.25,
+          "size": [
+            13,
+            9
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            15
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 351,
+          "evaluations": 67138
+        },
+        {
+          "seconds": 1.268,
+          "size": [
+            13,
+            9
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            15
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 355,
+          "evaluations": 67138
+        },
+        {
+          "seconds": 1.293,
+          "size": [
+            13,
+            9
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            15
+          ],
+          "exchange": "direct",
+          "method": "eda",
+          "layoutMs": 366,
+          "evaluations": 67138
+        }
+      ],
+      "after": [
+        {
+          "seconds": 0.164,
+          "size": [
+            13,
+            9
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.165,
+          "size": [
+            13,
+            9
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        },
+        {
+          "seconds": 0.165,
+          "size": [
+            13,
+            9
+          ],
+          "power": 90,
+          "observed": 300,
+          "measured": [
+            15
+          ],
+          "exchange": "direct",
+          "method": "paired-trees",
+          "layoutMs": 3,
+          "evaluations": 0
+        }
+      ],
+      "beforeSeconds": 1.268,
+      "afterSeconds": 0.165,
+      "reductionPercent": 87.0
+    }
+  },
+  "gpuComparison": {
+    "method": "同一版通用搜索单线程，禁用模块，四核息壤 28×15，不限制暗管数量。交替运行编号 0 到 5，每次 50000 评估。GPU 辅助组按轮序交替标准和宽批次。统计含适配器启动，不含进程启动和成图复测。两组均未找到可布通的布局。",
+    "spec": {
+      "base": "武陵",
+      "targets": {
+        "息壤": 120
+      },
+      "external": [
+        "惰气"
+      ],
+      "onlyInputs": [
+        "清水",
+        "惰气"
+      ],
+      "maxSize": [
+        28,
+        15
+      ],
+      "observe": 3600
+    },
+    "cpuMs": 13290,
+    "gpuWithStartupMs": 11465,
+    "reductionPercent": 13.7,
+    "runs": [
+      {
+        "variant": 0,
+        "gpu": true,
+        "wide": false,
+        "ms": 2346,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 2768
+      },
+      {
+        "variant": 0,
+        "gpu": false,
+        "wide": false,
+        "ms": 2265,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 0
+      },
+      {
+        "variant": 1,
+        "gpu": false,
+        "wide": false,
+        "ms": 2239,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 0
+      },
+      {
+        "variant": 1,
+        "gpu": true,
+        "wide": true,
+        "ms": 1730,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 8192
+      },
+      {
+        "variant": 2,
+        "gpu": true,
+        "wide": false,
+        "ms": 1957,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 2768
+      },
+      {
+        "variant": 2,
+        "gpu": false,
+        "wide": false,
+        "ms": 2157,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 0
+      },
+      {
+        "variant": 3,
+        "gpu": false,
+        "wide": false,
+        "ms": 2178,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 0
+      },
+      {
+        "variant": 3,
+        "gpu": true,
+        "wide": true,
+        "ms": 1688,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 8192
+      },
+      {
+        "variant": 4,
+        "gpu": true,
+        "wide": false,
+        "ms": 1998,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 2768
+      },
+      {
+        "variant": 4,
+        "gpu": false,
+        "wide": false,
+        "ms": 2211,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 0
+      },
+      {
+        "variant": 5,
+        "gpu": false,
+        "wide": false,
+        "ms": 2240,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 0
+      },
+      {
+        "variant": 5,
+        "gpu": true,
+        "wide": true,
+        "ms": 1696,
+        "evals": 50000,
+        "success": false,
+        "gpuEvals": 8192
+      }
+    ],
+    "startupMs": 50,
+    "log": {
+      "adapter": "nvidia-geforce-rtx-5070-ti-laptop-gpu",
+      "batches": 24,
+      "evaluations": 32880,
+      "kernelMs": 181,
+      "wallMs": 338,
+      "uploadedBytes": 447524
+    }
+  },
+  "gpuCliRuns": [
+    {
+      "spec": {
+        "base": "武陵",
+        "targets": {
+          "息壤": 120
+        },
+        "external": [
+          "惰气"
+        ],
+        "onlyInputs": [
+          "清水",
+          "惰气"
+        ],
+        "exactCounts": {
+          "天有洪炉": 4,
+          "单口暗管": 1,
+          "双口暗管": 1,
+          "单口暗管入口": 0,
+          "双口暗管入口": 0
+        },
+        "maxSize": [
+          28,
+          15
+        ],
+        "observe": 180,
+        "gpu": "on",
+        "mode": "compact",
+        "attempts": 4,
+        "workers": 4,
+        "evaluations": 50000,
+        "library": false
+      },
+      "k": "x",
+      "rep": 0,
+      "target": 120,
+      "size": [
+        28,
+        15
+      ],
+      "search": {
+        "mode": "compact",
+        "workers": 4,
+        "attempts": 4,
+        "evaluations": 200000,
+        "refinements": 0,
+        "simulations": 1,
+        "gpu": {
+          "mode": "on",
+          "batches": 16,
+          "evaluations": 20512,
+          "wideAttempts": 2,
+          "adapter": "nvidia-geforce-rtx-5070-ti-laptop-gpu",
+          "kernelMs": 101,
+          "wallMs": 286,
+          "uploadedBytes": 612908
+        },
+        "moduleLayouts": 45,
+        "firstLayoutMs": 8,
+        "firstVerifiedMs": 296,
+        "nextStart": 4,
+        "method": "paired-ovens",
+        "searchMs": 2968,
+        "verifiedExportMs": 3388
+      },
+      "exchange": "supplement"
+    },
+    {
+      "spec": {
+        "targets": {
+          "赤铜零件": 30
+        },
+        "base": "武陵",
+        "maxSize": [
+          12,
+          10
+        ],
+        "gpu": "on",
+        "attempts": 3,
+        "evaluations": 12000,
+        "workers": 3,
+        "library": false
+      },
+      "k": "red",
+      "rep": 0,
+      "target": 30,
+      "size": [
+        9,
+        10
+      ],
+      "search": {
+        "mode": "auto",
+        "workers": 3,
+        "attempts": 3,
+        "evaluations": 15068,
+        "refinements": 0,
+        "simulations": 1,
+        "gpu": {
+          "mode": "on",
+          "batches": 2,
+          "evaluations": 8064,
+          "wideAttempts": 1,
+          "adapter": "nvidia-geforce-rtx-5070-ti-laptop-gpu",
+          "kernelMs": 3,
+          "wallMs": 127,
+          "uploadedBytes": 19088
+        },
+        "firstLayoutMs": 426,
+        "firstVerifiedMs": 498,
+        "nextStart": 3,
+        "method": "eda",
+        "searchMs": 528,
+        "verifiedExportMs": 602
+      },
+      "exchange": "supplement"
+    },
+    {
+      "spec": {
+        "base": "武陵",
+        "targets": {
+          "息壤": 120
+        },
+        "external": [
+          "惰气"
+        ],
+        "onlyInputs": [
+          "清水",
+          "惰气"
+        ],
+        "exactCounts": {
+          "天有洪炉": 4,
+          "单口暗管": 1,
+          "双口暗管": 1,
+          "单口暗管入口": 0,
+          "双口暗管入口": 0
+        },
+        "maxSize": [
+          28,
+          15
+        ],
+        "observe": 180,
+        "gpu": "on",
+        "mode": "compact",
+        "attempts": 4,
+        "workers": 4,
+        "evaluations": 50000,
+        "library": false
+      },
+      "k": "x",
+      "rep": 1,
+      "target": 120,
+      "size": [
+        28,
+        15
+      ],
+      "search": {
+        "mode": "compact",
+        "workers": 4,
+        "attempts": 4,
+        "evaluations": 200000,
+        "refinements": 0,
+        "simulations": 1,
+        "gpu": {
+          "mode": "on",
+          "batches": 16,
+          "evaluations": 20512,
+          "wideAttempts": 2,
+          "adapter": "nvidia-geforce-rtx-5070-ti-laptop-gpu",
+          "kernelMs": 102,
+          "wallMs": 298,
+          "uploadedBytes": 638672
+        },
+        "moduleLayouts": 45,
+        "firstLayoutMs": 8,
+        "firstVerifiedMs": 256,
+        "nextStart": 4,
+        "method": "paired-ovens",
+        "searchMs": 2935,
+        "verifiedExportMs": 3387
+      },
+      "exchange": "supplement"
+    },
+    {
+      "spec": {
+        "targets": {
+          "高容谷地电池": 6
+        },
+        "base": "四号谷地",
+        "onlyInputs": [
+          "蓝铁矿",
+          "源矿"
+        ],
+        "observe": 1200,
+        "gpu": "on",
+        "attempts": 1,
+        "evaluations": 50000,
+        "library": false
+      },
+      "k": "battery",
+      "rep": 0,
+      "target": 6,
+      "size": [
+        45,
+        38
+      ],
+      "search": {
+        "mode": "auto",
+        "workers": 1,
+        "attempts": 1,
+        "evaluations": 7560,
+        "refinements": 0,
+        "simulations": 1,
+        "gpu": {
+          "mode": "on",
+          "batches": 1,
+          "evaluations": 512,
+          "wideAttempts": 0,
+          "adapter": "nvidia-geforce-rtx-5070-ti-laptop-gpu",
+          "kernelMs": 36,
+          "wallMs": 151,
+          "uploadedBytes": 72472
+        },
+        "firstLayoutMs": 1292,
+        "firstVerifiedMs": 5149,
+        "nextStart": 1,
+        "method": "eda",
+        "searchMs": 5203,
+        "verifiedExportMs": 9106
+      },
+      "exchange": "supplement"
+    },
+    {
+      "spec": {
+        "base": "武陵",
+        "targets": {
+          "息壤": 120
+        },
+        "external": [
+          "惰气"
+        ],
+        "onlyInputs": [
+          "清水",
+          "惰气"
+        ],
+        "exactCounts": {
+          "天有洪炉": 4,
+          "单口暗管": 1,
+          "双口暗管": 1,
+          "单口暗管入口": 0,
+          "双口暗管入口": 0
+        },
+        "maxSize": [
+          28,
+          15
+        ],
+        "observe": 180,
+        "gpu": "on",
+        "mode": "compact",
+        "attempts": 4,
+        "workers": 4,
+        "evaluations": 50000,
+        "library": false
+      },
+      "k": "x",
+      "rep": 2,
+      "target": 120,
+      "size": [
+        28,
+        15
+      ],
+      "search": {
+        "mode": "compact",
+        "workers": 4,
+        "attempts": 4,
+        "evaluations": 200000,
+        "refinements": 0,
+        "simulations": 1,
+        "gpu": {
+          "mode": "on",
+          "batches": 16,
+          "evaluations": 20512,
+          "wideAttempts": 2,
+          "adapter": "nvidia-geforce-rtx-5070-ti-laptop-gpu",
+          "kernelMs": 95,
+          "wallMs": 269,
+          "uploadedBytes": 612908
+        },
+        "moduleLayouts": 45,
+        "firstLayoutMs": 9,
+        "firstVerifiedMs": 250,
+        "nextStart": 4,
+        "method": "paired-ovens",
+        "searchMs": 2843,
+        "verifiedExportMs": 3231
+      },
+      "exchange": "supplement"
+    }
+  ],
+  "incrementalScoring": {
+    "method": "相同编号和固定外框，单线程 CPU，旧引擎与增量评分引擎协同测试。对比剔除计时、随机文档 ID 的候选与轨迹。",
+    "pairsMatched": 67,
+    "fourOvens300kMs": [
+      15920,
+      13981
+    ],
+    "batteryVariant0TwoRunsMs": [
+      2569,
+      2405
+    ]
+  },
+  "validation": {
+    "skillTestsPassed": 21,
+    "upstream": {
+      "eslint": true,
+      "tsc": true,
+      "build": true,
+      "normalPassed": 6337,
+      "normalFailed": [
+        "canvas-panel.test.tsx 长按指示位置",
+        "left-dock.test.tsx 基地切换失败提示"
+      ],
+      "notRun": [
+        "E2E",
+        "Blueprint"
+      ]
+    }
+  }
+}

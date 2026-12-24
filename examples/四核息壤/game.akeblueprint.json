@@ -1,0 +1,1474 @@
+{
+  "format": "akeblueprint/1",
+  "blueprint_name": "息壤 120/min",
+  "blue_print_data": {
+    "name": "息壤 120/min",
+    "bp_size": {
+      "x_len": 28,
+      "z_len": 15
+    },
+    "nodes": [
+      {
+        "template_id": "udpipe_unloader_1",
+        "node_id": 1,
+        "transform": {
+          "position": {
+            "x": 2,
+            "z": 1
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 1.5,
+              "z": 2.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        }
+      },
+      {
+        "template_id": "seedcollector_1",
+        "node_id": 2,
+        "transform": {
+          "position": {
+            "x": 1,
+            "z": 14
+          },
+          "direction": {
+            "y": 90
+          },
+          "interactive_param": {
+            "position": {
+              "x": 3.5,
+              "z": 12.5
+            },
+            "rotation": {
+              "y": 90
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "planter_1",
+        "node_id": 3,
+        "transform": {
+          "position": {
+            "x": 5,
+            "z": 5
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 3.5,
+              "z": 7.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "liquid"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "log_pipe_connector",
+        "node_id": 4,
+        "transform": {
+          "position": {
+            "x": 3,
+            "z": 4
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 3.5,
+              "z": 4.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "storager_1",
+        "node_id": 5,
+        "transform": {
+          "position": {
+            "x": 3,
+            "z": 2
+          },
+          "direction": {
+            "y": 90
+          },
+          "interactive_param": {
+            "position": {
+              "x": 4.5,
+              "z": 1.5
+            },
+            "rotation": {
+              "y": 90
+            }
+          }
+        }
+      },
+      {
+        "template_id": "log_connector",
+        "node_id": 6,
+        "transform": {
+          "position": {
+            "x": 6,
+            "z": 10
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 6.5,
+              "z": 10.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "log_connector",
+        "node_id": 7,
+        "transform": {
+          "position": {
+            "x": 6,
+            "z": 9
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 6.5,
+              "z": 9.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "log_connector",
+        "node_id": 8,
+        "transform": {
+          "position": {
+            "x": 6,
+            "z": 8
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 6.5,
+              "z": 8.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "log_pipe_splitter",
+        "node_id": 9,
+        "transform": {
+          "position": {
+            "x": 6,
+            "z": 1
+          },
+          "direction": {
+            "y": 180
+          },
+          "interactive_param": {
+            "position": {
+              "x": 6.5,
+              "z": 1.5
+            },
+            "rotation": {
+              "y": 180
+            }
+          }
+        }
+      },
+      {
+        "template_id": "power_diffuser_1",
+        "node_id": 10,
+        "transform": {
+          "position": {
+            "x": 7,
+            "z": 6
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 8,
+              "z": 7
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "xiranite_oven_1",
+        "node_id": 11,
+        "transform": {
+          "position": {
+            "x": 12,
+            "z": 13
+          },
+          "direction": {
+            "y": 180
+          },
+          "interactive_param": {
+            "position": {
+              "x": 10.5,
+              "z": 11.5
+            },
+            "rotation": {
+              "y": 180
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "gasliquid"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "xiranite_oven_1",
+        "node_id": 12,
+        "transform": {
+          "position": {
+            "x": 8,
+            "z": 1
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 10.5,
+              "z": 3.5
+            },
+            "rotation": {}
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "gasliquid"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "log_pipe_conditioner",
+        "node_id": 13,
+        "transform": {
+          "position": {
+            "x": 9,
+            "y": 3,
+            "z": 14
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 9.5,
+              "y": 3,
+              "z": 14.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 42,
+            "com_pos": 141,
+            "fluid_valve": {
+              "selected_item_id": "item_gas_inert",
+              "speed_limit_enable": true,
+              "speed_limit": 6
+            }
+          }
+        ],
+        "product_icon": "item_gas_inert"
+      },
+      {
+        "template_id": "furnance_1",
+        "node_id": 14,
+        "transform": {
+          "position": {
+            "x": 11,
+            "z": 6
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 10.5,
+              "z": 7.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "log_pipe_connector",
+        "node_id": 15,
+        "transform": {
+          "position": {
+            "x": 13,
+            "z": 11
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 13.5,
+              "z": 11.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "vaporizer_1",
+        "node_id": 16,
+        "transform": {
+          "position": {
+            "x": 13,
+            "z": 8
+          },
+          "direction": {
+            "y": 90
+          },
+          "interactive_param": {
+            "position": {
+              "x": 14.5,
+              "z": 7.5
+            },
+            "rotation": {
+              "y": 90
+            }
+          }
+        }
+      },
+      {
+        "template_id": "log_pipe_splitter",
+        "node_id": 17,
+        "transform": {
+          "position": {
+            "x": 13,
+            "z": 0
+          },
+          "direction": {
+            "y": 90
+          },
+          "interactive_param": {
+            "position": {
+              "x": 13.5,
+              "z": 0.5
+            },
+            "rotation": {
+              "y": 90
+            }
+          }
+        }
+      },
+      {
+        "template_id": "xiranite_oven_1",
+        "node_id": 18,
+        "transform": {
+          "position": {
+            "x": 14,
+            "z": 1
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 16.5,
+              "z": 3.5
+            },
+            "rotation": {}
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "gasliquid"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "xiranite_oven_1",
+        "node_id": 19,
+        "transform": {
+          "position": {
+            "x": 19,
+            "z": 13
+          },
+          "direction": {
+            "y": 180
+          },
+          "interactive_param": {
+            "position": {
+              "x": 17.5,
+              "z": 11.5
+            },
+            "rotation": {
+              "y": 180
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "gasliquid"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "furnance_1",
+        "node_id": 20,
+        "transform": {
+          "position": {
+            "x": 17,
+            "z": 8
+          },
+          "direction": {
+            "y": 90
+          },
+          "interactive_param": {
+            "position": {
+              "x": 18.5,
+              "z": 7.5
+            },
+            "rotation": {
+              "y": 90
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "power_diffuser_1",
+        "node_id": 21,
+        "transform": {
+          "position": {
+            "x": 19,
+            "z": 4
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 20,
+              "z": 5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "log_pipe_splitter",
+        "node_id": 22,
+        "transform": {
+          "position": {
+            "x": 20,
+            "z": 11
+          },
+          "direction": {
+            "y": 180
+          },
+          "interactive_param": {
+            "position": {
+              "x": 20.5,
+              "z": 11.5
+            },
+            "rotation": {
+              "y": 180
+            }
+          }
+        }
+      },
+      {
+        "template_id": "storager_1",
+        "node_id": 23,
+        "transform": {
+          "position": {
+            "x": 22,
+            "z": 0
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 21.5,
+              "z": 1.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        }
+      },
+      {
+        "template_id": "log_connector",
+        "node_id": 24,
+        "transform": {
+          "position": {
+            "x": 21,
+            "z": 10
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 21.5,
+              "z": 10.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "log_connector",
+        "node_id": 25,
+        "transform": {
+          "position": {
+            "x": 21,
+            "z": 8
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 21.5,
+              "z": 8.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "log_connector",
+        "node_id": 26,
+        "transform": {
+          "position": {
+            "x": 21,
+            "z": 6
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 21.5,
+              "z": 6.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "seedcollector_1",
+        "node_id": 27,
+        "transform": {
+          "position": {
+            "x": 26,
+            "z": 10
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 24.5,
+              "z": 12.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "planter_1",
+        "node_id": 28,
+        "transform": {
+          "position": {
+            "x": 22,
+            "z": 8
+          },
+          "direction": {
+            "y": 90
+          },
+          "interactive_param": {
+            "position": {
+              "x": 24.5,
+              "z": 6.5
+            },
+            "rotation": {
+              "y": 90
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "liquid"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "udpipe_unloader_2",
+        "node_id": 29,
+        "transform": {
+          "position": {
+            "x": 27,
+            "z": 0
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 25.5,
+              "z": 1.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        }
+      },
+      {
+        "template_id": "log_pipe_splitter",
+        "node_id": 30,
+        "transform": {
+          "position": {
+            "x": 24,
+            "z": 9
+          },
+          "direction": {
+            "y": 90
+          },
+          "interactive_param": {
+            "position": {
+              "x": 24.5,
+              "z": 9.5
+            },
+            "rotation": {
+              "y": 90
+            }
+          }
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 31,
+        "transform": {
+          "direction_in": {
+            "y": 270
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 0,
+              "z": 10
+            },
+            {
+              "x": 0,
+              "z": 9
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 32,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 270
+          },
+          "points": [
+            {
+              "x": 6,
+              "z": 7
+            },
+            {
+              "x": 6,
+              "z": 2
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 33,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 270
+          },
+          "points": [
+            {
+              "x": 7,
+              "z": 9
+            },
+            {
+              "x": 7,
+              "z": 10
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 34,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 7,
+              "z": 8
+            },
+            {
+              "x": 8,
+              "z": 8
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 35,
+        "transform": {
+          "direction_in": {},
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 8,
+              "z": 14
+            },
+            {
+              "x": 6,
+              "z": 14
+            },
+            {
+              "x": 6,
+              "z": 11
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 36,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 270
+          },
+          "points": [
+            {
+              "x": 8,
+              "z": 0
+            },
+            {
+              "x": 6,
+              "z": 0
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 37,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {},
+          "points": [
+            {
+              "x": 12,
+              "z": 8
+            },
+            {
+              "x": 12,
+              "z": 8
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 38,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 12,
+              "z": 6
+            },
+            {
+              "x": 12,
+              "z": 6
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 39,
+        "transform": {
+          "direction_in": {
+            "y": 270
+          },
+          "direction_out": {},
+          "points": [
+            {
+              "x": 16,
+              "z": 8
+            },
+            {
+              "x": 16,
+              "z": 8
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 40,
+        "transform": {
+          "direction_in": {
+            "y": 270
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 16,
+              "z": 6
+            },
+            {
+              "x": 16,
+              "z": 6
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 41,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 18,
+              "z": 0
+            },
+            {
+              "x": 19,
+              "z": 0
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 42,
+        "transform": {
+          "direction_in": {},
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 19,
+              "z": 14
+            },
+            {
+              "x": 21,
+              "z": 14
+            },
+            {
+              "x": 21,
+              "z": 11
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 43,
+        "transform": {
+          "direction_in": {
+            "y": 270
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 20,
+              "z": 8
+            },
+            {
+              "x": 20,
+              "z": 10
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 44,
+        "transform": {
+          "direction_in": {
+            "y": 270
+          },
+          "direction_out": {
+            "y": 270
+          },
+          "points": [
+            {
+              "x": 20,
+              "z": 6
+            },
+            {
+              "x": 20,
+              "z": 6
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 45,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 21,
+              "z": 9
+            },
+            {
+              "x": 21,
+              "z": 9
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 46,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 21,
+              "z": 7
+            },
+            {
+              "x": 21,
+              "z": 7
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 47,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 21,
+              "z": 5
+            },
+            {
+              "x": 21,
+              "z": 3
+            },
+            {
+              "x": 19,
+              "z": 3
+            },
+            {
+              "x": 19,
+              "z": 2
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 48,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 270
+          },
+          "points": [
+            {
+              "x": 27,
+              "z": 10
+            },
+            {
+              "x": 27,
+              "z": 8
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 49,
+        "transform": {
+          "direction_in": {},
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 1,
+              "y": 3,
+              "z": 4
+            },
+            {
+              "x": 2,
+              "y": 3,
+              "z": 4
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 50,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 4,
+              "y": 3,
+              "z": 4
+            },
+            {
+              "x": 6,
+              "y": 3,
+              "z": 4
+            },
+            {
+              "x": 6,
+              "y": 3,
+              "z": 8
+            },
+            {
+              "x": 7,
+              "y": 3,
+              "z": 8
+            },
+            {
+              "x": 7,
+              "y": 3,
+              "z": 14
+            },
+            {
+              "x": 8,
+              "y": 3,
+              "z": 14
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 51,
+        "transform": {
+          "direction_in": {},
+          "direction_out": {},
+          "points": [
+            {
+              "x": 6,
+              "y": 3,
+              "z": 2
+            },
+            {
+              "x": 6,
+              "y": 3,
+              "z": 3
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "z": 3
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 52,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 7,
+              "y": 3,
+              "z": 1
+            },
+            {
+              "x": 7,
+              "y": 3,
+              "z": 3
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 53,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 10,
+              "y": 3,
+              "z": 14
+            },
+            {
+              "x": 13,
+              "y": 3,
+              "z": 14
+            },
+            {
+              "x": 13,
+              "y": 3,
+              "z": 12
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 54,
+        "transform": {
+          "direction_in": {
+            "y": 270
+          },
+          "direction_out": {},
+          "points": [
+            {
+              "x": 12,
+              "y": 3,
+              "z": 0
+            },
+            {
+              "x": 6,
+              "y": 3,
+              "z": 0
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 55,
+        "transform": {
+          "direction_in": {
+            "y": 180
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 13,
+              "y": 3,
+              "z": 10
+            },
+            {
+              "x": 13,
+              "y": 3,
+              "z": 9
+            },
+            {
+              "x": 14,
+              "y": 3,
+              "z": 9
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 56,
+        "transform": {
+          "direction_in": {},
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 13,
+              "y": 3,
+              "z": 1
+            },
+            {
+              "x": 13,
+              "y": 3,
+              "z": 3
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 57,
+        "transform": {
+          "direction_in": {},
+          "direction_out": {
+            "y": 270
+          },
+          "points": [
+            {
+              "x": 20,
+              "y": 3,
+              "z": 12
+            },
+            {
+              "x": 20,
+              "y": 3,
+              "z": 14
+            },
+            {
+              "x": 14,
+              "y": 3,
+              "z": 14
+            },
+            {
+              "x": 14,
+              "y": 3,
+              "z": 11
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 58,
+        "transform": {
+          "direction_in": {
+            "y": 270
+          },
+          "direction_out": {},
+          "points": [
+            {
+              "x": 23,
+              "y": 3,
+              "z": 9
+            },
+            {
+              "x": 20,
+              "y": 3,
+              "z": 9
+            },
+            {
+              "x": 20,
+              "y": 3,
+              "z": 10
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 59,
+        "transform": {
+          "direction_in": {},
+          "direction_out": {
+            "y": 270
+          },
+          "points": [
+            {
+              "x": 24,
+              "y": 3,
+              "z": 3
+            },
+            {
+              "x": 19,
+              "y": 3,
+              "z": 3
+            },
+            {
+              "x": 19,
+              "y": 3,
+              "z": 0
+            },
+            {
+              "x": 14,
+              "y": 3,
+              "z": 0
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 60,
+        "transform": {
+          "direction_in": {},
+          "direction_out": {
+            "y": 270
+          },
+          "points": [
+            {
+              "x": 26,
+              "y": 3,
+              "z": 3
+            },
+            {
+              "x": 27,
+              "y": 3,
+              "z": 3
+            },
+            {
+              "x": 27,
+              "y": 3,
+              "z": 9
+            },
+            {
+              "x": 25,
+              "y": 3,
+              "z": 9
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "share_code": ""
+}

@@ -1,0 +1,904 @@
+--- a/src/blueprint-planner/candidate.ts
++++ b/src/blueprint-planner/candidate.ts
+@@ -797,7 +797,8 @@
+       enterPhase("layout");
+       // 缩边可能只切掉空地或旧线路；先检验已有摆位，避免在首次复用前随机扰动已验证结构。
+       // 硬件后端只决定批量执行器，不改变可行布局检查和布线反馈的节奏。
+-      const feasible = await search.advance(inspectSeed ? 0 : Math.min(search instanceof PartitionLayoutSearch ? Infinity : 750,
++      const slice = search instanceof CompactLayoutSearch && search.wideBatchReady ? 4096 : 750;
++      const feasible = await search.advance(inspectSeed ? 0 : Math.min(search instanceof PartitionLayoutSearch ? Infinity : slice,
+         statistics.evaluationLimit - statistics.evaluations), checkBudget);
+       inspectSeed = false;
+       if (diagnostics) { diagnostics.layoutChecks++; if (feasible) diagnostics.feasibleLayouts++; }
+--- a/src/blueprint-planner/compact-layout.ts
++++ b/src/blueprint-planner/compact-layout.ts
+@@ -6,7 +6,7 @@
+ import { yieldPlannerTask } from "./yield-task";
+ import type { RegistryContract } from "@/domain/registry/registry-contract";
+ import type { PlannerSearchSeed } from "./search-seed";
+-import type { GridPoint, GridRotation } from "@/domain/shared/grid";
++import type { GridPoint, GridRect, GridRotation } from "@/domain/shared/grid";
+ import { resolveEntityGridRect, resolveGasDiffusionRangeGridRect, resolvePowerRangeGridRect, areGridRectsIntersecting } from "@/shared/geometry/power-range";
+ import { allowsPlannerOverlap, getPlannerPorts, opposite, plannerPortGroupStorageKey, ROTATIONS, type PlannerPort } from "./geometry";
+ import type { LogisticsKind } from "@/domain/shared/logistics";
+@@ -48,7 +48,7 @@
+ interface Edge { source: number; target: number; sourceKey: string; targetKey: string; weight: number; minimumCells: number; penaltyKey: string; }
+ // 2026-10-14：代价保留 JavaScript Number 的完整精度；固定普通数组避免 Float64 读取的装箱分配。
+ // AI-CORRECTION 2026-10-14：对照确认总分配略降，但未单独证明装箱是原因；原原因解释不作为定论。
+-interface PortAssignmentWorkspace { costs: number[]; chosen: Int32Array; next: Int32Array; prefixCosts: number[]; bestKeys: string[]; bestCost: number; }
++interface PortAssignmentWorkspace { costs: number[]; chosen: Int32Array; next: Int32Array; prefixCosts: number[]; bestKeys: string[]; bestCost: number; oppositeKeys: string[]; }
+ interface Evaluation { cost: number; wireLength: number; feasible: boolean; conflicts: NonNullable<PlannerSearchStatistics["remainingConflicts"]>; }
+ 
+ /** 布局和等价端口分配属于同一提案，回退时必须同时恢复。 */
+@@ -107,7 +107,13 @@
+   private readonly penalties = new Map<string, number>();
+   private readonly portPenalties = new Map<number, Map<string, number>>();
+   private readonly placedPorts = new Map<number, Map<string, { x: number; y: number; rotation: number; port: PlannerPort }>>();
+-  private readonly assignmentCosts = new Map<object, PortAssignmentWorkspace>();
++  // 两轮顺序重配会读取不同的对端端口，按轮分别保留上次输入和输出。
++  private readonly assignmentCosts = [new Map<object, PortAssignmentWorkspace>(), new Map<object, PortAssignmentWorkspace>()];
++  private readonly changedPorts: Uint8Array;
++  private readonly scoredTurns: Uint16Array;
++  private readonly gasRanges: Array<{ index: number; itemId: string; ranges: GridRect[] }>;
++  private overlapArea = 0;
++  private incrementalSteps = 0;
+   private readonly previousPoses: Pose[] = [];
+ // AI-REMOVED 2026-10-14:
+ // Reason: 每次 clear 后重新 set 会反复分配哈希表；坐标键已有紧凑编码。
+@@ -186,6 +192,14 @@
+         .map(port => [portKey(port), port])) };
+     }));
+     this.overlaps = Uint8Array.from(network.nodes.flatMap(a => network.nodes.map(b => Number(allowsPlannerOverlap(registry, a.definition, b.definition)))));
++    this.changedPorts = new Uint8Array(this.poses.length);
++    this.scoredTurns = new Uint16Array(this.poses.length);
++    this.gasRanges = network.nodes.flatMap((node, index) => {
++      const gas = node.recipe?.environmentOutput;
++      return gas ? [{ index, itemId: gas.itemId, ranges: ROTATIONS.map(rotation => resolveGasDiffusionRangeGridRect({
++        entity: { ...node.entity, position: { x: 0, y: 0 }, rotation }, definition: node.definition, rangeId: gas.rangeId,
++      })) }] : [];
++    });
+     this.logistics = network.nodes.map(node => registry.queries.isGeneralLogisticsDevice(node.definition.id));
+     this.blockedKinds = network.nodes.map(node => (["belt", "pipe"] as const).reduce((mask, kind, bit) => mask
+       | (allowsPlannerOverlap(registry, node.definition, registry.queries.findEntityDefinition(registry.queries.resolveLogisticsDefinitionId(kind, "straight"))!) ? 0 : 1 << bit), 0));
+@@ -444,6 +458,13 @@
+     this.contraction = { poses, axis, delta: axis === "x" ? seed.width - width : seed.height - height, cuts, cursor: 0 };
+   }
+ 
++  get wideBatchReady(): boolean {
++    if (!this.layoutBackend?.wideBatches || this.statistics.strategy === "baseline"
++      || this.statistics.evaluations < this.nextBatchEvaluation || this.requiredPorts.length || this.pendingRebuild) return false;
++    const { width, height } = this.statistics.outline;
++    return plannerLayoutBatchSize(this.poses.length, width * height, 4096) !== null;
++  }
++
+   async advance(count: number, checkBudget: () => void): Promise<boolean> {
+     checkBudget();
+     // 批内已计费的可行布局逐个交给布线，不能只保留一个后丢弃其他独立链。
+@@ -488,14 +509,24 @@
+     if (this.bridgeRepair && this.statistics.evaluations < end && await this.repairRoutingBridge(this.bridgeRepair, end, checkBudget)) return true;
+     const rebuilding = this.pendingRebuild || (this.statistics.experiments?.includes("partial-rebuild") && this.statistics.maximumArea !== undefined
+       && this.statistics.evaluations >= this.nextRebuildEvaluation && (!this.bestEvaluation.feasible || this.focus.length > 0));
+-    const batch = this.statistics.strategy !== "baseline" && this.statistics.evaluations >= this.nextBatchEvaluation
+-      && !rebuilding && end - this.statistics.evaluations >= 32 ? this.layoutBatch(Math.min(512, end - this.statistics.evaluations)) : null;
++    const wide = this.wideBatchReady;
++    let batch = this.statistics.strategy !== "baseline" && this.statistics.evaluations >= this.nextBatchEvaluation
++      && !rebuilding && end - this.statistics.evaluations >= 32
++      ? this.layoutBatch(Math.min(wide ? 4096 : 512, end - this.statistics.evaluations), wide) : null;
+     if (batch) {
+       const previous = this.snapshot(), previousCost = this.bestEvaluation.cost;
+       checkBudget();
+       const gpu = this.layoutBackend && plannerLayoutBatchSize(this.poses.length, this.statistics.outline.width * this.statistics.outline.height, end - this.statistics.evaluations)
+         ? await this.layoutBackend.search(batch) : null;
+-      const result = gpu ?? await this.cpuLayout.search(batch);
++      // 队列背压或设备退出时，复用同一数值快照，恢复常规 CPU 批次和响应预算的粒度。
++      if (!gpu && wide) {
++        const size = plannerLayoutBatchSize(this.poses.length, this.statistics.outline.width * this.statistics.outline.height,
++          Math.min(512, end - this.statistics.evaluations), true)!;
++        const parameters = batch.parameters.slice();
++        parameters[4] = size.steps;
++        batch = { ...batch, chains: size.chains, parameters };
++      }
++      const result = gpu ?? await this.cpuLayout.search(batch, checkBudget);
+       if (result) {
+         if (result.evaluations !== batch.chains * batch.parameters[4]!) throw new Error("布局尝试计数无效。");
+         this.statistics.evaluations += result.evaluations;
+@@ -713,9 +744,9 @@
+   }
+ 
+   /** GPU 代理评分不承载规则真相；几何、端口和可重叠关系全部取自本次搜索快照。 */
+-  private layoutBatch(budget: number): PlannerLayoutBatch | null {
++  private layoutBatch(budget: number, wide = false): PlannerLayoutBatch | null {
+     const n = this.poses.length, { width, height } = this.statistics.outline;
+-    const size = plannerLayoutBatchSize(n, width * height, budget, true);
++    const size = plannerLayoutBatchSize(n, width * height, budget, true, wide);
+     // 环境覆盖、导入保真暂不在 GPU 代理评分范围；这些任务继续完整 CPU 搜索。
+     // 订正 2026-10-10：两个后端都包含环境、供电和固定设备约束；硬件尺寸限制只影响执行器。
+     // 2026-11-06：当前数值后端不含区域偏好，分区组合使用完整 CPU 评分；融合组合保持原后端。
+@@ -1101,6 +1132,8 @@
+     }
+     const key = `${sourceId}/${targetId}`;
+     this.penalties.set(key, (this.penalties.get(key) ?? 0) + this.profile.routeFeedbackWeight);
++    // 同一摆位的端口代价也已改变。
++    this.incrementalSteps = 0;
+     const endpoints = this.network.nodes.flatMap((node, index) => node.entity.id === sourceId || node.entity.id === targetId ? [index] : []);
+     // AI-REMOVED 2026-11-30:
+     // Reason: 布线两端附近的设备不一定形成限制多线通过的窄道。
+@@ -1127,6 +1160,8 @@
+     this.current = this.evaluate(); this.bestEvaluation = this.current; this.best = this.snapshot();
+     // AI-CORRECTION 2026-11-05：布线反馈改变评分函数后同步已发布评分，保证下一切片的初始评分等于本切片最终评分。
+     this.statistics.layoutBestCost = this.bestEvaluation.cost;
++    // 2026-12-24：处罚可能使端口改配，同步冲突分类，避免同一快照混用处罚前后的结果。
++    this.statistics.remainingConflicts = this.bestEvaluation.conflicts;
+   }
+ 
+   /** 只产生一个待评价提案；接受、回退及计数仍由 advance 的共同路径负责。 */
+@@ -1431,6 +1466,31 @@
+     }
+   }
+ 
++  // 缓存跟随最后一次实际评分，独立于退火是否接受。按索引逐台更新，组移动的每对
++  // 设备从旧交集经过中间态到新交集，差值严格抵消，不需要维护另一份回滚日志。
++  private updateOverlaps(index: number, pose: Pose, geometry: Geometry): void {
++    const rects = this.evaluationRects, before = rects[index]!;
++    const changed = this.changedPorts;
++    changed[index] = 1;
++    if (before.x === pose.x && before.y === pose.y && before.width === geometry.width && before.height === geometry.height) return;
++    const right = pose.x + geometry.width, bottom = pose.y + geometry.height;
++    const oldRight = before.x + before.width, oldBottom = before.y + before.height;
++    for (let j = 0; j < rects.length; j++) {
++      if (j === index) continue;
++      const other = rects[j]!, x = other.x + other.width, y = other.y + other.height;
++      // 端口外格距本体一格，移动前后贴边或重叠的设备都要重新分配端口。
++      const oldContact = oldRight >= other.x && x >= before.x && oldBottom >= other.y && y >= before.y;
++      const newContact = right >= other.x && x >= pose.x && bottom >= other.y && y >= pose.y;
++      if (!oldContact && !newContact) continue;
++      changed[j] = 1;
++      if (this.overlaps[Math.max(index, j) * rects.length + Math.min(index, j)]) continue;
++      if (oldContact) this.overlapArea -= (Math.min(oldRight, x) - Math.max(before.x, other.x))
++        * (Math.min(oldBottom, y) - Math.max(before.y, other.y));
++      if (newContact) this.overlapArea += (Math.min(right, x) - Math.max(pose.x, other.x))
++        * (Math.min(bottom, y) - Math.max(pose.y, other.y));
++    }
++  }
++
+   private evaluate(issues?: PlannerLayoutIssue[]): Evaluation {
+     // 仅 applyBest 检查点收集；复用原评分条件，逐提案不分配诊断数组。
+     // 订正 2026-09-17：constraint-repair 实验每 64 提案刷新当前违例，共用原评分，不额外生成候选。
+@@ -1459,9 +1519,18 @@
+     let violations = access.violations;
+     if (violations) record?.("boundary-access", violations, this.boundary.entries.map(entry => entry.index));
+     const rects = this.evaluationRects;
++    // 首次、完整诊断和每 512 次提案执行全算。只对整数面积求差，浮点拥塞项仍按原序求和。
++    const incremental = !issues && this.incrementalSteps > 0 && this.incrementalSteps < 512;
++    this.incrementalSteps = incremental ? this.incrementalSteps + 1 : 1;
++    if (!incremental) this.overlapArea = 0;
++    this.changedPorts.fill(0);
+     for (let index = 0; index < this.poses.length; index++) {
+       const pose = this.poses[index]!, geometry = this.dimensions(index);
+       const rect = rects[index] ??= { x: 0, y: 0, width: 0, height: 0, blockedKinds: this.blockedKinds[index]! };
++      if (incremental && (rect.x !== pose.x || rect.y !== pose.y || this.scoredTurns[index] !== pose.rotation)) {
++        this.updateOverlaps(index, pose, geometry);
++      }
++      this.scoredTurns[index] = pose.rotation;
+       rect.x = pose.x; rect.y = pose.y; rect.width = geometry.width; rect.height = geometry.height;
+     }
+     const obstacles = rects;
+@@ -1495,8 +1564,28 @@
+     // 订正 2026-09-30：compact 还处理普通设备的等价端口组，最多六个候选口；保持同组库存与物品接受规则。
+     for (let pass = 0; pass < 2; pass++) for (const junction of this.junctionPorts) {
+       // 同一评分内每个“边×端口”的代价不变；排列回溯只读取小矩阵。
+-      let workspace = this.assignmentCosts.get(junction);
+-      if (!workspace) { workspace = { costs: new Array<number>(junction.edges.length * junction.keys.length).fill(0), chosen: new Int32Array(junction.edges.length), next: new Int32Array(junction.edges.length + 1), prefixCosts: new Array<number>(junction.edges.length + 1).fill(0), bestKeys: [], bestCost: Infinity }; this.assignmentCosts.set(junction, workspace); }
++      const assignments = this.assignmentCosts[pass]!;
++      let workspace = assignments.get(junction);
++      if (!workspace) { workspace = { costs: new Array<number>(junction.edges.length * junction.keys.length).fill(0), chosen: new Int32Array(junction.edges.length), next: new Int32Array(junction.edges.length + 1), prefixCosts: new Array<number>(junction.edges.length + 1).fill(0), bestKeys: [], bestCost: Infinity, oppositeKeys: [] }; assignments.set(junction, workspace); }
++      // 级联重配可能换掉一个没有移动的远端端口，逐边比较当前轮真正读到的键。
++      if (incremental && !this.changedPorts[junction.node]) {
++        let reuse = true;
++        for (let offset = 0; offset < junction.edges.length; offset++) {
++          const edge = this.edges[junction.edges[offset]!]!;
++          if (this.changedPorts[junction.source ? edge.target : edge.source]
++            || workspace.oppositeKeys[offset] !== (junction.source ? edge.targetKey : edge.sourceKey)) {
++            reuse = false; break;
++          }
++        }
++        if (reuse) {
++          for (let offset = 0; offset < junction.edges.length; offset++) {
++            const edge = this.edges[junction.edges[offset]!]!;
++            if (junction.source) edge.sourceKey = workspace.bestKeys[offset]!;
++            else edge.targetKey = workspace.bestKeys[offset]!;
++          }
++          continue;
++        }
++      }
+ // AI-REMOVED 2026-10-14:
+ // Reason: 排列前缀改用固定索引缓冲，取消 push/pop 及每次评分的递归闭包。
+ // Trigger: 高并发内存优化，保持搜索与评分语义。
+@@ -1509,6 +1598,7 @@
+       const { costs, bestKeys } = workspace; bestKeys.length = 0; workspace.bestCost = Infinity;
+       for (let offset = 0; offset < junction.edges.length; offset++) {
+         const edge = this.edges[junction.edges[offset]!]!;
++        workspace.oppositeKeys[offset] = junction.source ? edge.targetKey : edge.sourceKey;
+         const other = this.port(junction.source ? edge.target : edge.source, junction.source ? edge.targetKey : edge.sourceKey);
+         for (let index = 0; index < junction.keys.length; index++) {
+           const own = this.port(junction.node, junction.keys[index]!);
+@@ -1583,10 +1673,10 @@
+       overflow += Math.max(0, minX - rect.x) * rect.height + Math.max(0, minY - rect.y) * rect.width;
+       // AI-CORRECTION 2026-10-26：负向越界已计入 boundary，诊断同步归入 body-boundary，避免与 geometry 分项对账不一致。
+       record?.("body-boundary", Math.max(0, minX - rect.x) * rect.height + Math.max(0, minY - rect.y) * rect.width, [i], rect);
+-      for (let j = 0; j < i; j++) {
++      if (!incremental) for (let j = 0; j < i; j++) {
+         const other = rects[j]!;
+         if (this.overlaps[i * this.poses.length + j]) continue;
+-        violations += Math.max(0, Math.min(rect.x + rect.width, other.x + other.width) - Math.max(rect.x, other.x))
++        this.overlapArea += Math.max(0, Math.min(rect.x + rect.width, other.x + other.width) - Math.max(rect.x, other.x))
+           * Math.max(0, Math.min(rect.y + rect.height, other.y + other.height) - Math.max(rect.y, other.y));
+         record?.("body-overlap", Math.max(0, Math.min(rect.x + rect.width, other.x + other.width) - Math.max(rect.x, other.x))
+           * Math.max(0, Math.min(rect.y + rect.height, other.y + other.height) - Math.max(rect.y, other.y)), [i, j], rect);
+@@ -1621,19 +1711,32 @@
+     //       record?.("environment-coverage", Math.max(0, range.x - device.x) + Math.max(0, range.y - device.y)
+     //         + Math.max(0, device.x + device.width - range.x - range.width) + Math.max(0, device.y + device.height - range.y - range.height), [pair.device, pair.environment], device);
+     //     }
++    violations += this.overlapArea;
+     for (const pair of this.environmentPairs) {
+       const requiredGas = this.network.nodes[pair.device]!.recipe!.requiredEnvironmentAnyOf?.[0];
+       const device = rects[pair.device]!;
+       let closest = pair.environment, distance = Infinity;
+-      for (let index = 0; index < this.network.nodes.length; index++) {
+-        const environment = this.network.nodes[index]!;
+-        const gas = environment.recipe?.environmentOutput;
+-        if (!gas || gas.itemId !== requiredGas) continue;
++      // AI-REMOVED 2026-12-24:
++      // Reason: 每个用气设备重复遍历无关设备并旋转相同的范围。
++      // Trigger: 增量布局评分。Evidence: 同一网表的气体类型及四向局部几何固定。
++      // Replacement: 构造期 gasRanges 按原节点顺序建立索引，评分时仍取当前坐标和方向。
++      // Risk: 同距时需保持首次命中顺序。Human Review: Required。
++      // Original code:
++      // for (let index = 0; index < this.network.nodes.length; index++) {
++      //   const environment = this.network.nodes[index]!;
++      //   const gas = environment.recipe?.environmentOutput;
++      //   if (!gas || gas.itemId !== requiredGas) continue;
++      //   const pose = this.poses[index]!;
++      //   const range = resolveGasDiffusionRangeGridRect({ entity: { ...environment.entity, position: pose, rotation: pose.rotation },
++      //     definition: environment.definition, rangeId: gas.rangeId })!;
++      //   const gap = Math.max(0, range.x - device.x) + Math.max(0, range.y - device.y)
++      //     + Math.max(0, device.x + device.width - range.x - range.width) + Math.max(0, device.y + device.height - range.y - range.height);
++      for (const { index, itemId, ranges } of this.gasRanges) {
++        if (itemId !== requiredGas) continue;
+         const pose = this.poses[index]!;
+-        const range = resolveGasDiffusionRangeGridRect({ entity: { ...environment.entity, position: pose, rotation: pose.rotation },
+-          definition: environment.definition, rangeId: gas.rangeId })!;
+-        const gap = Math.max(0, range.x - device.x) + Math.max(0, range.y - device.y)
+-          + Math.max(0, device.x + device.width - range.x - range.width) + Math.max(0, device.y + device.height - range.y - range.height);
++        const range = ranges[pose.rotation / 90]!, x = pose.x + range.x, y = pose.y + range.y;
++        const gap = Math.max(0, x - device.x) + Math.max(0, y - device.y)
++          + Math.max(0, device.x + device.width - x - range.width) + Math.max(0, device.y + device.height - y - range.height);
+         if (gap < distance) { closest = index; distance = gap; }
+         if (gap === 0) break;
+       }
+@@ -2009,8 +2112,18 @@
+ function countDisconnectedPorts(rects: readonly { x: number; y: number; width: number; height: number; blockedKinds: number }[],
+   edges: readonly { source: PlannerPort; target: PlannerPort; direct: boolean }[], minimumX: number, minimumY: number, width: number, height: number,
+   workspace: { grid: Int32Array; queue: Int32Array }, issues?: PlannerLayoutIssue[]): number {
+-  if (workspace.grid.length < width * height) {
+-    workspace.grid = new Int32Array(width * height); workspace.queue = new Int32Array(width * height);
++  // AI-REMOVED 2026-12-24:
++  // Reason: 逐格取模、除法、四次坐标边界判断占据连通性检查的主要开销。
++  // Trigger: 批量布局速度优化。Evidence: Node CPU profile，28×15 固定外框 50000 次评估。
++  // Replacement: 带一格阻塞边框的行索引和轴向扩展。Risk: 需核对边缘与预留轴。
++  // Human Review: Required
++  // Original code:
++  //   if (workspace.grid.length < width * height) {
++  //     workspace.grid = new Int32Array(width * height); workspace.queue = new Int32Array(width * height);
++  //   }
++  const length = (width + 2) * (height + 2);
++  if (workspace.grid.length < length) {
++    workspace.grid = new Int32Array(length); workspace.queue = new Int32Array(length);
+   }
+   let count = 0;
+   for (let bit = 0; bit < 2; bit++) count += countDisconnectedKind(rects, edges, minimumX, minimumY, width, height, bit, workspace, issues);
+@@ -2025,31 +2138,90 @@
+   const { grid, queue } = workspace;
+   // 2026-10-21：低位保存连通标签，高两位沿用 Router 的端口预留轴；垂直通道不能被整格封锁。
+   const labelMask = (1 << ROUTE_RESERVED_AXIS_SHIFT) - 1;
+-  grid.fill(0, 0, width * height);
+-  const at = (x: number, y: number) => x < minimumX || x >= width || y < minimumY || y >= height ? -1 : y * width + x;
++  // AI-REMOVED 2026-12-24:
++  // Reason: 逐格取模、除法、四次坐标边界判断占据连通性检查的主要开销。
++  // Trigger: 批量布局速度优化。Evidence: Node CPU profile，28×15 固定外框 50000 次评估。
++  // Replacement: 带一格阻塞边框的行索引和轴向扩展。Risk: 需核对边缘与预留轴。
++  // Human Review: Required
++  // Original code:
++  //   grid.fill(0, 0, width * height);
++  //   const at = (x: number, y: number) => x < minimumX || x >= width || y < minimumY || y >= height ? -1 : y * width + x;
++  //   const neighbor = (x: number, y: number, direction: number) => at(
++  //     x + (direction === 0 ? -1 : direction === 1 ? 1 : 0), y + (direction === 2 ? -1 : direction === 3 ? 1 : 0));
++  //   for (const rect of rects) if (rect.blockedKinds & mask) {
++  //     for (let y = Math.max(0, rect.y); y < Math.min(height, rect.y + rect.height); y++)
++  //       for (let x = Math.max(0, rect.x); x < Math.min(width, rect.x + rect.width); x++) grid[y * width + x] = -1;
++  //   }
++  //   for (const edge of edges) if (edge.source.kind === kind) for (let side = 0; side < 2; side++) {
++  //     const port = side === 0 ? edge.source : edge.target;
++  //     const key = at(port.outside.x, port.outside.y);
++  //     if (key >= 0 && grid[key]! >= 0) grid[key] = grid[key]! | (1 << (ROUTE_RESERVED_AXIS_SHIFT + Number(port.outside.x !== port.cell.x)));
++  //   }
++  //   let component = 0;
++  //   for (let y = minimumY; y < height; y++) for (let x = Math.max(0, minimumX); x < width; x++) {
++  //     const start = at(x, y);
++  //     if (grid[start]! < 0 || (grid[start]! & labelMask) !== 0) continue;
++  //     grid[start] = grid[start]! | ++component; queue[0] = start;
++  //     for (let head = 0, tail = 1; head < tail; head++) {
++  //       const cell = queue[head]!, cx = cell % width, cy = Math.floor(cell / width);
++  //       for (let direction = 0; direction < 4; direction++) {
++  //         const next = neighbor(cx, cy, direction);
++  //         if (next < 0 || grid[next]! < 0 || (grid[next]! & labelMask) !== 0
++  //           || ((grid[cell]! | grid[next]!) & (1 << (ROUTE_RESERVED_AXIS_SHIFT + Number(direction < 2))))) continue;
++  //         grid[next] = grid[next]! | component; queue[tail++] = next;
++  //       }
++  //     }
++  //   }
++  // 哨兵只服务连通分量的四邻域扩展。端口可能越出边框，仍须用 at 显式检查。
++  const stride = width + 2, offset = stride + 1;
++  const first = offset + minimumY * stride + minimumX, end = offset + height * stride + minimumX;
++  grid.fill(0, 0, stride * (height + 2));
++  grid.fill(-1, first - stride, first);
++  grid.fill(-1, end, end + width - minimumX);
++  for (let row = first; row < end; row += stride) {
++    grid[row - 1] = -1;
++    grid[row + width - minimumX] = -1;
++  }
++  const at = (x: number, y: number) => x < minimumX || x >= width || y < minimumY || y >= height ? -1 : offset + y * stride + x;
+   const neighbor = (x: number, y: number, direction: number) => at(
+     x + (direction === 0 ? -1 : direction === 1 ? 1 : 0), y + (direction === 2 ? -1 : direction === 3 ? 1 : 0));
+   for (const rect of rects) if (rect.blockedKinds & mask) {
+-    for (let y = Math.max(0, rect.y); y < Math.min(height, rect.y + rect.height); y++)
+-      for (let x = Math.max(0, rect.x); x < Math.min(width, rect.x + rect.width); x++) grid[y * width + x] = -1;
++    const left = Math.max(minimumX, rect.x), right = Math.min(width, rect.x + rect.width);
++    for (let y = Math.max(minimumY, rect.y); y < Math.min(height, rect.y + rect.height); y++) {
++      const row = offset + y * stride;
++      for (let i = row + left; i < row + right; i++) grid[i] = -1;
++    }
+   }
+   for (const edge of edges) if (edge.source.kind === kind) for (let side = 0; side < 2; side++) {
+     const port = side === 0 ? edge.source : edge.target;
+     const key = at(port.outside.x, port.outside.y);
+     if (key >= 0 && grid[key]! >= 0) grid[key] = grid[key]! | (1 << (ROUTE_RESERVED_AXIS_SHIFT + Number(port.outside.x !== port.cell.x)));
+   }
++  const vertical = 1 << ROUTE_RESERVED_AXIS_SHIFT, horizontal = vertical << 1;
+   let component = 0;
+-  for (let y = minimumY; y < height; y++) for (let x = Math.max(0, minimumX); x < width; x++) {
+-    const start = at(x, y);
+-    if (grid[start]! < 0 || (grid[start]! & labelMask) !== 0) continue;
++  for (let row = first; row < end; row += stride) for (let start = row; start < row + width - minimumX; start++) {
++    // 阻塞格为 -1，低位必非零。邻格只在未标记且对应轴未预留时入队。
++    if (grid[start]! & labelMask) continue;
+     grid[start] = grid[start]! | ++component; queue[0] = start;
+     for (let head = 0, tail = 1; head < tail; head++) {
+-      const cell = queue[head]!, cx = cell % width, cy = Math.floor(cell / width);
+-      for (let direction = 0; direction < 4; direction++) {
+-        const next = neighbor(cx, cy, direction);
+-        if (next < 0 || grid[next]! < 0 || (grid[next]! & labelMask) !== 0
+-          || ((grid[cell]! | grid[next]!) & (1 << (ROUTE_RESERVED_AXIS_SHIFT + Number(direction < 2))))) continue;
+-        grid[next] = grid[next]! | component; queue[tail++] = next;
++      const cell = queue[head]!, value = grid[cell]!;
++      if (!(value & horizontal)) {
++        const left = cell - 1, right = cell + 1;
++        if (!(grid[left]! & (labelMask | horizontal))) {
++          grid[left] = grid[left]! | component; queue[tail++] = left;
++        }
++        if (!(grid[right]! & (labelMask | horizontal))) {
++          grid[right] = grid[right]! | component; queue[tail++] = right;
++        }
++      }
++      if (!(value & vertical)) {
++        const up = cell - stride, down = cell + stride;
++        if (!(grid[up]! & (labelMask | vertical))) {
++          grid[up] = grid[up]! | component; queue[tail++] = up;
++        }
++        if (!(grid[down]! & (labelMask | vertical))) {
++          grid[down] = grid[down]! | component; queue[tail++] = down;
++        }
+       }
+     }
+   }
+--- a/src/blueprint-planner/gpu-layout.ts
++++ b/src/blueprint-planner/gpu-layout.ts
+@@ -12,6 +12,29 @@
+   private initialization: Promise<void> | null = null;
+   private stopped = false;
+   private readonly pipelines = new Map<string, GPUComputePipeline>();
++  private readonly snapshots = new Map<number, { buffer: GPUBuffer; data: Int32Array }>();
++
++  constructor(private readonly adapter?: GPUAdapter) {}
++
++  // 同一搜索器的几何、边与重叠矩阵大多不变。逐字比对，含路由惩罚和关注节点变化。
++  // 不依赖任务 ID，相邻批次来自不同搜索线程时也不会错用数据。
++  private uploadSnapshot(device: GPUDevice, index: number, data: Int32Array): GPUBuffer {
++    let saved = this.snapshots.get(index);
++    if (!saved || saved.data.length !== data.length) {
++      saved?.buffer.destroy();
++      const buffer = device.createBuffer({ size: Math.max(4, data.byteLength), usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
++      saved = { buffer, data: new Int32Array(data.length) };
++      this.snapshots.set(index, saved);
++    } else {
++      let i = 0;
++      while (i < data.length && saved.data[i] === data[i]) i++;
++      if (i === data.length) return saved.buffer;
++    }
++    saved.data.set(data);
++    device.queue.writeBuffer(saved.buffer, 0, saved.data as Int32Array<ArrayBuffer>);
++    this.metrics.uploadedBytes += data.byteLength;
++    return saved.buffer;
++  }
+ 
+   get available(): boolean { return !this.stopped; }
+ 
+@@ -32,7 +55,7 @@
+   }
+ 
+   private async initialize(): Promise<void> {
+-    const adapter = typeof navigator === "undefined" ? null : await navigator.gpu?.requestAdapter({ powerPreference: "high-performance" });
++    const adapter = this.adapter ?? (typeof navigator === "undefined" ? null : await navigator.gpu?.requestAdapter({ powerPreference: "high-performance" }));
+     if (!adapter || adapter.info.isFallbackAdapter) throw new Error("硬件 WebGPU 不可用");
+     const device = await adapter.requestDevice({ requiredFeatures: adapter.features.has("timestamp-query") ? ["timestamp-query"] : [],
+       requiredLimits: { maxComputeWorkgroupStorageSize: Math.min(32768, adapter.limits.maxComputeWorkgroupStorageSize) } });
+@@ -69,7 +92,8 @@
+       const initial = new Int32Array(input.poses.length + (input.states?.length ?? 0));
+       initial.set(input.poses); if (input.states) initial.set(input.states, input.poses.length);
+       const parameters = input.parameters.slice(); parameters[9] = Math.floor((input.states?.length ?? 0) / (nodes! * 3 + 2));
+-      const inputs = [parameters, input.geometry, input.edges, input.overlaps, initial].map(array => {
++      const inputs = [parameters, input.geometry, input.edges, input.overlaps, initial].map((array, index) => {
++        if (index >= 1 && index <= 3) return this.uploadSnapshot(device, index, array);
+         const buffer = allocate(array.byteLength, GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST);
+         device.queue.writeBuffer(buffer, 0, array as Int32Array<ArrayBuffer>);
+         this.metrics.uploadedBytes += array.byteLength;
+@@ -124,6 +148,8 @@
+   private stop(reason: string): void {
+     if (this.stopped) return;
+     this.stopped = true; this.metrics.fallbackReason = reason;
++    for (const snapshot of this.snapshots.values()) snapshot.buffer.destroy();
++    this.snapshots.clear();
+     this.device?.destroy(); this.device = null; this.pipelines.clear();
+   }
+ 
+--- a/src/blueprint-planner/layout-backend.ts
++++ b/src/blueprint-planner/layout-backend.ts
+@@ -26,6 +26,8 @@
+ }
+ 
+ export interface PlannerLayoutBackend {
++  /** 只由显式选择宽批次的搜索分片开启。普通分片保留原退火深度和检查间隔。 */
++  readonly wideBatches?: boolean;
+   search(input: PlannerLayoutBatch): Promise<PlannerLayoutBatchResult | null>;
+ }
+ 
+@@ -39,11 +41,12 @@
+ }
+ 
+ /** 32 条独立链保留搜索深度；限制单次内核工作量，避免长命令拖住桌面和取消。 */
+-export function plannerLayoutBatchSize(nodes: number, cells: number, budget: number, cpu = false): { chains: number; steps: number } | null {
++export function plannerLayoutBatchSize(nodes: number, cells: number, budget: number, cpu = false, wide = false): { chains: number; steps: number } | null {
+   // 2026-10-16：大产线首解同样允许硬件批次；实际工作组容量由 GPU 按节点数和外框申请。
+   if (!Number.isSafeInteger(nodes) || nodes < 1 || (!cpu && nodes > 128) || !Number.isSafeInteger(cells) || cells < 1 || (!cpu && cells > 4900)
+     || !Number.isSafeInteger(budget) || budget < (cpu ? 1 : 32)) return null;
+-  const chains = Math.max(1, Math.min(32, Math.floor(budget / 16)));
++  // 2026-12-24：可选宽批次最多 128 条独立链，最后一个不足整批的切片仍受剩余预算限制。
++  const chains = Math.max(1, Math.min(wide ? 128 : 32, Math.floor(budget / 16)));
+   const steps = Math.min(625, Math.floor(budget / chains), Math.max(16, Math.floor(8_000_000 / (nodes * cells))));
+   return { chains, steps };
+ }
+--- a/src/tests/blueprint-planner/layout-consistency.test.ts
++++ b/src/tests/blueprint-planner/layout-consistency.test.ts
+@@ -526,3 +526,67 @@
+ //   expect(first.evaluations + second.evaluations).toBe(whole.evaluations);
+ // });
+ //
++
++it.each([6, 7])("连通性检查不允许从行尾绕到行首，仅在墙下留一格时通过，外框高 %i", async height => {
++  const registry = createRegistryContract();
++  const nodes = ["source", "target"].map(id => createPlainNode(registry, "belt_straight_1x1", id, "logistics"));
++  nodes[0]!.entity.position = { x: 1, y: 2 };
++  nodes[1]!.entity.position = { x: 9, y: 2 };
++  const wires: PlannerWire[] = [{ source: getPlannerPorts(registry, nodes[0]!.entity, nodes[0]!.definition, "output")[0]!,
++    target: getPlannerPorts(registry, nodes[1]!.entity, nodes[1]!.definition, "input")[0]!,
++    itemIds: [fixture.request.plan.targets[0]!.itemId], perMinute: 30 }];
++  for (const y of [0, 3]) {
++    const wall = createPlainNode(registry, "furnance_1", "wall-" + y, "production");
++    wall.entity.position = { x: 4, y };
++    nodes.push(wall);
++  }
++  const statistics: PlannerSearchStatistics = { seed: 1, evaluationLimit: 1, evaluations: 0, acceptedMoves: 0,
++    routingAttempts: 0, initialWireLength: 0, finalWireLength: 0, outline: { width: 11, height } };
++  const search = new CompactLayoutSearch(registry, { request: fixture.request as BlueprintPlannerRequest,
++    nodes, slotLinks: [], initialSlots: [], preferredGasCount: 0 }, wires, statistics);
++  expect(await search.advance(0, () => {})).toBe(height === 7);
++  expect(statistics.remainingConflicts?.connections).toBe(height === 7 ? 0 : 1);
++});
++
++it("增量评分经历遮挡、成组移动、旋转、回退和布线反馈后与独立全量评分逐步相同", () => {
++  const registry = createRegistryContract();
++  const build = () => {
++    const nodes = Array.from({ length: 8 }, (_, i) => {
++      const node = createPlainNode(registry, "furnance_1", "f-" + i, "production");
++      node.entity.position = { x: 2 + i % 4 * 5, y: i < 4 ? 2 : 10 };
++      return node;
++    });
++    const port = (i: number, direction: "input" | "output", at: number) =>
++      getPlannerPorts(registry, nodes[i]!.entity, nodes[i]!.definition, direction, "item_iron_ore")[at]!;
++    const wires: PlannerWire[] = [0, 1, 2].flatMap(i => [0, 1].map(offset => ({
++      source: port(i, "output", offset), target: port(i + 4 + offset, "input", offset),
++      itemIds: ["item_iron_ore"], perMinute: 30,
++    })));
++    const statistics: PlannerSearchStatistics = { strategy: "compact", seed: 13, evaluationLimit: 2000, evaluations: 0,
++      acceptedMoves: 0, routingAttempts: 0, initialWireLength: 0, finalWireLength: 0, outline: { width: 24, height: 16 } };
++    return new CompactLayoutSearch(registry, { request: fixture.request as BlueprintPlannerRequest,
++      nodes, slotLinks: [], initialSlots: [], preferredGasCount: 0 }, wires, statistics);
++  };
++  const search = build(), reference = build(), initial = search.captureProposal();
++  const angles = [0, 90, 180, 270] as const;
++  for (let i = 0; i < 320; i++) {
++    const proposal = i % 17 === 0 ? structuredClone(initial) : search.captureProposal();
++    const poses = proposal.poses.slice();
++    if (i % 17 !== 0) {
++      const index = i % 8;
++      poses[index] = { x: (i * 11) % 23 - 1, y: (i * 7) % 15 - 1, rotation: angles[Math.floor(i / 8) % 4]! };
++      if (i % 3 === 0) poses[(index + 1) % 8] = { ...poses[index]! };
++      if (i % 5 === 0) poses[3] = { x: 2, y: 5, rotation: 90 };
++    }
++    search.publishProposal({ ...proposal, poses });
++    reference.restoreProposal({ ...proposal, poses });
++    if (i === 10) {
++      reference.publishProposal({ ...proposal, poses });
++      search.penalize(0); reference.penalize(0);
++    }
++    const { evaluation } = reference.inspectProposal();
++    expect(search.statistics.layoutBestCost).toBe(evaluation.cost);
++    expect(search.statistics.remainingConflicts).toEqual(evaluation.conflicts);
++    expect(search.captureProposal().ports).toEqual(reference.captureProposal().ports);
++  }
++});
+--- a/src/tests/blueprint-planner/gpu-layout.test.ts
++++ b/src/tests/blueprint-planner/gpu-layout.test.ts
+@@ -9,16 +9,47 @@
+ import type { PlannerSearchStatistics } from "@/blueprint-planner/search-types";
+ import fixture from "./fixtures/yazhen-syringe.json";
+ 
+-function layout(backend: PlannerLayoutBackend, seed = 0) {
++function layout(backend: PlannerLayoutBackend, seed = 0, evaluationLimit = 100) {
+   const registry = createRegistryContract();
+   const node = createPlainNode(registry, "belt_straight_1x1", "moving", "logistics");
+   node.entity.position = { x: -2, y: -2 };
+-  const statistics: PlannerSearchStatistics = { seed, evaluationLimit: 100, evaluations: 0, acceptedMoves: 0,
++  const statistics: PlannerSearchStatistics = { seed, evaluationLimit, evaluations: 0, acceptedMoves: 0,
+     routingAttempts: 0, initialWireLength: 0, finalWireLength: 0, outline: { width: 4, height: 4 } };
+   const search = new CompactLayoutSearch(registry, { request: structuredClone(fixture.request) as BlueprintPlannerRequest,
+     nodes: [node], slotLinks: [], initialSlots: [], preferredGasCount: 0 }, [], statistics, undefined, backend);
+   return { node, statistics, search };
+ }
++
++it("仅显式宽批次扩展到 128 条退火链，仍服从剩余预算和完整几何检查", async () => {
++  for (const wideBatches of [false, true]) {
++    const batches: PlannerLayoutBatch[] = [];
++    const run = layout({ wideBatches, search: async batch => {
++      batches.push(batch);
++      return { evaluations: batch.chains * batch.parameters[4]!, kernelMs: 0, poses: [[{ x: -1, y: 0, rotation: 0 }]] };
++    } }, 0, 4100);
++    expect(await run.search.advance(4100, () => {})).toBe(false);
++    expect(batches[0]!.chains).toBe(wideBatches ? 128 : 32);
++    expect(run.statistics.gpuEvaluations).toBe(wideBatches ? 4096 : 512);
++    expect(run.statistics.gpuFeasibleLayouts ?? 0).toBe(0);
++  }
++  for (let budget = 32; budget < 4096; budget += 37) {
++    const { chains, steps } = plannerLayoutBatchSize(65, 1225, budget, false, true)!;
++    expect(chains * steps).toBeLessThanOrEqual(budget);
++    expect(chains).toBeLessThanOrEqual(128);
++  }
++});
++
++it("宽批次未获设备执行时只结算普通 CPU 批次", async () => {
++  let requested = 0;
++  const run = layout({ wideBatches: true, search: async batch => {
++    requested = batch.chains * batch.parameters[4]!;
++    return null;
++  } }, 0, 4096);
++  await run.search.advance(4096, () => {});
++  expect(requested).toBe(4096);
++  expect(run.statistics.evaluations).toBe(512);
++  expect(run.statistics.gpuEvaluations ?? 0).toBe(0);
++});
+ 
+ it("批次不超次数预算，小预算和超能力布局由 CPU 承担", () => {
+   for (let budget = 32; budget <= 20_000; budget += 97) {
+--- a/src/simulation/factorio-dense/blueprint-analysis.ts
++++ b/src/simulation/factorio-dense/blueprint-analysis.ts
+@@ -66,6 +66,22 @@
+     }
+   }
+ 
++  /** 只在单个观察窗内重放已验证的整数周期，预热段只累计总转移量。 */
++  captureCycle(window: number | null): (repeats: number) => void {
++    const totals = new Map(Array.from(this.transfers, ([key, row]) => [key, row.totalAmount]));
++    const before = new Map<number[], number>();
++    const visit = (f: (counts: number[]) => void) => {
++      for (const row of this.transfers.values()) f(row.windowAmounts);
++      for (const row of this.recipeCombinations.values()) f(row.windowSampleCounts);
++      for (const recipes of this.completedCycles.values()) for (const counts of recipes.values()) f(counts);
++    };
++    if (window !== null) visit(values => before.set(values, values[window]!));
++    return repeats => {
++      for (const [key, row] of this.transfers) row.totalAmount += (row.totalAmount - (totals.get(key) ?? 0)) * repeats;
++      if (window !== null) visit(values => { values[window]! += (values[window]! - (before.get(values) ?? 0)) * repeats; });
++    };
++  }
++
+   report(): SimulationBlueprintAnalysis {
+     const topology = this.topology;
+     const entity = (deviceId: string) => topology.devices[deviceId]?.sourceEntityId ?? null;
+--- a/src/simulation/factorio-dense/blueprint-engine.ts
++++ b/src/simulation/factorio-dense/blueprint-engine.ts
+@@ -3,19 +3,36 @@
+ import { compileFactorioDenseTopologyLayout } from "./factorio-dense-topology";
+ import { FactorioDenseSimulationKernel } from "./factorio-dense-simulation-kernel";
+ 
++export type DenseBlueprintEngine = BlueprintExecutionEngine & {
++  captureCycle?: () => ((repeats: number) => boolean) | undefined;
++};
++
+ export function createFactorioDenseBlueprintEngine(
+   registry: RegistryContract,
+   options: BlueprintExecutionEngineOptions,
+-): BlueprintExecutionEngine {
++): DenseBlueprintEngine {
+   const layout = compileFactorioDenseTopologyLayout(options.topology, registry);
+   // AI-CORRECTION 2026-12-03：蓝图请求开启分析时才向 Dense 订阅真实配方批次提交。
+   // Original code: const kernel = new DenseSimulationKernel(options.topology, layout, registry);
+-  const kernel = new FactorioDenseSimulationKernel(options.topology, layout, registry, undefined, undefined, options.onRecipeCompleted);
++  // 逻辑时钟与批次事件时间共同前移。已验证的整数周期不会改变内核的运输或限流相位。
++  let skipped = 0;
++  const complete = options.onRecipeCompleted;
++  const kernel = new FactorioDenseSimulationKernel(options.topology, layout, registry, undefined, undefined,
++    complete && ((tick, device, channel, recipe) => complete(tick + skipped, device, channel, recipe)));
+   kernel.setPowerMode(options.powerMode);
+   for (const patch of options.initialSlots) kernel.patchRuntimeSlot(patch);
+   let disposed = false;
+   return {
+-    get tickNumber() { return kernel.tickNumber; },
++    get tickNumber() { return kernel.tickNumber + skipped; },
++    captureCycle() {
++      const tick = kernel.tickNumber;
++      const match = kernel.captureBlueprintCycle();
++      return match && (repeats => {
++        if (!match(repeats)) return false;
++        skipped += repeats * (kernel.tickNumber - tick);
++        return true;
++      });
++    },
+     get isPowerOutage() { return kernel.isPowerOutage; },
+     patchRuntimeSlot(patch) {
+       if (disposed) throw new Error("Isolated simulation is disposed.");
+--- a/src/simulation/factorio-dense/blueprint-execution.ts
++++ b/src/simulation/factorio-dense/blueprint-execution.ts
+@@ -14,17 +14,17 @@
+ import { resolveDeviceOperatingStatus } from "../projection";
+ import { compileSimulationTopology } from "../topology";
+ import { BlueprintAnalysisCollector } from "./blueprint-analysis";
+-import { createFactorioDenseBlueprintEngine } from "./blueprint-engine";
++import { createFactorioDenseBlueprintEngine, type DenseBlueprintEngine } from "./blueprint-engine";
+ 
+ /** 显式场景执行：不访问编辑器，不补入来源基地的设施或边界。 */
+ export async function executeFactorioDenseBlueprint(
+   registry: RegistryContract,
+-  request: SimulationBlueprintRunRequest,
++  request: SimulationBlueprintRunRequest & { readonly cycleSkip?: boolean },
+   signal?: AbortSignal,
+   factorioDenseTickRate?: 2 | 4,
+   createEngine: (options: BlueprintExecutionEngineOptions) => BlueprintExecutionEngine
+     = (options) => createFactorioDenseBlueprintEngine(registry, options),
+-): Promise<SimulationBlueprintRunReport> {
++): Promise<SimulationBlueprintRunReport & { cycleSkip?: { skippedTicks: number; periodTicks: number; checks: number } }> {
+   validateBlueprintRequest(registry, request);
+   factorioDenseTickRate = request.engine?.ticksPerSecond ?? factorioDenseTickRate;
+   if (factorioDenseTickRate !== undefined && factorioDenseTickRate !== 2 && factorioDenseTickRate !== 4) throw new Error("Dense blueprint tick rate must be 2 or 4.");
+@@ -57,7 +57,8 @@
+     documentSettings: { ...baseline.documentSettings, powerMode: request.scene.powerMode },
+   }, request.scene));
+   const standardTickRate = factorioDenseTickRate ?? FACTORIO_DENSE_STANDARD_TICK_RATE_PER_SECOND;
+-  let engine: BlueprintExecutionEngine | null = null;
++  let engine: DenseBlueprintEngine | null = null;
++  const cycleSkip = request.cycleSkip ? { skippedTicks: 0, periodTicks: 0, checks: 0 } : undefined;
+   let topology: CompiledSimulationTopology | null = null;
+   let analysis: BlueprintAnalysisCollector | undefined;
+   let status: SimulationBlueprintRunReport["status"] = "completed";
+@@ -134,6 +135,14 @@
+         }));
+         let nextScheduledSlot = 0;
+         let nextSample = 1;
++        // 每 10 秒比对一次，单个参照点至多保留一分钟。跨窗、补料、采样都必须在真实步进上发生。
++        const stride = standardTickRate * 10;
++        const duration = request.observationSeconds * standardTickRate;
++        const canSkip = cycleSkip && engine.captureCycle && Number.isSafeInteger(duration)
++          && Number.isSafeInteger(duration + warmupEndTick) && scheduledSlots.length === 0;
++        let anchor: { tick: number; window: number | null; amounts: number[];
++          repeat: (repeats: number) => boolean; apply?: (repeats: number) => void } | undefined;
++        let nextCheck = stride;
+         let nextYield = performance.now() + 12;
+         while (!interrupted()) {
+           if (observedSeconds >= request.observationSeconds) break;
+@@ -157,6 +166,38 @@
+           // Human Review: Required
+           // Original code:
+           // if (observedSeconds >= request.observationSeconds) break;
++          if (canSkip && cycleSkip && engine.tickNumber >= nextCheck) {
++            const now = engine.tickNumber;
++            const elapsed = now - warmupEndTick;
++            const window = observationStartTick === null ? null : Math.floor(4 * elapsed / duration);
++            const limit = window === null ? warmupEndTick : warmupEndTick + Math.min(
++              Math.floor(duration * (window + 1) / 4),
++              Math.ceil(duration * nextSample / (request.inventorySampleCount - 1)));
++            nextCheck = Math.min(now + stride, limit);
++            if (anchor && anchor.window !== window) anchor = undefined;
++            if (anchor) {
++              const period = now - anchor.tick;
++              // 总保留最后一个真实 tick，执行原有的库存采样、窗口统计和结束逻辑。
++              const repeats = Math.floor((limit - now - 1) / period);
++              if (repeats > 0) {
++                cycleSkip.checks++;
++                if (anchor.repeat(repeats)) {
++                  cycleSkip.periodTicks = period;
++                  cycleSkip.skippedTicks += repeats * period;
++                  anchor.apply?.(repeats);
++                  for (let i = 0; i < amounts.length; i++) amounts[i]! += (amounts[i]! - anchor.amounts[i]!) * repeats;
++                  anchor = undefined;
++                  nextCheck = limit;
++                }
++              }
++              if (period >= stride * 6) anchor = undefined;
++            }
++            if (!anchor && limit - engine.tickNumber > 2 * stride) {
++              const repeat = engine.captureCycle!();
++              if (repeat) anchor = { tick: engine.tickNumber, window, amounts: amounts.slice(), repeat, apply: analysis?.captureCycle(window) };
++              else nextCheck = Infinity;
++            }
++          }
+           engine.advance();
+           analysis?.sample(engine, observationStartTick === null ? null
+             : (engine.tickNumber - observationStartTick) / standardTickRate / request.observationSeconds);
+@@ -202,6 +243,7 @@
+   try {
+     return {
+       ...(analysis ? { analysis: analysis.report() } : {}),
++      ...(cycleSkip && { cycleSkip }),
+       status, engineKind: "factorio-dense",
+       simulationSeconds: (engine?.tickNumber ?? 0) / standardTickRate,
+       observationSeconds: observedSeconds,
+--- a/src/simulation/factorio-dense/factorio-dense-simulation-kernel.ts
++++ b/src/simulation/factorio-dense/factorio-dense-simulation-kernel.ts
+@@ -655,6 +655,78 @@
+     }
+     const deviceIndex = this.lookup.deviceIndexById.get(compiledDeviceId);
+     if (deviceIndex !== undefined) this.state.dirtyDeviceIndexes.add(deviceIndex);
++  }
++
++  /**
++   * 仅供独立蓝图使用，比较决定下一步的全部状态。周期推进时内核保留同相位的物理时钟，
++   * 逻辑偏移由蓝图执行器维护。仓库滚动报表、配方实例流水号和画面脏集不参与调度。
++   * 状态机（含耕作）、随机配方、周期转换及区域会话不走此路径。
++   */
++  public captureBlueprintCycle(): ((repeats: number) => boolean) | undefined {
++    if (this.regionalOptions || this.periodicEnvironment || this.deviceStates.programs.length
++      || this.powerMode !== "infinite" || this.warehouseCapacity !== null || this.dirtyEnvironmentChannels.size
++      || this.recipePrograms.channels.some(channel => channel.hasProbabilityCandidates)) return undefined;
++    const previous = this.createCheckpoint();
++    const providers = this.activeEnvironmentProviders.slice();
++    const demand = this.recipePrograms.environment.providerDemand.slice();
++    const { state, layout, admission } = this;
++    const same = (a: ArrayLike<number>, b: ArrayLike<number>, shift = 0) => {
++      if (a.length !== b.length) return false;
++      for (let i = 0; i < a.length; i++) if (a[i]! + shift !== b[i]) return false;
++      return true;
++    };
++    return repeats => {
++      const period = this.currentTickNumber - previous.tickNumber;
++      const seconds = period / this.topology.standardTickRate;
++      if (!Number.isSafeInteger(repeats) || repeats <= 0 || previous.tickNumber <= 0 || period <= 0
++        || !Number.isInteger(seconds) || seconds % 10 !== 0
++        || (this.cheatSourcesBySlotIndex.size && seconds % CHEAT_SOURCE_BATCH_SECONDS !== 0)
++        || (this.rebuildingDepotRecipe && seconds % this.rebuildingDepotRecipe.periodSeconds !== 0)
++        || this.deviceTransportPeriods.some(ticks => ticks !== 0 && period % ticks !== 0)
++        || this.dirtyEnvironmentChannels.size || this.powerOutage
++        || !same(previous.slotItemIndexes, state.slotItemIndexes)
++        || !same(previous.slotReserved, state.slotReserved) || !same(previous.slotFlags, state.slotFlags)
++        || !same(previous.routingCursors, state.routingCursors) || !same(previous.deviceFlags, state.deviceFlags)
++        || !same(previous.componentItemIndexes, state.componentItemIndexes)
++        || !same(previous.channelStates, this.channelStates) || !same(previous.channelRecipeIndexes, this.channelRecipeIndexes)
++        || !same(previous.channelProgressTicks, this.channelProgressTicks)
++        || !same(previous.waterPurifierManualRemainders, this.waterPurifierManualRemainders)
++        || !same(previous.regionalResourceRemainderSixths, this.regionalResourceRemainderSixths)
++        || !same(providers, this.activeEnvironmentProviders) || !same(demand, this.recipePrograms.environment.providerDemand)
++        || !same(previous.admissionWindowCounts, admission.windowCounts)
++        || !same(previous.admissionWindowStartTicks, admission.windowStartTicks, period)) return false;
++      // 仅无总量限制的准入口可平移累计量。限流、窗口相位和过去一分钟的记录必须一致。
++      for (let i = 0; i < admission.counts.length; i++) {
++        if ((admission.limits[i]! >= 0 && previous.admissionCounts[i] !== admission.counts[i])
++          || seconds % admission.windowSecondsByPortIndex[i]! !== 0
++          || !same(previous.admissionPastWindowCounts[i]!, admission.pastWindowCounts[i]!)
++          || !same(previous.admissionMoveTicks[i]!, admission.moveTicks[i]!, period)) return false;
++      }
++      // 普通库存必须逐槽相等。唯一例外是无别名、无输出、无共享容量的虚拟仓库终端。
++      // 若未来入仓可能触及容量，或当前物料还可回到图内，继续逐 tick 计算。
++      const outputs: [number, number][] = [];
++      for (let i = 0; i < previous.slotCounts.length; i++) {
++        const amount = state.slotCounts[i]!, gain = amount - previous.slotCounts[i]!;
++        if (gain === 0) continue;
++        const item = this.warehouseItemIndexesByStorageIndex[i]!;
++        const next = amount + repeats * gain;
++        if (item < 0 || this.warehouseSlotIndexesByItemIndex[item] !== i || gain < 0
++          || !Number.isSafeInteger(gain) || !Number.isSafeInteger(next) || next >= layout.slotCapacities[i]!
++          || layout.storageSlotViewOffsets[i + 1]! - layout.storageSlotViewOffsets[i]! !== 1
++          || layout.slotCapacityGroupIndexes[i] !== FACTORIO_DENSE_INDEX_NONE
++          || layout.slotTransportComponentIndexes[i] !== FACTORIO_DENSE_INDEX_NONE
++          || layout.edgeSourceNodeIndexes.includes(layout.slotNodeIndexes[i]!)) return false;
++        outputs.push([i, next]);
++      }
++      // 预占与输入记录仅包含序号、布尔和有限数量，按稳定的创建顺序逐字段比较。
++      if (JSON.stringify(this.channelReservations) !== JSON.stringify(previous.channelReservations)
++        || JSON.stringify(this.channelInputItems) !== JSON.stringify(previous.channelInputItems)) return false;
++      for (const [index, count] of outputs) state.slotCounts[index] = count;
++      for (let i = 0; i < admission.counts.length; i++) {
++        admission.counts[i]! += repeats * (admission.counts[i]! - previous.admissionCounts[i]!);
++      }
++      return true;
++    };
+   }
+ 
+   public createCheckpoint(): FactorioDenseKernelCheckpoint {
+--- a/src/tests/simulation/blueprint-execution.test.ts
++++ b/src/tests/simulation/blueprint-execution.test.ts
+@@ -7,7 +7,8 @@
+ import { createSimulationHost } from "@/simulation/simulation-host";
+ import { createHeadlessWorkspace } from "./blueprint-runner";
+ import { createSnapshotStore } from "@/shared/snapshot/snapshot-store";
+-import { loadBlueprintFromFile } from "./blueprint-test-helpers";
++import { executeFactorioDenseBlueprint } from "@/simulation/factorio-dense/blueprint-execution";
++import { createEntity, loadBlueprintFromFile } from "./blueprint-test-helpers";
+ import { SIMULATION_ENGINE_MATRIX } from "./simulation-engine-matrix";
+ 
+ function request(): SimulationBlueprintRunRequest {
+@@ -188,3 +189,37 @@
+     host.dispose();
+   }
+ });
++
++describe("独立 Dense 蓝图整数周期快进", () => {
++  it.each([2, 4] as const)("每秒 %i 步，带偏移的统计窗、提交事件、库存与逐步运行相同", async rate => {
++    const registry = createRegistryContract();
++    const input = { ...request(), warmupSeconds: 23.5, observationSeconds: 603.5, inventorySampleCount: 8, collectAnalysis: true };
++    input.blueprint.entities["source-storage"]!.config["storageSlotGroups[0].slots[0].ignoreStock"] = true;
++    input.blueprint.entities["sink-storage"]!.config.channelRecipes = { warehouse_submit: "r_warehouse_submit" };
++    input.blueprint.entities.post = createEntity("post", "power_diffuser_1", 3, -2);
++    input.blueprint.entityOrder.push("post");
++    const full = await executeFactorioDenseBlueprint(registry, input, undefined, rate);
++    const fast = await executeFactorioDenseBlueprint(registry, { ...input, cycleSkip: true }, undefined, rate);
++    expect(fast.status).toBe("completed");
++    expect(fast.cycleSkip?.skippedTicks).toBeGreaterThan(0);
++    expect(fast.probes[0]!.amount).toBeGreaterThan(290);
++    expect({ ...fast, elapsedMs: 0, cycleSkip: undefined }).toEqual({ ...full, elapsedMs: 0, cycleSkip: undefined });
++  });
++
++  it("有限库存必须实际耗尽，定时补料禁止快进", async () => {
++    const registry = createRegistryContract();
++    const input = { ...request(), warmupSeconds: 0, observationSeconds: 600, collectAnalysis: true };
++    const full = await executeFactorioDenseBlueprint(registry, input);
++    const fast = await executeFactorioDenseBlueprint(registry, { ...input, cycleSkip: true });
++    expect(fast.probes[0]!.amount).toBe(20);
++    expect(fast.cycleSkip?.skippedTicks).toBeGreaterThan(0);
++    expect({ ...fast, elapsedMs: 0, cycleSkip: undefined }).toEqual({ ...full, elapsedMs: 0, cycleSkip: undefined });
++    const group = registry.queries.findEntityDefinition("storager_1")!.storageSlotGroups[0]!;
++    const patch = { entityId: "source-storage", storageGroupId: group.id, slotId: group.slots[0]!.id,
++      itemType: "item_iron_ore", count: 14, ignoreStock: false };
++    const scheduled = await executeFactorioDenseBlueprint(registry, { ...input, cycleSkip: true,
++      scene: { ...input.scene, scheduledSlots: [{ simulationSeconds: 451.2, patch }] } });
++    expect(scheduled.cycleSkip?.skippedTicks).toBe(0);
++    expect(scheduled.probes[0]!.amount).toBe(34);
++  });
++});

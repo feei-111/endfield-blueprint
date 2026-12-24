@@ -1,0 +1,334 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "targets": {
+      "低容谷地电池": 6
+    },
+    "mode": "compact",
+    "library": false,
+    "gpu": "off",
+    "workers": 4,
+    "attempts": 4,
+    "evaluations": 2500
+  },
+  "context": {
+    "run": {
+      "engine": {
+        "kind": "factorio-dense",
+        "ticksPerSecond": 2
+      },
+      "collectAnalysis": true,
+      "scene": {
+        "externalEntities": [],
+        "externalSlotLinks": [],
+        "initialSlots": [
+          {
+            "entityId": "unit0",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "unit2",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "unit4",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_quartz_sand",
+            "count": 1,
+            "ignoreStock": true
+          }
+        ],
+        "scheduledSlots": [],
+        "powerMode": "infinite"
+      },
+      "probes": [
+        {
+          "id": "item_proc_battery_1",
+          "itemId": "item_proc_battery_1",
+          "direction": "input",
+          "entityIds": [
+            "unit8"
+          ]
+        },
+        {
+          "id": "boundary:unit0",
+          "itemId": "item_originium_ore",
+          "direction": "output",
+          "entityIds": [
+            "unit0"
+          ]
+        },
+        {
+          "id": "boundary:unit2",
+          "itemId": "item_originium_ore",
+          "direction": "output",
+          "entityIds": [
+            "unit2"
+          ]
+        },
+        {
+          "id": "boundary:unit4",
+          "itemId": "item_quartz_sand",
+          "direction": "output",
+          "entityIds": [
+            "unit4"
+          ]
+        },
+        {
+          "id": "boundary:unit8",
+          "itemId": "item_proc_battery_1",
+          "direction": "input",
+          "entityIds": [
+            "unit8"
+          ]
+        },
+        {
+          "id": "stash-submit:unit8",
+          "entityIds": [
+            "unit8"
+          ],
+          "itemId": "item_proc_battery_1",
+          "direction": "output"
+        }
+      ],
+      "warmupSeconds": 180,
+      "observationSeconds": 300,
+      "inventorySampleCount": 9,
+      "maxWallTimeMs": 120000,
+      "activeActivityIds": []
+    },
+    "boundaries": [
+      {
+        "id": "boundary:unit0",
+        "entityId": "unit0",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:unit2",
+        "entityId": "unit2",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:unit4",
+        "entityId": "unit4",
+        "role": "supply",
+        "itemId": "item_quartz_sand",
+        "name": "紫晶矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:unit8",
+        "entityId": "unit8",
+        "role": "product",
+        "itemId": "item_proc_battery_1",
+        "name": "低容谷地电池",
+        "perMinute": 6
+      }
+    ],
+    "nodes": [
+      {
+        "entity": {
+          "id": "unit0"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "name": "源矿",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit1"
+        },
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "name": "源矿",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "name": "源石粉末",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit2"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "name": "源矿",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit3"
+        },
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "name": "源矿",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "name": "源石粉末",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit4"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_quartz_sand",
+            "name": "紫晶矿",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit5"
+        },
+        "recipeId": "r_furnace_quartz_glass_from_quartz_sand_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_quartz_sand",
+            "name": "紫晶矿",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_quartz_glass",
+            "name": "紫晶纤维",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit6"
+        },
+        "recipeId": "r_component_glass_cmpt_from_quartz_glass_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_quartz_glass",
+            "name": "紫晶纤维",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_glass_cmpt",
+            "name": "紫晶零件",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit7"
+        },
+        "recipeId": "r_packaging_battery_1_from_glass_cmpt_and_originium_powder_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_glass_cmpt",
+            "name": "紫晶零件",
+            "perMinute": 30
+          },
+          {
+            "itemId": "item_originium_powder",
+            "name": "源石粉末",
+            "perMinute": 60
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_proc_battery_1",
+            "name": "低容谷地电池",
+            "perMinute": 6
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit8"
+        },
+        "recipeId": null,
+        "purpose": "product",
+        "inputs": [
+          {
+            "itemId": "item_proc_battery_1",
+            "name": "低容谷地电池",
+            "perMinute": 6
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "entity": {
+          "id": "power0"
+        },
+        "recipeId": null,
+        "purpose": "power",
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "connections": [],
+    "size": [
+      9,
+      13
+    ],
+    "supplyAudit": {
+      "operatingLimits": []
+    }
+  },
+  "nextStart": 4
+}

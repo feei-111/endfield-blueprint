@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 7,
+  "blueprintId": "71b5973a-8065-43ce-a051-11e4c3d08b0e",
+  "version": "",
+  "name": "赤铜零件 30/min",
+  "description": "范围：10 × 8\n存取线：请在包围盒外下侧自行放置\n供电：接入外部电网",
+  "baseId": "wuling_protocol_core",
+  "initialGridPoint": {
+    "x": 0,
+    "y": 0
+  },
+  "entities": {
+    "cp-m0": {
+      "id": "cp-m0",
+      "definitionId": "cmpt_mc_1",
+      "position": {
+        "x": 4,
+        "y": 0
+      },
+      "rotation": 270,
+      "config": {},
+      "tags": []
+    },
+    "cp-m1": {
+      "id": "cp-m1",
+      "definitionId": "furnance_1_liquid",
+      "position": {
+        "x": 3,
+        "y": 3
+      },
+      "rotation": 180,
+      "config": {},
+      "tags": []
+    },
+    "cp-in2": {
+      "id": "cp-in2",
+      "definitionId": "unloader_1",
+      "position": {
+        "x": 4,
+        "y": 7
+      },
+      "rotation": 180,
+      "config": {
+        "storageSlotGroups[0].slots[0].ignoreStock": true,
+        "storageSlotGroups[0].slots[0].lock": "item_copper_ore"
+      },
+      "tags": []
+    },
+    "cp-in3": {
+      "id": "cp-in3",
+      "definitionId": "udpipe_unloader_1",
+      "position": {
+        "x": 7,
+        "y": 4
+      },
+      "rotation": 180,
+      "config": {
+        "storageSlotGroups[0].slots[0].ignoreStock": true
+      },
+      "tags": []
+    },
+    "cp-box4": {
+      "id": "cp-box4",
+      "definitionId": "storager_1",
+      "position": {
+        "x": 7,
+        "y": 1
+      },
+      "rotation": 0,
+      "config": {
+        "channelRecipes": {
+          "warehouse_submit": "r_warehouse_submit"
+        }
+      },
+      "tags": []
+    },
+    "cp-drain5": {
+      "id": "cp-drain5",
+      "definitionId": "udpipe_loader_1",
+      "position": {
+        "x": 0,
+        "y": 5
+      },
+      "rotation": 90,
+      "config": {
+        "portGroups[0].ports[0].acceptRule": {
+          "base": {
+            "kind": "item",
+            "itemId": "item_liquid_sewage"
+          },
+          "exclude": []
+        }
+      },
+      "tags": []
+    },
+    "cp-post0": {
+      "id": "cp-post0",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 2,
+        "y": 0
+      },
+      "rotation": 180,
+      "config": {},
+      "tags": []
+    },
+    "belt29": {
+      "id": "belt29",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 5,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt79": {
+      "id": "belt79",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 3,
+        "y": 2
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt99": {
+      "id": "belt99",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 7,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe40": {
+      "id": "pipe40",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 6,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe52": {
+      "id": "pipe52",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 6,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe56": {
+      "id": "pipe56",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 2,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe57": {
+      "id": "pipe57",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 1,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    }
+  },
+  "entityOrder": [
+    "cp-m0",
+    "cp-m1",
+    "cp-in2",
+    "cp-in3",
+    "cp-box4",
+    "cp-drain5",
+    "cp-post0",
+    "belt29",
+    "belt79",
+    "belt99",
+    "pipe40",
+    "pipe52",
+    "pipe56",
+    "pipe57"
+  ],
+  "slotLinks": [
+    {
+      "id": "supply-cp-in2",
+      "linkType": "share-all",
+      "source": {
+        "entityId": "cp-in2",
+        "storageSlotGroupId": "unloader_buffer",
+        "slotId": "slot_1"
+      },
+      "target": {
+        "entityId": "warehouse",
+        "storageSlotGroupId": "warehouse",
+        "slotId": "item_copper_ore"
+      }
+    },
+    {
+      "id": "supply-cp-in3",
+      "linkType": "share-all",
+      "source": {
+        "entityId": "cp-in3",
+        "storageSlotGroupId": "unloader_buffer",
+        "slotId": "slot_1"
+      },
+      "target": {
+        "entityId": "warehouse",
+        "storageSlotGroupId": "warehouse",
+        "slotId": "item_liquid_water"
+      }
+    }
+  ],
+  "regions": [],
+  "createdAt": "2026-12-24T14:26:58.523Z",
+  "updatedAt": "2026-12-24T14:26:58.523Z"
+}

@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 7,
+  "blueprintId": "98b07fa1-c50d-46f1-9693-b4e334cb9f3d",
+  "version": "",
+  "name": "紫晶零件 30/min + 蓝铁瓶 15/min",
+  "description": "范围：14 × 6\n存取线：上侧贴合基地内置存取线\n供电：接入外部电网",
+  "baseId": "valley4_protocol_core",
+  "initialGridPoint": {
+    "x": 0,
+    "y": 0
+  },
+  "entities": {
+    "cp-m0": {
+      "id": "cp-m0",
+      "definitionId": "cmpt_mc_1",
+      "position": {
+        "x": 10,
+        "y": 0
+      },
+      "rotation": 270,
+      "config": {},
+      "tags": []
+    },
+    "cp-m1": {
+      "id": "cp-m1",
+      "definitionId": "furnance_1",
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "cp-m2": {
+      "id": "cp-m2",
+      "definitionId": "furnance_1",
+      "position": {
+        "x": 6,
+        "y": 0
+      },
+      "rotation": 270,
+      "config": {},
+      "tags": []
+    },
+    "cp-m3": {
+      "id": "cp-m3",
+      "definitionId": "shaper_1",
+      "position": {
+        "x": 3,
+        "y": 3
+      },
+      "rotation": 270,
+      "config": {},
+      "tags": []
+    },
+    "cp-in4": {
+      "id": "cp-in4",
+      "definitionId": "unloader_1",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "config": {
+        "storageSlotGroups[0].slots[0].ignoreStock": true,
+        "storageSlotGroups[0].slots[0].lock": "item_iron_ore"
+      },
+      "tags": []
+    },
+    "cp-in5": {
+      "id": "cp-in5",
+      "definitionId": "unloader_1",
+      "position": {
+        "x": 3,
+        "y": 0
+      },
+      "rotation": 0,
+      "config": {
+        "storageSlotGroups[0].slots[0].ignoreStock": true,
+        "storageSlotGroups[0].slots[0].lock": "item_quartz_sand"
+      },
+      "tags": []
+    },
+    "cp-box6": {
+      "id": "cp-box6",
+      "definitionId": "storager_1",
+      "position": {
+        "x": 11,
+        "y": 3
+      },
+      "rotation": 0,
+      "config": {
+        "channelRecipes": {
+          "warehouse_submit": "r_warehouse_submit"
+        }
+      },
+      "tags": []
+    },
+    "cp-box7": {
+      "id": "cp-box7",
+      "definitionId": "storager_1",
+      "position": {
+        "x": 8,
+        "y": 3
+      },
+      "rotation": 270,
+      "config": {
+        "channelRecipes": {
+          "warehouse_submit": "r_warehouse_submit"
+        }
+      },
+      "tags": []
+    },
+    "cp-post0": {
+      "id": "cp-post0",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 6,
+        "y": 3
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt26": {
+      "id": "belt26",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 9,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt34": {
+      "id": "belt34",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 1,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt37": {
+      "id": "belt37",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 4,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt38": {
+      "id": "belt38",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 5,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt62": {
+      "id": "belt62",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 13,
+        "y": 2
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt99": {
+      "id": "belt99",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 2,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt103": {
+      "id": "belt103",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 6,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt104": {
+      "id": "belt104",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 7,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    }
+  },
+  "entityOrder": [
+    "cp-m0",
+    "cp-m1",
+    "cp-m2",
+    "cp-m3",
+    "cp-in4",
+    "cp-in5",
+    "cp-box6",
+    "cp-box7",
+    "cp-post0",
+    "belt26",
+    "belt34",
+    "belt37",
+    "belt38",
+    "belt62",
+    "belt99",
+    "belt103",
+    "belt104"
+  ],
+  "slotLinks": [
+    {
+      "id": "supply-cp-in4",
+      "linkType": "share-all",
+      "source": {
+        "entityId": "cp-in4",
+        "storageSlotGroupId": "unloader_buffer",
+        "slotId": "slot_1"
+      },
+      "target": {
+        "entityId": "warehouse",
+        "storageSlotGroupId": "warehouse",
+        "slotId": "item_iron_ore"
+      }
+    },
+    {
+      "id": "supply-cp-in5",
+      "linkType": "share-all",
+      "source": {
+        "entityId": "cp-in5",
+        "storageSlotGroupId": "unloader_buffer",
+        "slotId": "slot_1"
+      },
+      "target": {
+        "entityId": "warehouse",
+        "storageSlotGroupId": "warehouse",
+        "slotId": "item_quartz_sand"
+      }
+    }
+  ],
+  "regions": [],
+  "createdAt": "2026-12-24T14:26:50.729Z",
+  "updatedAt": "2026-12-24T14:26:50.729Z"
+}

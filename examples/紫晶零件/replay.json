@@ -1,0 +1,188 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "targets": {
+      "紫晶零件": 30
+    },
+    "mode": "compact",
+    "library": false,
+    "gpu": "off",
+    "workers": 4,
+    "attempts": 4,
+    "evaluations": 2500
+  },
+  "context": {
+    "run": {
+      "engine": {
+        "kind": "factorio-dense",
+        "ticksPerSecond": 2
+      },
+      "collectAnalysis": true,
+      "scene": {
+        "externalEntities": [],
+        "externalSlotLinks": [],
+        "initialSlots": [
+          {
+            "entityId": "cp-in2",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_quartz_sand",
+            "count": 1,
+            "ignoreStock": true
+          }
+        ],
+        "scheduledSlots": [],
+        "powerMode": "infinite"
+      },
+      "probes": [
+        {
+          "id": "item_glass_cmpt",
+          "itemId": "item_glass_cmpt",
+          "direction": "input",
+          "entityIds": [
+            "cp-box3"
+          ]
+        },
+        {
+          "id": "boundary:cp-in2",
+          "itemId": "item_quartz_sand",
+          "direction": "output",
+          "entityIds": [
+            "cp-in2"
+          ]
+        },
+        {
+          "id": "boundary:cp-box3",
+          "itemId": "item_glass_cmpt",
+          "direction": "input",
+          "entityIds": [
+            "cp-box3"
+          ]
+        },
+        {
+          "id": "stash-submit:cp-box3",
+          "entityIds": [
+            "cp-box3"
+          ],
+          "itemId": "item_glass_cmpt",
+          "direction": "output"
+        }
+      ],
+      "warmupSeconds": 180,
+      "observationSeconds": 300,
+      "inventorySampleCount": 9,
+      "maxWallTimeMs": 120000,
+      "activeActivityIds": []
+    },
+    "boundaries": [
+      {
+        "id": "boundary:cp-in2",
+        "entityId": "cp-in2",
+        "role": "supply",
+        "itemId": "item_quartz_sand",
+        "name": "紫晶矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:cp-box3",
+        "entityId": "cp-box3",
+        "role": "product",
+        "itemId": "item_glass_cmpt",
+        "name": "紫晶零件",
+        "perMinute": 30
+      }
+    ],
+    "nodes": [
+      {
+        "entity": {
+          "id": "cp-m0"
+        },
+        "recipeId": "r_component_glass_cmpt_from_quartz_glass_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_quartz_glass",
+            "name": "紫晶纤维",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_glass_cmpt",
+            "name": "紫晶零件",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "cp-m1"
+        },
+        "recipeId": "r_furnace_quartz_glass_from_quartz_sand_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_quartz_sand",
+            "name": "紫晶矿",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_quartz_glass",
+            "name": "紫晶纤维",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "cp-in2"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_quartz_sand",
+            "name": "紫晶矿",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "cp-box3"
+        },
+        "recipeId": null,
+        "purpose": "product",
+        "inputs": [
+          {
+            "itemId": "item_glass_cmpt",
+            "name": "紫晶零件",
+            "perMinute": 30
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "entity": {
+          "id": "cp-post0"
+        },
+        "recipeId": null,
+        "purpose": "power",
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "connections": [],
+    "size": [
+      3,
+      14
+    ],
+    "supplyAudit": {
+      "operatingLimits": []
+    }
+  },
+  "nextStart": 4
+}

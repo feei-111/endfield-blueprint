@@ -1,0 +1,1336 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "targets": {
+      "高容谷地电池": 6
+    },
+    "base": "四号谷地",
+    "onlyInputs": [
+      "蓝铁矿",
+      "源矿"
+    ],
+    "observe": 3600,
+    "mode": "compact",
+    "start": 0,
+    "attempts": 1
+  },
+  "context": {
+    "run": {
+      "engine": {
+        "kind": "factorio-dense",
+        "ticksPerSecond": 2
+      },
+      "scene": {
+        "externalEntities": [],
+        "externalSlotLinks": [],
+        "initialSlots": [
+          {
+            "entityId": "eda-source-32",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_iron_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "eda-source-33",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_iron_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "eda-source-34",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_iron_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "eda-source-35",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_iron_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "eda-source-36",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "eda-source-37",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "eda-source-38",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "eda-source-39",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "eda-source-40",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "eda-source-41",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          }
+        ],
+        "scheduledSlots": [],
+        "powerMode": "infinite"
+      },
+      "probes": [
+        {
+          "id": "item_proc_battery_3",
+          "itemId": "item_proc_battery_3",
+          "direction": "input",
+          "entityIds": [
+            "eda-output-42"
+          ]
+        },
+        {
+          "id": "stash-submit:eda-output-42",
+          "entityIds": [
+            "eda-output-42"
+          ],
+          "itemId": "item_proc_battery_3",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:0",
+          "entityIds": [
+            "eda-source-32"
+          ],
+          "itemId": "item_iron_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:1",
+          "entityIds": [
+            "eda-source-33"
+          ],
+          "itemId": "item_iron_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:2",
+          "entityIds": [
+            "eda-source-34"
+          ],
+          "itemId": "item_iron_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:3",
+          "entityIds": [
+            "eda-source-35"
+          ],
+          "itemId": "item_iron_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:4",
+          "entityIds": [
+            "eda-source-36"
+          ],
+          "itemId": "item_originium_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:5",
+          "entityIds": [
+            "eda-source-37"
+          ],
+          "itemId": "item_originium_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:6",
+          "entityIds": [
+            "eda-source-38"
+          ],
+          "itemId": "item_originium_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:7",
+          "entityIds": [
+            "eda-source-39"
+          ],
+          "itemId": "item_originium_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:8",
+          "entityIds": [
+            "eda-source-40"
+          ],
+          "itemId": "item_originium_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:9",
+          "entityIds": [
+            "eda-source-41"
+          ],
+          "itemId": "item_originium_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:10",
+          "entityIds": [
+            "eda-output-42"
+          ],
+          "itemId": "item_proc_battery_3",
+          "direction": "input"
+        }
+      ],
+      "warmupSeconds": 1182,
+      "observationSeconds": 3600,
+      "inventorySampleCount": 9,
+      "maxWallTimeMs": 120000,
+      "collectAnalysis": true,
+      "activeActivityIds": []
+    },
+    "nodes": [
+      {
+        "entity": {
+          "id": "eda-device-4"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_furnace_iron_nugget_from_iron_ore_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-5"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_furnace_iron_nugget_from_iron_ore_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-6"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_furnace_iron_nugget_from_iron_ore_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-7"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_furnace_iron_nugget_from_iron_ore_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-14"
+        },
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-15"
+        },
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-16"
+        },
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-17"
+        },
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-18"
+        },
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-19"
+        },
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-20"
+        },
+        "inputs": [
+          {
+            "itemId": "item_plant_moss_seed_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_moss_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_planter_moss_from_moss_seed_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-21"
+        },
+        "inputs": [
+          {
+            "itemId": "item_plant_moss_seed_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_moss_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_planter_moss_from_moss_seed_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-22"
+        },
+        "inputs": [
+          {
+            "itemId": "item_plant_moss_seed_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_moss_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_planter_moss_from_moss_seed_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-23"
+        },
+        "inputs": [
+          {
+            "itemId": "item_plant_moss_seed_3",
+            "perMinute": 10,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_moss_3",
+            "perMinute": 10,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_planter_moss_from_moss_seed_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-24"
+        },
+        "inputs": [
+          {
+            "itemId": "item_plant_moss_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_moss_seed_3",
+            "perMinute": 60,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_seedcol_moss_seed_from_moss_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-25"
+        },
+        "inputs": [
+          {
+            "itemId": "item_plant_moss_3",
+            "perMinute": 20,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_moss_seed_3",
+            "perMinute": 40,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_seedcol_moss_seed_from_moss_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-8"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_iron_powder_from_iron_nugget_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-9"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_iron_powder_from_iron_nugget_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-10"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_iron_powder_from_iron_nugget_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-11"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_iron_powder_from_iron_nugget_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-12"
+        },
+        "inputs": [
+          {
+            "itemId": "item_plant_moss_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_moss_powder_3",
+            "perMinute": 90,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_moss_powder_from_moss_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-13"
+        },
+        "inputs": [
+          {
+            "itemId": "item_plant_moss_3",
+            "perMinute": 20,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_plant_moss_powder_3",
+            "perMinute": 60,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_crusher_moss_powder_from_moss_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-26"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_powder",
+            "perMinute": 60,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          },
+          {
+            "itemId": "item_plant_moss_powder_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_enr_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_thickener_iron_enr_powder_from_iron_and_moss_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-27"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_powder",
+            "perMinute": 60,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          },
+          {
+            "itemId": "item_plant_moss_powder_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_enr_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_thickener_iron_enr_powder_from_iron_and_moss_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-28"
+        },
+        "inputs": [
+          {
+            "itemId": "item_originium_powder",
+            "perMinute": 60,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          },
+          {
+            "itemId": "item_plant_moss_powder_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_enr_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_thickener_originium_enr_powder_from_originium_and_moss_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-29"
+        },
+        "inputs": [
+          {
+            "itemId": "item_originium_powder",
+            "perMinute": 60,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          },
+          {
+            "itemId": "item_plant_moss_powder_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_enr_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_thickener_originium_enr_powder_from_originium_and_moss_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-30"
+        },
+        "inputs": [
+          {
+            "itemId": "item_originium_powder",
+            "perMinute": 60,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          },
+          {
+            "itemId": "item_plant_moss_powder_3",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_enr_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_thickener_originium_enr_powder_from_originium_and_moss_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-2"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_enr_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_enr",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_furnace_iron_enr_from_iron_enr_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-3"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_enr_powder",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_enr",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_furnace_iron_enr_from_iron_enr_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-0"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_enr",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_enr_cmpt",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_component_iron_enr_cmpt_from_iron_enr_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-1"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_enr",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_enr_cmpt",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_component_iron_enr_cmpt_from_iron_enr_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-31"
+        },
+        "inputs": [
+          {
+            "itemId": "item_iron_enr_cmpt",
+            "perMinute": 60,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          },
+          {
+            "itemId": "item_originium_enr_powder",
+            "perMinute": 90,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_proc_battery_3",
+            "perMinute": 6,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_packaging_battery_from_iron_cmpt_and_originium_enr_powder_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-source-32"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_iron_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-source-33"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_iron_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-source-34"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_iron_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-source-35"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_iron_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-source-36"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-source-37"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-source-38"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-source-39"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-source-40"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-source-41"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-output-42"
+        },
+        "inputs": [
+          {
+            "itemId": "item_proc_battery_3",
+            "perMinute": 6
+          }
+        ],
+        "outputs": [],
+        "recipeId": null,
+        "purpose": "product"
+      },
+      {
+        "entity": {
+          "id": "eda-junction-43"
+        },
+        "inputs": [],
+        "outputs": [],
+        "recipeId": null,
+        "purpose": "logistics"
+      }
+    ],
+    "connections": [],
+    "boundaries": [
+      {
+        "id": "boundary:0",
+        "entityId": "eda-source-32",
+        "role": "supply",
+        "itemId": "item_iron_ore",
+        "name": "蓝铁矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:1",
+        "entityId": "eda-source-33",
+        "role": "supply",
+        "itemId": "item_iron_ore",
+        "name": "蓝铁矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:2",
+        "entityId": "eda-source-34",
+        "role": "supply",
+        "itemId": "item_iron_ore",
+        "name": "蓝铁矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:3",
+        "entityId": "eda-source-35",
+        "role": "supply",
+        "itemId": "item_iron_ore",
+        "name": "蓝铁矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:4",
+        "entityId": "eda-source-36",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:5",
+        "entityId": "eda-source-37",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:6",
+        "entityId": "eda-source-38",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:7",
+        "entityId": "eda-source-39",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:8",
+        "entityId": "eda-source-40",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:9",
+        "entityId": "eda-source-41",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:10",
+        "entityId": "eda-output-42",
+        "role": "product",
+        "itemId": "item_proc_battery_3",
+        "name": "高容谷地电池",
+        "perMinute": 6
+      }
+    ],
+    "size": [
+      45,
+      37
+    ],
+    "supplyAudit": {
+      "operatingLimits": [],
+      "splitterCount": 0,
+      "bufferedAdmissions": 0,
+      "startupProduction": [],
+      "startupStorage": []
+    }
+  },
+  "nextStart": 1,
+  "moduleKey": "6e65c68d180ca58b98860c01ef64a15d00b7610d05ed92cecf865862a5b03882"
+}

@@ -1,0 +1,300 @@
+{
+  "format": "akeblueprint/1",
+  "blueprint_name": "赤铜零件 30/min",
+  "blue_print_data": {
+    "name": "赤铜零件 30/min",
+    "bp_size": {
+      "x_len": 10,
+      "z_len": 8
+    },
+    "nodes": [
+      {
+        "template_id": "udpipe_loader_1",
+        "node_id": 1,
+        "transform": {
+          "position": {
+            "x": 0,
+            "z": 2
+          },
+          "direction": {
+            "y": 90
+          },
+          "interactive_param": {
+            "position": {
+              "x": 1.5,
+              "z": 1.5
+            },
+            "rotation": {
+              "y": 90
+            }
+          }
+        }
+      },
+      {
+        "template_id": "power_diffuser_1",
+        "node_id": 2,
+        "transform": {
+          "position": {
+            "x": 3,
+            "z": 7
+          },
+          "direction": {
+            "y": 180
+          },
+          "interactive_param": {
+            "position": {
+              "x": 3,
+              "z": 7
+            },
+            "rotation": {
+              "y": 180
+            }
+          }
+        }
+      },
+      {
+        "template_id": "furnance_1",
+        "node_id": 3,
+        "transform": {
+          "position": {
+            "x": 5,
+            "z": 4
+          },
+          "direction": {
+            "y": 180
+          },
+          "interactive_param": {
+            "position": {
+              "x": 4.5,
+              "z": 3.5
+            },
+            "rotation": {
+              "y": 180
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "liquid"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "component_mc_1",
+        "node_id": 4,
+        "transform": {
+          "position": {
+            "x": 6,
+            "z": 5
+          },
+          "direction": {
+            "y": 270
+          },
+          "interactive_param": {
+            "position": {
+              "x": 5.5,
+              "z": 6.5
+            },
+            "rotation": {
+              "y": 270
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 9,
+            "com_pos": 18,
+            "formula_man": {
+              "cur_mode": "normal"
+            }
+          }
+        ]
+      },
+      {
+        "template_id": "unloader_1",
+        "node_id": 5,
+        "transform": {
+          "position": {
+            "x": 6,
+            "z": 0
+          },
+          "direction": {
+            "y": 180
+          },
+          "interactive_param": {
+            "position": {
+              "x": 5.5,
+              "z": 0.5
+            },
+            "rotation": {
+              "y": 180
+            }
+          }
+        },
+        "coms": [
+          {
+            "com_type": 6,
+            "com_pos": 15,
+            "selector": {
+              "selected_item_id": "item_copper_ore"
+            }
+          }
+        ],
+        "product_icon": "item_copper_ore"
+      },
+      {
+        "template_id": "storager_1",
+        "node_id": 6,
+        "transform": {
+          "position": {
+            "x": 7,
+            "z": 4
+          },
+          "direction": {},
+          "interactive_param": {
+            "position": {
+              "x": 8.5,
+              "z": 5.5
+            },
+            "rotation": {}
+          }
+        }
+      },
+      {
+        "template_id": "udpipe_unloader_1",
+        "node_id": 7,
+        "transform": {
+          "position": {
+            "x": 9,
+            "z": 3
+          },
+          "direction": {
+            "y": 180
+          },
+          "interactive_param": {
+            "position": {
+              "x": 8.5,
+              "z": 2.5
+            },
+            "rotation": {
+              "y": 180
+            }
+          }
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 8,
+        "transform": {
+          "direction_in": {},
+          "direction_out": {
+            "y": 90
+          },
+          "points": [
+            {
+              "x": 3,
+              "z": 5
+            },
+            {
+              "x": 3,
+              "z": 5
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 9,
+        "transform": {
+          "direction_in": {},
+          "direction_out": {},
+          "points": [
+            {
+              "x": 5,
+              "z": 1
+            },
+            {
+              "x": 5,
+              "z": 1
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "grid_belt_01",
+        "node_id": 10,
+        "transform": {
+          "direction_in": {
+            "y": 90
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 7,
+              "z": 7
+            },
+            {
+              "x": 7,
+              "z": 7
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 11,
+        "transform": {
+          "direction_in": {
+            "y": 270
+          },
+          "direction_out": {
+            "y": 180
+          },
+          "points": [
+            {
+              "x": 2,
+              "y": 3,
+              "z": 3
+            },
+            {
+              "x": 1,
+              "y": 3,
+              "z": 3
+            }
+          ]
+        }
+      },
+      {
+        "template_id": "log_pipe_01",
+        "node_id": 12,
+        "transform": {
+          "direction_in": {
+            "y": 270
+          },
+          "direction_out": {
+            "y": 270
+          },
+          "points": [
+            {
+              "x": 6,
+              "y": 3,
+              "z": 2
+            },
+            {
+              "x": 6,
+              "y": 3,
+              "z": 3
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "share_code": ""
+}

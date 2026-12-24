@@ -1,0 +1,119 @@
+# Endfield Blueprint
+
+[简体中文](README.md) · [AI installation](#ask-your-ai-assistant-to-install-it) · [Manual installation](#install-manually) · [Usage](#use-the-skill) · [Examples](examples) · [MIT](LICENSE)
+
+Plan production lines for *Arknights: Endfield*. Set the target rates, footprint and machine counts. The planner selects recipes, places buildings, routes belts and pipes, and measures throughput in the IndustrialPlanner simulator. Run the CLI directly or use an AI client that reads local skills and executes commands.
+
+![Four-oven Xiranite layout in Wuling](assets/four-ovens.svg)
+
+The [four-oven example](examples/四核息壤) produces 7,200 Xiranite in a simulated hour after a 450-second warm-up. It occupies 28 × 15 cells and draws 280 kW. The two water outlets each supply 90 units/min. The gas outlet supplies 6 units/min. The simulation assumes sufficient external power and materials.
+
+## Install the skill
+
+Use an AI client that can read and write local files and run commands, such as Codex or Claude Code. Run `node --version` to confirm you have **Node.js 22 or newer**. No other dependencies are required for basic planning and simulation. For CLI-only use, [skip installation](#run-the-cli-offline).
+
+### Ask your AI assistant to install it
+
+Paste this request into your AI client. Replace the first line with the GitHub repository URL from your browser, the local path to `endfield-blueprint.zip`, or the extracted project directory. If you already have the repository open, use “Install from the current working directory.”
+
+```text
+Install from <repository URL or local path>.
+Install endfield-blueprint as a user-level skill for this AI client so I can use it across projects.
+Download the repository or unpack the ZIP if needed. Locate the directory containing SKILL.md
+and scripts/blueprint.mjs. Install that whole directory as endfield-blueprint, including scripts,
+references, agents and the license files. Check that Node.js is at least version 22.
+Use the installed scripts to generate a line producing 30 Amethyst Parts (紫晶零件) per minute
+in a new directory in my workspace. Run check and report the installation path, measured rate,
+layout file and how to invoke the skill next time.
+```
+
+### Install manually
+
+1. Download and extract `endfield-blueprint.zip` from GitHub Releases. If you have only the source, use **Code → Download ZIP** and rename the extracted folder containing `SKILL.md` to `endfield-blueprint`. The `endfield-blueprint-examples.zip` archive contains examples only.
+2. Choose one parent directory below. Create it if needed and put the entire `endfield-blueprint` folder inside it. Choose user scope for all projects or project scope for one repository.
+
+| Client | User scope | Relative to the project root | Invoke with |
+|---|---|---|---|
+| Codex | `~/.agents/skills/` | `.agents/skills/` | `$endfield-blueprint` |
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` | `/endfield-blueprint` |
+
+For a user-level Codex install, the entry file should be `~/.agents/skills/endfield-blueprint/SKILL.md`. In Windows Explorer, open `%USERPROFILE%\.agents\skills`. For WSL or a remote workspace, install in the environment that runs the AI client and Node.js.
+
+Alternatively, run the commands below from the directory containing the skill ZIP. These examples install for Codex at user scope. For Claude Code, replace `.agents` with `.claude`.
+
+**macOS / Linux**
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+unzip endfield-blueprint.zip -d "$HOME/.agents/skills"
+node "$HOME/.agents/skills/endfield-blueprint/scripts/blueprint.mjs" find 紫晶零件
+```
+
+**Windows PowerShell**
+
+```powershell
+$skills = Join-Path $HOME ".agents/skills"
+Expand-Archive -LiteralPath .\endfield-blueprint.zip -DestinationPath $skills
+node (Join-Path $skills "endfield-blueprint/scripts/blueprint.mjs") find 紫晶零件
+```
+
+### Use the skill
+
+Start a new chat in the workspace where you want the output. These prompts use Codex syntax. For Claude Code, replace `$endfield-blueprint` with `/endfield-blueprint`.
+
+**Verify the installation**
+
+```text
+$endfield-blueprint Generate 30 Amethyst Parts (紫晶零件) per minute in Valley IV.
+Save the files to output/parts. Run make and check, then show me blueprint.json,
+layout.html and the measured production rate.
+```
+
+Open `output/parts/layout.html` locally. In `report.json`, the product's `targets[].actual` should reach 30. If the client cannot find the skill, check for a duplicated folder level or ask the assistant to read the installed `SKILL.md` directly.
+
+**Specify hard constraints**
+
+```text
+$endfield-blueprint Produce 120 Xiranite per minute in Wuling with four ovens in at most
+28×15 cells. Supply only water and inert gas. Use exactly one double-port conduit outlet,
+one single-port outlet and no conduit inlets. Simulate an hour after warm-up and report
+each outlet's flow, the startup materials and the measured output.
+```
+
+**Refine an existing layout**  
+Keep the entire original output directory, including `replay.json`.
+
+```text
+$endfield-blueprint Optimize output/parts for four more rounds with the same constraints.
+Keep the original intact and save the result in output/parts-compact.
+Recheck it and compare footprint, power and throughput.
+```
+
+## Run the CLI offline
+
+Use Node.js 22 or newer. From the repository root or the extracted skill directory, run the following commands. No npm install is required for the CPU planner.
+
+```sh
+node scripts/blueprint.mjs make references/four-ovens.json output/four-ovens
+node scripts/blueprint.mjs check output/four-ovens
+```
+
+Open `output/four-ovens/layout.html` locally to inspect the layout. Import `blueprint.json` into [IndustrialPlanner](https://endfield.amiyabot.com/) using its blueprint file import. Compare `targets[].actual` with `targets[].perMinute` in `report.json`. Each new run needs a fresh output directory.
+
+The CLI accepts Chinese names, English registry names and item IDs. Use `node scripts/blueprint.mjs find item_iron_bottle` to look up an item. To continue optimizing a verified layout, run `node scripts/blueprint.mjs refine output/four-ovens output/refined 4`. The original directory stays intact.
+
+The [input reference](references/usage.md) and construction sheets are in Chinese.
+
+## Optional features
+
+- Install OR-Tools with `python3 -m pip install --target .python -r requirements.txt` to enable CP-SAT placement and short-route optimization.
+- Install the optional WebGPU binding with `npm ci --ignore-scripts --no-audit --no-fund`. The search report records the actual number of GPU evaluations.
+- In the source repository, run `npm test`, `node tools/check-examples.mjs` and `python3 tools/package.py` to test, verify the examples and build both ZIPs in `dist/`.
+
+This unofficial project exports simulator blueprints and AKE interchange files. It does not issue in-game EF share codes. Direct game-client import has not been verified. An AKE file may need its initial inventory or conduit supplies restored. Check `exchange.supplement.patches` in the report. A successful search does not establish global optimality.
+
+## Credits and license
+
+Copyright (c) 2026 [feei-111](https://github.com/feei-111). Project code is released under the [MIT License](LICENSE).
+
+The bundled engine builds on [IndustrialPlanner](https://github.com/hsyhhssyy/IndustrialPlanner). See the [source patch](references/industrial-planner.patch) and [third-party notices](THIRD-PARTY.txt). Game trademarks and assets remain the property of their respective owners.

@@ -1,0 +1,33 @@
+name: Check and package
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check the bundled examples without optional dependencies
+        run: node tools/check-examples.mjs
+      - name: Install the optional CP-SAT solver
+        run: python3 -m pip install --target .python -r requirements.txt
+      - name: Test the solver and simulation
+        run: node --test --test-concurrency=1 scripts/test.mjs scripts/*.test.mjs
+      - name: Build portable archives
+        run: python3 tools/package.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: endfield-blueprint
+          path: dist/*.zip
+          if-no-files-found: error

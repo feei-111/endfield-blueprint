@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 7,
+  "blueprintId": "932cc7f7-c7aa-4d94-ac99-b8005c2138b6",
+  "version": "",
+  "name": "低容谷地电池 6/min",
+  "description": "范围：9 × 13\n存取线：上侧贴合基地内置存取线\n供电：接入外部电网",
+  "baseId": "valley4_protocol_core",
+  "initialGridPoint": {
+    "x": 0,
+    "y": 0
+  },
+  "entities": {
+    "unit0": {
+      "id": "unit0",
+      "definitionId": "unloader_1",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "config": {
+        "storageSlotGroups[0].slots[0].ignoreStock": true,
+        "storageSlotGroups[0].slots[0].lock": "item_originium_ore"
+      },
+      "tags": []
+    },
+    "unit1": {
+      "id": "unit1",
+      "definitionId": "grinder_1",
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "unit2": {
+      "id": "unit2",
+      "definitionId": "unloader_1",
+      "position": {
+        "x": 3,
+        "y": 0
+      },
+      "rotation": 0,
+      "config": {
+        "storageSlotGroups[0].slots[0].ignoreStock": true,
+        "storageSlotGroups[0].slots[0].lock": "item_originium_ore"
+      },
+      "tags": []
+    },
+    "unit3": {
+      "id": "unit3",
+      "definitionId": "grinder_1",
+      "position": {
+        "x": 3,
+        "y": 2
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "unit4": {
+      "id": "unit4",
+      "definitionId": "unloader_1",
+      "position": {
+        "x": 6,
+        "y": 0
+      },
+      "rotation": 0,
+      "config": {
+        "storageSlotGroups[0].slots[0].ignoreStock": true,
+        "storageSlotGroups[0].slots[0].lock": "item_quartz_sand"
+      },
+      "tags": []
+    },
+    "unit5": {
+      "id": "unit5",
+      "definitionId": "furnance_1",
+      "position": {
+        "x": 6,
+        "y": 2
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "unit6": {
+      "id": "unit6",
+      "definitionId": "cmpt_mc_1",
+      "position": {
+        "x": 5,
+        "y": 5
+      },
+      "rotation": 90,
+      "config": {},
+      "tags": []
+    },
+    "unit7": {
+      "id": "unit7",
+      "definitionId": "tools_asm_mc_1",
+      "position": {
+        "x": 0,
+        "y": 8
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "unit8": {
+      "id": "unit8",
+      "definitionId": "storager_1",
+      "position": {
+        "x": 6,
+        "y": 9
+      },
+      "rotation": 180,
+      "config": {
+        "channelRecipes": {
+          "warehouse_submit": "r_warehouse_submit"
+        }
+      },
+      "tags": []
+    },
+    "power0": {
+      "id": "power0",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 0,
+        "y": 5
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "belt24": {
+      "id": "belt24",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 1,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt27": {
+      "id": "belt27",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 4,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt30": {
+      "id": "belt30",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 7,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt69": {
+      "id": "belt69",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 2,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt71": {
+      "id": "belt71",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 4,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt75": {
+      "id": "belt75",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 8,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt80": {
+      "id": "belt80",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 2,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt82": {
+      "id": "belt82",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 4,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt91": {
+      "id": "belt91",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 2,
+        "y": 7
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt92": {
+      "id": "belt92",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 3,
+        "y": 7
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt93": {
+      "id": "belt93",
+      "definitionId": "log_connector",
+      "rotation": 0,
+      "position": {
+        "x": 4,
+        "y": 7
+      },
+      "config": {},
+      "tags": []
+    },
+    "lns-belt-5-12": {
+      "id": "lns-belt-5-12",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 5,
+        "y": 12
+      },
+      "config": {},
+      "tags": []
+    },
+    "lns-belt-6-12": {
+      "id": "lns-belt-6-12",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 6,
+        "y": 12
+      },
+      "config": {},
+      "tags": []
+    }
+  },
+  "entityOrder": [
+    "unit0",
+    "unit1",
+    "unit2",
+    "unit3",
+    "unit4",
+    "unit5",
+    "unit6",
+    "unit7",
+    "unit8",
+    "power0",
+    "belt24",
+    "belt27",
+    "belt30",
+    "belt69",
+    "belt71",
+    "belt75",
+    "belt80",
+    "belt82",
+    "belt91",
+    "belt92",
+    "belt93",
+    "lns-belt-5-12",
+    "lns-belt-6-12"
+  ],
+  "slotLinks": [
+    {
+      "id": "supply-unit0",
+      "linkType": "share-all",
+      "source": {
+        "entityId": "unit0",
+        "storageSlotGroupId": "unloader_buffer",
+        "slotId": "slot_1"
+      },
+      "target": {
+        "entityId": "warehouse",
+        "storageSlotGroupId": "warehouse",
+        "slotId": "item_originium_ore"
+      }
+    },
+    {
+      "id": "supply-unit2",
+      "linkType": "share-all",
+      "source": {
+        "entityId": "unit2",
+        "storageSlotGroupId": "unloader_buffer",
+        "slotId": "slot_1"
+      },
+      "target": {
+        "entityId": "warehouse",
+        "storageSlotGroupId": "warehouse",
+        "slotId": "item_originium_ore"
+      }
+    },
+    {
+      "id": "supply-unit4",
+      "linkType": "share-all",
+      "source": {
+        "entityId": "unit4",
+        "storageSlotGroupId": "unloader_buffer",
+        "slotId": "slot_1"
+      },
+      "target": {
+        "entityId": "warehouse",
+        "storageSlotGroupId": "warehouse",
+        "slotId": "item_quartz_sand"
+      }
+    }
+  ],
+  "regions": [],
+  "createdAt": "2026-12-24T14:26:51.562Z",
+  "updatedAt": "2026-12-24T14:26:51.562Z"
+}

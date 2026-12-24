@@ -1,0 +1,475 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "targets": {
+      "中容谷地电池": 6
+    },
+    "mode": "compact",
+    "library": false,
+    "gpu": "off",
+    "workers": 4,
+    "attempts": 4,
+    "evaluations": 2500
+  },
+  "context": {
+    "run": {
+      "engine": {
+        "kind": "factorio-dense",
+        "ticksPerSecond": 2
+      },
+      "collectAnalysis": true,
+      "scene": {
+        "externalEntities": [],
+        "externalSlotLinks": [],
+        "initialSlots": [
+          {
+            "entityId": "unit0",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "unit2",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "unit4",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_originium_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "unit6",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_iron_ore",
+            "count": 1,
+            "ignoreStock": true
+          },
+          {
+            "entityId": "unit9",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_iron_ore",
+            "count": 1,
+            "ignoreStock": true
+          }
+        ],
+        "scheduledSlots": [],
+        "powerMode": "infinite"
+      },
+      "probes": [
+        {
+          "id": "item_proc_battery_2",
+          "itemId": "item_proc_battery_2",
+          "direction": "input",
+          "entityIds": [
+            "unit13"
+          ]
+        },
+        {
+          "id": "boundary:unit0",
+          "itemId": "item_originium_ore",
+          "direction": "output",
+          "entityIds": [
+            "unit0"
+          ]
+        },
+        {
+          "id": "boundary:unit2",
+          "itemId": "item_originium_ore",
+          "direction": "output",
+          "entityIds": [
+            "unit2"
+          ]
+        },
+        {
+          "id": "boundary:unit4",
+          "itemId": "item_originium_ore",
+          "direction": "output",
+          "entityIds": [
+            "unit4"
+          ]
+        },
+        {
+          "id": "boundary:unit6",
+          "itemId": "item_iron_ore",
+          "direction": "output",
+          "entityIds": [
+            "unit6"
+          ]
+        },
+        {
+          "id": "boundary:unit9",
+          "itemId": "item_iron_ore",
+          "direction": "output",
+          "entityIds": [
+            "unit9"
+          ]
+        },
+        {
+          "id": "boundary:unit13",
+          "itemId": "item_proc_battery_2",
+          "direction": "input",
+          "entityIds": [
+            "unit13"
+          ]
+        },
+        {
+          "id": "stash-submit:unit13",
+          "entityIds": [
+            "unit13"
+          ],
+          "itemId": "item_proc_battery_2",
+          "direction": "output"
+        }
+      ],
+      "warmupSeconds": 180,
+      "observationSeconds": 300,
+      "inventorySampleCount": 9,
+      "maxWallTimeMs": 120000,
+      "activeActivityIds": []
+    },
+    "boundaries": [
+      {
+        "id": "boundary:unit0",
+        "entityId": "unit0",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:unit2",
+        "entityId": "unit2",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:unit4",
+        "entityId": "unit4",
+        "role": "supply",
+        "itemId": "item_originium_ore",
+        "name": "源矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:unit6",
+        "entityId": "unit6",
+        "role": "supply",
+        "itemId": "item_iron_ore",
+        "name": "蓝铁矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:unit9",
+        "entityId": "unit9",
+        "role": "supply",
+        "itemId": "item_iron_ore",
+        "name": "蓝铁矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:unit13",
+        "entityId": "unit13",
+        "role": "product",
+        "itemId": "item_proc_battery_2",
+        "name": "中容谷地电池",
+        "perMinute": 6
+      }
+    ],
+    "nodes": [
+      {
+        "entity": {
+          "id": "unit0"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "name": "源矿",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit1"
+        },
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "name": "源矿",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "name": "源石粉末",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit2"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "name": "源矿",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit3"
+        },
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "name": "源矿",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "name": "源石粉末",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit4"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_originium_ore",
+            "name": "源矿",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit5"
+        },
+        "recipeId": "r_crusher_originium_powder_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_originium_ore",
+            "name": "源矿",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_originium_powder",
+            "name": "源石粉末",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit6"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_iron_ore",
+            "name": "蓝铁矿",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit7"
+        },
+        "recipeId": "r_furnace_iron_nugget_from_iron_ore_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_iron_ore",
+            "name": "蓝铁矿",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "name": "蓝铁块",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit8"
+        },
+        "recipeId": "r_component_iron_cmpt_from_iron_nugget_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "name": "蓝铁块",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_cmpt",
+            "name": "铁制零件",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit9"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_iron_ore",
+            "name": "蓝铁矿",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit10"
+        },
+        "recipeId": "r_furnace_iron_nugget_from_iron_ore_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_iron_ore",
+            "name": "蓝铁矿",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "name": "蓝铁块",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit11"
+        },
+        "recipeId": "r_component_iron_cmpt_from_iron_nugget_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_iron_nugget",
+            "name": "蓝铁块",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_iron_cmpt",
+            "name": "铁制零件",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit12"
+        },
+        "recipeId": "r_packaging_battery_2_from_iron_cmpt_and_originium_powder_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_iron_cmpt",
+            "name": "铁制零件",
+            "perMinute": 60
+          },
+          {
+            "itemId": "item_originium_powder",
+            "name": "源石粉末",
+            "perMinute": 90
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_proc_battery_2",
+            "name": "中容谷地电池",
+            "perMinute": 6
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "unit13"
+        },
+        "recipeId": null,
+        "purpose": "product",
+        "inputs": [
+          {
+            "itemId": "item_proc_battery_2",
+            "name": "中容谷地电池",
+            "perMinute": 6
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "entity": {
+          "id": "power0"
+        },
+        "recipeId": null,
+        "purpose": "power",
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "connections": [],
+    "size": [
+      15,
+      14
+    ],
+    "supplyAudit": {
+      "operatingLimits": []
+    }
+  },
+  "nextStart": 4
+}

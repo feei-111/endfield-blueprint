@@ -1,0 +1,299 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "targets": {
+      "赤铜零件": 30
+    },
+    "base": "武陵",
+    "maxSize": [
+      12,
+      10
+    ],
+    "mode": "compact",
+    "library": false,
+    "gpu": "off",
+    "workers": 4,
+    "attempts": 4,
+    "evaluations": 2500
+  },
+  "context": {
+    "run": {
+      "engine": {
+        "kind": "factorio-dense",
+        "ticksPerSecond": 2
+      },
+      "collectAnalysis": true,
+      "scene": {
+        "externalEntities": [
+          {
+            "id": "bus0",
+            "definitionId": "log_hongs_bus",
+            "position": {
+              "x": 0,
+              "y": 8
+            },
+            "rotation": 90,
+            "config": {},
+            "tags": []
+          },
+          {
+            "id": "bus1",
+            "definitionId": "log_hongs_bus",
+            "position": {
+              "x": 8,
+              "y": 8
+            },
+            "rotation": 90,
+            "config": {},
+            "tags": []
+          },
+          {
+            "id": "bus-source",
+            "definitionId": "log_hongs_bus_source",
+            "position": {
+              "x": 16,
+              "y": 8
+            },
+            "rotation": 0,
+            "config": {},
+            "tags": []
+          }
+        ],
+        "externalSlotLinks": [],
+        "initialSlots": [
+          {
+            "entityId": "cp-in2",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_copper_ore",
+            "count": 1,
+            "ignoreStock": true
+          }
+        ],
+        "scheduledSlots": [],
+        "powerMode": "infinite"
+      },
+      "probes": [
+        {
+          "id": "item_copper_cmpt",
+          "itemId": "item_copper_cmpt",
+          "direction": "input",
+          "entityIds": [
+            "cp-box4"
+          ]
+        },
+        {
+          "id": "boundary:cp-in2",
+          "itemId": "item_copper_ore",
+          "direction": "output",
+          "entityIds": [
+            "cp-in2"
+          ]
+        },
+        {
+          "id": "boundary:cp-in3",
+          "itemId": "item_liquid_water",
+          "direction": "output",
+          "entityIds": [
+            "cp-in3"
+          ]
+        },
+        {
+          "id": "boundary:cp-box4",
+          "itemId": "item_copper_cmpt",
+          "direction": "input",
+          "entityIds": [
+            "cp-box4"
+          ]
+        },
+        {
+          "id": "stash-submit:cp-box4",
+          "entityIds": [
+            "cp-box4"
+          ],
+          "itemId": "item_copper_cmpt",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:cp-drain5",
+          "entityIds": [
+            "cp-drain5"
+          ],
+          "itemId": "item_liquid_sewage",
+          "direction": "input"
+        }
+      ],
+      "warmupSeconds": 180,
+      "observationSeconds": 300,
+      "inventorySampleCount": 9,
+      "maxWallTimeMs": 120000,
+      "activeActivityIds": []
+    },
+    "boundaries": [
+      {
+        "id": "boundary:cp-in2",
+        "entityId": "cp-in2",
+        "role": "supply",
+        "itemId": "item_copper_ore",
+        "name": "赤铜矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:cp-in3",
+        "entityId": "cp-in3",
+        "role": "supply",
+        "itemId": "item_liquid_water",
+        "name": "清水",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:cp-box4",
+        "entityId": "cp-box4",
+        "role": "product",
+        "itemId": "item_copper_cmpt",
+        "name": "赤铜零件",
+        "perMinute": 30
+      },
+      {
+        "entityId": "cp-drain5",
+        "role": "byproduct",
+        "id": "boundary:cp-drain5",
+        "itemId": "item_liquid_sewage",
+        "name": "污水",
+        "perMinute": 30
+      }
+    ],
+    "nodes": [
+      {
+        "entity": {
+          "id": "cp-m0"
+        },
+        "recipeId": "r_component_copper_cmpt_from_copper_nugget_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_copper_nugget",
+            "name": "赤铜块",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_copper_cmpt",
+            "name": "赤铜零件",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "cp-m1"
+        },
+        "recipeId": "r_chrono_liquid_furnace_refined_copper_from_copper_ore_basic",
+        "purpose": "production",
+        "inputs": [
+          {
+            "itemId": "item_copper_ore",
+            "name": "赤铜矿",
+            "perMinute": 30
+          },
+          {
+            "itemId": "item_liquid_water",
+            "name": "清水",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_copper_nugget",
+            "name": "赤铜块",
+            "perMinute": 30
+          },
+          {
+            "itemId": "item_liquid_sewage",
+            "name": "污水",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "cp-in2"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_copper_ore",
+            "name": "赤铜矿",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "cp-in3"
+        },
+        "recipeId": null,
+        "purpose": "supply",
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_liquid_water",
+            "name": "清水",
+            "perMinute": 30
+          }
+        ]
+      },
+      {
+        "entity": {
+          "id": "cp-box4"
+        },
+        "recipeId": null,
+        "purpose": "product",
+        "inputs": [
+          {
+            "itemId": "item_copper_cmpt",
+            "name": "赤铜零件",
+            "perMinute": 30
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "entity": {
+          "id": "cp-drain5"
+        },
+        "recipeId": null,
+        "purpose": "byproduct",
+        "inputs": [
+          {
+            "itemId": "item_liquid_sewage",
+            "name": "污水",
+            "perMinute": 30
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "entity": {
+          "id": "cp-post0"
+        },
+        "recipeId": null,
+        "purpose": "power",
+        "inputs": [],
+        "outputs": []
+      }
+    ],
+    "connections": [],
+    "size": [
+      10,
+      8
+    ],
+    "supplyAudit": {
+      "operatingLimits": []
+    }
+  },
+  "nextStart": 4
+}
