@@ -2,6 +2,10 @@
 
 [v1.1.0 release notes (中文)](docs/releases/v1.1.0.md) · [Blueprint editor](#edit-an-existing-blueprint-or-start-with-an-empty-grid) · [简体中文](README.md) · [AI installation](#ask-your-ai-assistant-to-install-it) · [Manual installation](#install-manually) · [Usage](#use-the-skill) · [Examples](examples) · [MIT](LICENSE)
 
+> **Unofficial project**
+>
+> Endfield Blueprint is an unofficial tool developed and maintained by players. It is independent of and unaffiliated with the developers, publishers, and operators of *Arknights: Endfield*. Blueprint and simulation results may differ from in-game performance.
+
 Plan production lines for *Arknights: Endfield*. Set the target rates, footprint and machine counts. The planner selects recipes, places buildings, routes belts and pipes, and measures throughput in the IndustrialPlanner simulator. Run the CLI directly or use an AI client that reads local skills and executes commands.
 
 ![Four-oven Xiranite layout in Wuling](assets/four-ovens.svg)
@@ -125,7 +129,7 @@ The [input reference](references/usage.md) and construction sheets are in Chines
 - Install the optional WebGPU binding with `npm ci --ignore-scripts --no-audit --no-fund`. The search report records the actual number of GPU evaluations.
 - In the source repository, run `npm test`, `node tools/check-examples.mjs` and `python3 tools/package.py` to test, verify the examples and build both ZIPs in `dist/`.
 
-This unofficial project exports simulator blueprints and AKE interchange files. It does not issue in-game EF share codes. Direct game-client import has not been verified. An AKE file may need its initial inventory or conduit supplies restored. Check `exchange.supplement.patches` in the report. A successful search does not establish global optimality.
+The project exports simulator blueprints and AKE interchange files. It does not issue in-game EF share codes. Direct game-client import has not been verified. An AKE file may need its initial inventory or conduit supplies restored. Check `exchange.supplement.patches` in the report. A successful search does not establish global optimality.
 
 ## Credits and license
 

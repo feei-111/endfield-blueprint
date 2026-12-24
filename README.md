@@ -2,6 +2,10 @@
 
 [v1.1.0 更新说明](docs/releases/v1.1.0.md) · [AI 蓝图编辑器](references/editor.md) · [English](README_EN.md) · [让 AI 安装](#让-ai-自动安装) · [手动安装](#手动安装) · [调用示例](#调用-skill) · [示例蓝图](examples) · [参数与验收](references/usage.md) · [算法与测试](docs/architecture.md) · [MIT](LICENSE)
 
+> **非官方声明**
+>
+> Endfield Blueprint 是由玩家独立开发和维护的非官方工具，与《明日方舟：终末地》的开发商、发行商及运营方无隶属或合作关系。蓝图和仿真结果仅供参考，实际效果以游戏内表现为准。
+
 给出产物、每分钟产量和场地限制，工具会计算配方、摆放设备、连接传送带和管道，再用 IndustrialPlanner 的仿真引擎测量实际产量。可以直接运行命令行，也可以让支持 [SKILL.md](SKILL.md) 和本地命令执行的 AI 助手完成规划。
 
 > 在武陵生产息壤，每分钟 120 个，最多占 28×15 格。只外供清水和惰气，恰好使用一个双口暗管出口和一个单口暗管出口。
@@ -125,7 +129,7 @@ node scripts/blueprint.mjs check output/four-ovens
 2. 打开 [IndustrialPlanner 网页仿真器](https://endfield.amiyabot.com/)，选择「蓝图模式 → 从文件导入」，选中生成的 `blueprint.json`。
 3. 在 `report.json` 的 `targets` 中对照目标值 `perMinute` 和实测值 `actual`。重复生成时请使用新的输出目录。
 
-**游戏导入范围**　这是《明日方舟：终末地》的非官方工具。主交付文件用于仿真器。另附的 `game.akeblueprint.json` 是 AKE 交换文件，可能丢失暗管供料、库存或端口设置。当前不能签发游戏内 EF 分享码，也未验证客户端直导。
+**游戏导入范围**　主交付文件用于仿真器。另附的 `game.akeblueprint.json` 是 AKE 交换文件，可能丢失暗管供料、库存或端口设置。当前不能签发游戏内 EF 分享码，也未验证客户端直导。
 
 ## 自定义产线
 

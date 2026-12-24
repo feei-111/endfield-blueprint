@@ -17,7 +17,7 @@ def pack(name, files, prefix):
 
 skill = [
     root / name for name in (
-        "SKILL.md", "LICENSE", "THIRD-PARTY.txt", "package.json", "package-lock.json",
+        "SKILL.md", "LICENSE", "NOTICE.md", "THIRD-PARTY.txt", "package.json", "package-lock.json",
         "requirements.txt", "agents/openai.yaml", "references/usage.md",
         "references/four-ovens.json", "references/industrial-planner.patch",
         "scripts/cpsat.py", "references/editor.md", "references/sharing.md", "references/bottle-design.json",
@@ -31,4 +31,4 @@ example_files = ("blueprint.json", "game.akeblueprint.json", "layout.html",
 examples = [p for p in (root / "examples").iterdir()
             if p.is_dir() and not p.name.startswith(".")]
 pack("endfield-blueprint-examples.zip",
-     [p / f for p in examples for f in example_files] + [root / "LICENSE", root / "THIRD-PARTY.txt"], "")
+     [p / f for p in examples for f in example_files] + [root / "LICENSE", root / "NOTICE.md", root / "THIRD-PARTY.txt"], "")
