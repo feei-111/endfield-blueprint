@@ -1,0 +1,36 @@
+name: Publish verified release
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Get the tested archives for the exact main commit
+        run: |
+          set -euo pipefail
+          [[ "$TAG" == "v$(node -p 'require("./package.json").version')" ]]
+          test -f "docs/releases/$TAG.md"
+          run_id=$(gh run list -w check.yml --branch main --commit "$(git rev-parse HEAD)" --event push --status success --json databaseId --jq '.[0].databaseId // empty')
+          test -n "$run_id" || { echo "No passing main workflow for this commit"; exit 1; }
+          gh run download "$run_id" -n endfield-blueprint -D dist
+          for file in dist/endfield-blueprint{,-examples,-wuling}.zip; do unzip -tq "$file"; done
+      - name: Publish the three ZIP files
+        run: |
+          sed "s|(\.\./\.\./|(https://github.com/$GITHUB_REPOSITORY/blob/$TAG/|g" "docs/releases/$TAG.md" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --verify-tag --latest --title "Endfield Blueprint $TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" dist/endfield-blueprint{,-examples,-wuling}.zip

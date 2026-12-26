@@ -1,6 +1,6 @@
 # Endfield Blueprint
 
-[v1.1.0 release notes (中文)](docs/releases/v1.1.0.md) · [Blueprint editor](#edit-an-existing-blueprint-or-start-with-an-empty-grid) · [简体中文](README.md) · [AI installation](#ask-your-ai-assistant-to-install-it) · [Manual installation](#install-manually) · [Usage](#use-the-skill) · [Examples](examples) · [MIT](LICENSE)
+[v1.2.0 release notes (中文)](docs/releases/v1.2.0.md) · [Blueprint editor](#edit-an-existing-blueprint-or-start-with-an-empty-grid) · [简体中文](README.md) · [AI installation](#ask-your-ai-assistant-to-install-it) · [Manual installation](#install-manually) · [Usage](#use-the-skill) · [Examples](examples) · [MIT](LICENSE)
 
 > **Unofficial project**
 >
@@ -16,6 +16,12 @@ The [four-oven example](examples/四核息壤) produces 7,200 Xiranite in a simu
 
 Use an AI client that can read and write local files and run commands, such as Codex or Claude Code. Run `node --version` to confirm you have **Node.js 22 or newer**. No other dependencies are required for basic planning and simulation. For CLI-only use, [skip installation](#run-the-cli-offline).
 
+### Platforms and diagnostics
+
+Use [endfield-blueprint.zip from Releases](https://github.com/feei-111/endfield-blueprint/releases/latest). It bundles native solvers for Windows, Linux (glibc) and macOS, each on x64 and ARM64. The CLI selects the binary matching the Node.js process. GitHub source archives require a local build for native features.
+
+Run `node scripts/blueprint.mjs doctor --full` in the extracted folder. Check `native.available`, `cpSat.available` and `gpu.available` separately. The checks run a grid audit, a small CP-SAT problem and a WebGPU layout with readback when available. CI tests Ubuntu 22.04, Windows Server 2025, Windows 11 ARM and macOS 15. Windows ARM64 tests the fallback without OR-Tools. To override Python detection, set `ENDFIELD_PYTHON` to the interpreter path.
+
 ### Ask your AI assistant to install it
 
 Paste this request into your AI client. Replace the first line with the GitHub repository URL from your browser, the local path to `endfield-blueprint.zip`, or the extracted project directory. If you already have the repository open, use “Install from the current working directory.”
@@ -24,8 +30,8 @@ Paste this request into your AI client. Replace the first line with the GitHub r
 Install from <repository URL or local path>.
 Install endfield-blueprint as a user-level skill for this AI client so I can use it across projects.
 Download the repository or unpack the ZIP if needed. Locate the directory containing SKILL.md
-and scripts/blueprint.mjs. Install that whole directory as endfield-blueprint, including scripts,
-references, agents and the license files. Check that Node.js is at least version 22.
+and scripts/blueprint.mjs. Install that whole directory as endfield-blueprint, including bin, scripts,
+references, native, agents and the license files. Check that Node.js is at least version 22.
 Use the installed scripts to generate a line producing 30 Amethyst Parts (紫晶零件) per minute
 in a new directory in my workspace. Run check and report the installation path, measured rate,
 layout file and how to invoke the skill next time.
@@ -123,11 +129,27 @@ The CLI accepts Chinese names, English registry names and item IDs. Use `node sc
 
 The [input reference](references/usage.md) and construction sheets are in Chinese.
 
+## Device budgets and construction
+
+Set `reservedDevices` to equipment already counted outside the blueprint on the same map. Use `maxDevices` to cap the blueprint itself. Choose `objective: "devices"` to prioritize slots or `objective: "build"` to prioritize manual assembly. [Wuling example](city/武陵389/README.md) cuts the simulated count from 432 to 389, passes 7,200 maintenance deliveries over 20 hours and includes a local construction guide. The example reserves 216 slots for existing facilities. In the construction guide, select `只看改动` to review removals on the old layout before switching to additions on the new layout. It marks both axes of a crossing and preserves unchanged lanes. Lay each trunk before installing splitters, then connect branches. Install admission gates last.
+
+Skip the build if the Release binary passes the diagnostic. For a source build, install CMake 3.18+, a C++20 compiler and JsonCpp development headers. Build from the repository or extracted skill folder. Run the last two commands in the source repository with the bundled city example.
+
+```sh
+cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
+cmake --build native/build --config Release -j 4
+ctest --test-dir native/build -C Release --output-on-failure
+node scripts/blueprint.mjs route-check city/武陵389/routing
+node scripts/blueprint.mjs grid-check city/武陵389/short.json output/power
+```
+
+[Optimization reference](references/trim.md) · [Regional simulation and compact output](references/efficiency.md)
+
 ## Optional features
 
 - Install OR-Tools with `python3 -m pip install --target .python -r requirements.txt` to enable CP-SAT placement and short-route optimization.
 - Install the optional WebGPU binding with `npm ci --ignore-scripts --no-audit --no-fund`. The search report records the actual number of GPU evaluations.
-- In the source repository, run `npm test`, `node tools/check-examples.mjs` and `python3 tools/package.py` to test, verify the examples and build both ZIPs in `dist/`.
+- In the source repository, run `npm test`, `node tools/check-examples.mjs` and `python3 tools/package.py` to test, verify the examples and build all three ZIPs in `dist/`.
 
 The project exports simulator blueprints and AKE interchange files. It does not issue in-game EF share codes. Direct game-client import has not been verified. An AKE file may need its initial inventory or conduit supplies restored. Check `exchange.supplement.patches` in the report. A successful search does not establish global optimality.
 

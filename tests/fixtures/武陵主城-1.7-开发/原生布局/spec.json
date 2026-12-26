@@ -1,0 +1,13 @@
+{
+  "source": "../v1.json",
+  "constraints": "../constraints.json",
+  "board": [80, 80],
+  "lock": ["core"],
+  "attempts": 48,
+  "seconds": 30,
+  "seed": 107,
+  "islands": true,
+  "islandArea": 500,
+  "clearance": 12,
+  "gasClear": true
+}

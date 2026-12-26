@@ -1,0 +1,320 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "targets": {
+      "赤铜零件": 30
+    },
+    "base": "武陵",
+    "maxSize": [
+      12,
+      10
+    ],
+    "options": {
+      "fluidSupply": "external"
+    }
+  },
+  "context": {
+    "run": {
+      "engine": {
+        "kind": "factorio-dense",
+        "ticksPerSecond": 2
+      },
+      "scene": {
+        "externalEntities": [
+          {
+            "id": "eda-validation-bus-0",
+            "definitionId": "log_hongs_bus_source",
+            "position": {
+              "x": 7,
+              "y": 9
+            },
+            "rotation": 0,
+            "config": {},
+            "tags": []
+          },
+          {
+            "id": "eda-validation-bus-1",
+            "definitionId": "log_hongs_bus",
+            "position": {
+              "x": -1,
+              "y": 9
+            },
+            "rotation": 90,
+            "config": {},
+            "tags": []
+          },
+          {
+            "id": "eda-validation-source-2",
+            "definitionId": "cheat_infinite_liquid",
+            "position": {
+              "x": 4,
+              "y": 9
+            },
+            "rotation": 0,
+            "config": {
+              "storageSlotGroups[1].slots[0].lock": "item_liquid_water",
+              "storageSlotGroups[1].slots[0].initialItemType": "item_liquid_water",
+              "storageSlotGroups[1].slots[0].initialCount": 0,
+              "storageSlotGroups[1].slots[0].ignoreStock": false
+            },
+            "tags": []
+          }
+        ],
+        "externalSlotLinks": [],
+        "initialSlots": [
+          {
+            "entityId": "eda-source-2",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_copper_ore",
+            "count": 1,
+            "ignoreStock": true
+          }
+        ],
+        "scheduledSlots": [],
+        "powerMode": "infinite"
+      },
+      "probes": [
+        {
+          "id": "item_copper_cmpt",
+          "itemId": "item_copper_cmpt",
+          "direction": "input",
+          "entityIds": [
+            "eda-output-4"
+          ]
+        },
+        {
+          "id": "stash-submit:eda-output-4",
+          "entityIds": [
+            "eda-output-4"
+          ],
+          "itemId": "item_copper_cmpt",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:0",
+          "entityIds": [
+            "eda-source-2"
+          ],
+          "itemId": "item_copper_ore",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:1",
+          "entityIds": [
+            "eda-source-3"
+          ],
+          "itemId": "item_liquid_water",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:2",
+          "entityIds": [
+            "eda-output-4"
+          ],
+          "itemId": "item_copper_cmpt",
+          "direction": "input"
+        },
+        {
+          "id": "boundary:3",
+          "entityIds": [
+            "eda-output-5"
+          ],
+          "itemId": "item_liquid_sewage",
+          "direction": "input"
+        }
+      ],
+      "warmupSeconds": 180,
+      "observationSeconds": 300,
+      "inventorySampleCount": 9,
+      "maxWallTimeMs": 120000,
+      "collectAnalysis": true,
+      "activeActivityIds": []
+    },
+    "nodes": [
+      {
+        "entity": {
+          "id": "eda-device-1"
+        },
+        "inputs": [
+          {
+            "itemId": "item_copper_ore",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer",
+              "fluid_input_buffer"
+            ]
+          },
+          {
+            "itemId": "item_liquid_water",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer",
+              "fluid_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_copper_nugget",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "fluid_output_buffer",
+              "item_output_buffer"
+            ]
+          },
+          {
+            "itemId": "item_liquid_sewage",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "fluid_output_buffer",
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_chrono_liquid_furnace_refined_copper_from_copper_ore_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-0"
+        },
+        "inputs": [
+          {
+            "itemId": "item_copper_nugget",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_copper_cmpt",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_component_copper_cmpt_from_copper_nugget_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-source-2"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_copper_ore",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-source-3"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_liquid_water",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply",
+        "external": true
+      },
+      {
+        "entity": {
+          "id": "eda-output-4"
+        },
+        "inputs": [
+          {
+            "itemId": "item_copper_cmpt",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [],
+        "recipeId": null,
+        "purpose": "product"
+      },
+      {
+        "entity": {
+          "id": "eda-output-5"
+        },
+        "inputs": [
+          {
+            "itemId": "item_liquid_sewage",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [],
+        "recipeId": null,
+        "purpose": "byproduct"
+      }
+    ],
+    "connections": [
+      {
+        "itemId": "item_liquid_water",
+        "kind": "pipe",
+        "direction": "input",
+        "position": {
+          "x": 4,
+          "y": 8
+        },
+        "edge": "SOUTH",
+        "perMinute": 120
+      }
+    ],
+    "boundaries": [
+      {
+        "id": "boundary:0",
+        "entityId": "eda-source-2",
+        "role": "supply",
+        "itemId": "item_copper_ore",
+        "name": "赤铜矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:1",
+        "entityId": "eda-source-3",
+        "role": "supply",
+        "itemId": "item_liquid_water",
+        "name": "清水",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:2",
+        "entityId": "eda-output-4",
+        "role": "product",
+        "itemId": "item_copper_cmpt",
+        "name": "赤铜零件",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:3",
+        "entityId": "eda-output-5",
+        "role": "byproduct",
+        "itemId": "item_liquid_sewage",
+        "name": "污水",
+        "perMinute": 30
+      }
+    ],
+    "size": [
+      7,
+      9
+    ],
+    "supplyAudit": {
+      "operatingLimits": [],
+      "splitterCount": 0,
+      "bufferedAdmissions": 0,
+      "startupProduction": [],
+      "startupStorage": []
+    }
+  }
+}

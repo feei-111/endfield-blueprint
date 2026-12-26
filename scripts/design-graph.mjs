@@ -15,9 +15,11 @@ export function bounds(entities){
   const width=Math.max(...boxes.map(t=>t.x+t.width))-x,height=Math.max(...boxes.map(t=>t.y+t.height))-y;
   return {x,y,width,height,area:width*height};
 }
-export function region(q){
+export const editorLimit=baseId=>baseId==='wuling_protocol_core'?80:70;
+export function region(q,baseId){
+  const end=editorLimit(baseId);
   const [x,y,width,height]=q;
-  assert(q.length===4&&q.every(Number.isSafeInteger)&&x>=0&&y>=0&&width>0&&height>0&&x+width<=70&&y+height<=70,'区域须为 [x,y,宽,高]，边界 0–69');
+  assert(q.length===4&&q.every(Number.isSafeInteger)&&x>=0&&y>=0&&width>0&&height>0&&x+width<=end&&y+height<=end,'区域须为 [x,y,宽,高]，边界 0–'+(end-1));
   return {x,y,width,height,area:width*height};
 }
 export function ports(e,dir){
@@ -169,7 +171,7 @@ function emptyAreas(free,box,fit){
   return {groups,rectangles:rectangles.sort((a,b)=>b.area-a.area),unusable:[...free].filter(x=>!usable.has(x)),fit};
 }
 export function space(s,q={},brief=false){
-  const all=values(s.b),box=q.region?region(q.region):bounds(all);
+  const all=values(s.b),box=q.region?region(q.region,s.b.baseId):bounds(all);
   const devices=new Set(),wires=new Set(),map=new Map(),edges={left:[],top:[],right:[],bottom:[]};
   for(const e of all){
     const t=rect(e);if(!overlap(t,box))continue;

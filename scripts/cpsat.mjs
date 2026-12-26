@@ -1,6 +1,6 @@
 // 布局与短线路共同求解。模型无解仅排除本次固定的节点、接线和路径长度。
 import {spawn} from 'node:child_process';
-import {delimiter} from 'node:path';
+import {detectPython,pythonEnv} from './platform.mjs';
 import {fileURLToPath} from 'node:url';
 import * as E from './engine.mjs';
 import {registry as r,definition,rect,checkCounts} from './planning.mjs';
@@ -9,7 +9,6 @@ import {Router} from './routing.mjs';
 import {decode,inspect} from './verify.mjs';
 
 const path=fileURLToPath(new URL('./cpsat.py',import.meta.url));
-const packages=fileURLToPath(new URL('../.python',import.meta.url));
 const edges=['NORTH','EAST','SOUTH','WEST'];
 const epsilon=1e-5;
 const kind=item=>E.itemLogisticsKind(r,item);
@@ -143,15 +142,17 @@ function network(p,best,variant){
   return {job,a,byproducts,flip};
 }
 
-export function solve(job,python=process.env.ENDFIELD_PYTHON||'python3'){
+export function solve(job,python){
+  const interpreter=detectPython(python);
+  if(!interpreter)return Promise.resolve({status:'unavailable',reason:'找不到 Python 3，请设置 ENDFIELD_PYTHON'});
+  if(!interpreter.ortools)return Promise.resolve({status:'unavailable',reason:'当前 Python 未安装 OR-Tools'});
   return new Promise(resolveResult=>{
-    const env={...process.env,OPENBLAS_NUM_THREADS:'1',OMP_NUM_THREADS:'1',
-      PYTHONPATH:[packages,process.env.PYTHONPATH].filter(Boolean).join(delimiter)};
-    const proc=spawn(python,['-B',path],{env,stdio:['pipe','pipe','pipe'],windowsHide:true});
+    const env=pythonEnv();
+    const proc=spawn(interpreter.path,['-B',path],{env,stdio:['pipe','pipe','pipe'],windowsHide:true});
     let out='',err='',timedOut=false;
     const timer=setTimeout(()=>{timedOut=true;proc.kill();},Math.max(1,job.deadline-Date.now()));
-    proc.stdout.on('data',buf=>{out+=buf;});
-    proc.stderr.on('data',buf=>{err+=buf;});
+    proc.stdout.setEncoding('utf8').on('data',buf=>{out+=buf;});
+    proc.stderr.setEncoding('utf8').on('data',buf=>{err+=buf;});
     proc.on('error',e=>{err=e.message;});
     proc.stdin.on('error',e=>{err=e.message;});
     proc.on('close',code=>{
@@ -164,7 +165,7 @@ export function solve(job,python=process.env.ENDFIELD_PYTHON||'python3'){
   });
 }
 
-export async function cpsat(p,best,{variant=0,deadline=Date.now()+3000,python=process.env.ENDFIELD_PYTHON||'python3'}={}){
+export async function cpsat(p,best,{variant=0,deadline=Date.now()+3000,python}={}){
   const start=Date.now(),solver={status:'unsupported'};
   const fail=reason=>({error:reason||'CP-SAT '+solver.status,solver:{...solver,ms:Date.now()-start}});
   if(start>=deadline){solver.status='timeout';return fail();}

@@ -1,0 +1,613 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>武陵主城 · 逐线施工</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#ecf1f4;background:#10161b;font:14px/1.5 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--muted:#a7bac6;--mint:#81f3c8;--gold:#ffce72}
+h1,h2,p{margin:0}h1{font-size:19px;white-space:nowrap}h2{font-size:19px;margin:4px 0 6px;line-height:1.25}button,input,select{color:inherit;background:#212e37;border:1px solid #3c4d59;border-radius:6px;cursor:pointer;font:inherit;padding:7px 10px;min-width:0}
+select{max-width:100%}button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.5;cursor:auto}
+button.on,.main{background:var(--mint);color:#082c23;border-color:var(--mint);font-weight:650}
+header,nav,.row,footer{display:flex;align-items:center;gap:7px;flex-wrap:wrap}header{padding:12px 18px;border-bottom:1px solid #32404b;gap:13px}header strong{font-size:12px;color:#8fa5af;letter-spacing:2px}header h1{margin-right:auto}
+span,small,summary{color:var(--muted)}small{font-size:12px}b{color:var(--gold)}i{font-style:normal;color:var(--mint)}
+#app{height:100dvh;display:flex;flex-direction:column}
+main{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 374px;flex:1}article{display:flex;flex-direction:column;min-height:0;min-width:0}aside{background:#162129;display:flex;flex-direction:column;border-left:1px solid #334550;min-height:0}
+nav,footer{padding:10px 15px}nav{background:#162129}nav button{padding:5px 10px}#place{margin-left:auto;color:var(--mint)}
+#map{flex:1;position:relative;min-height:0}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+footer{border-top:1px solid #31404b;min-height:50px;max-height:120px;overflow:auto}
+footer button{font-size:13px}#filters{padding:15px 16px 10px;border-bottom:1px solid #364650}
+.row>*{flex:1}#filters select,#search{font-size:13px}#pick{width:100%;margin-top:8px}#search{width:100%;margin-bottom:8px;cursor:text}
+#details{padding:14px 16px;flex:1;overflow:auto;scrollbar-color:#42525d transparent}
+#details p{font-size:14px;margin:7px 0;color:#cbdae1;overflow-wrap:anywhere}
+#details .tip{background:#23333d;padding:9px 11px;color:#c5d8e1;border-left:3px solid #5f91b2;border-radius:3px}
+#details .warn{color:#ffda94;background:#3e3426;border-color:#d7a853}
+#details .turn{margin-top:5px;text-align:left;width:100%;display:flex;gap:10px;align-items:center;padding:8px}
+.turn em{font:600 12px monospace;display:inline-block;color:#131f27;background:#b8c9d3;border-radius:99px;padding:1px 6px}
+.turn strong{margin-left:auto}.turn.on em{background:#15352e;color:white}.turn.on span{color:#123933}
+#tools{padding:12px 15px;border-top:1px solid #364650}#tools small{display:block;margin-top:7px;text-align:center}
+.flex{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.flex button{font-size:13px}.sub{color:#b1c5cf;font-size:13px;padding-top:8px}
+#meter{height:4px;background:#34444e}#fill{height:100%;background:#4ed5ac}
+@media(max-width:820px){header{padding:8px;gap:5px}h1{font-size:16px}header strong{display:none}header button,nav button,#filters select,#search{font-size:12px;padding:5px 7px}
+main{display:flex;flex-direction:column}article{height:46%;flex-shrink:0}aside{flex:1;border-top:1px solid #32404b}
+footer,nav{padding:5px 8px;min-height:0;font-size:12px}nav{gap:4px}#place{display:none}#filters,#tools,#details{padding:7px 10px}#tools small{display:none}#search{margin-bottom:4px}#pick{margin-top:5px}footer{max-height:52px}footer button{padding:3px 5px}#details p{font-size:13px}#step{font-size:12px}}
+
+:root{color-scheme:dark}
+#app{--accent:var(--mint);--tint:#193c35}#app[data-phase=remove]{--accent:#ff9c94;--tint:#462d30}
+#app [hidden]{display:none}#app button.on,#app .main,#fill{background:var(--accent);border-color:var(--accent);color:#101920}
+#app button:hover{border-color:var(--accent)}
+#step,#place,.accent,#phaseName{color:var(--accent)}
+header{gap:8px}header strong{font-size:12px}header h1{font-size:18px}header #step{margin-right:12px}
+#phases{display:flex;gap:6px;margin-bottom:10px}#phases button{flex:1;font-weight:600;padding:7px 4px}
+#phases #oldTab:not(.on){color:#ffada3}#phases #newTab:not(.on){color:var(--mint)}
+#details .section{border:1px solid #344754;background:#101b22;padding:10px;border-radius:8px;margin:9px 0}
+#details .notice{color:var(--accent);background:var(--tint);padding:8px 10px;border-radius:5px}
+#details .line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+#details .part{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;margin-top:6px;text-align:left;font-size:13px}
+#details .part span{color:#d1e3ec}#details .part .accent{color:var(--accent)}
+#details .part.on span,#details .part.on b{color:inherit}
+#details .part .pair{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#details .caption{font-weight:600;margin-top:12px}
+#details .piece{color:#ffd390}#details .small{font-size:12px}
+#heading{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+#heading em{font-size:12px;border-radius:4px;padding:3px 7px;font-style:normal;color:var(--accent);background:var(--tint)}
+#filters .row select{flex:1.1}#filters .row button{flex:0 0 auto}
+#tools .row button{white-space:nowrap;padding:8px 5px}#tools #finish{flex:1.6}
+#guide{position:absolute;left:32px;top:26px;max-width:calc(100% - 40px);padding:5px 10px;border-radius:5px;background:#0b141de8;font-size:12px;pointer-events:none;border:1px solid #354858}
+#guide span{color:#d0dde4}
+#hit small{line-height:1.4}#tools button:focus-visible{outline:2px solid var(--gold)}
+#hit button{padding:4px 7px}#step{white-space:nowrap}aside,article{min-width:0}
+@media(max-width:820px){
+header h1{font-size:15px}header #step{margin:0 0 0 auto}header{gap:4px}header button{padding:5px}
+header h1{margin-right:0}header button{white-space:nowrap}#app header strong{display:none}#app article{height:45%;min-height:200px}#guide{top:22px;font-size:11px;padding:2px 6px}
+#phases{margin-bottom:5px}#phases button,#filters .row button,#tools .row button{padding:6px;font-size:12px}
+#filters .row{flex-wrap:nowrap}#filters select{max-width:100%}#details h2{font-size:17px}
+#app nav button{padding:4px 6px}#hit{padding:4px 8px;font-size:12px}
+#hit small{font-size:11px}#details .tip{padding:6px 8px}
+}
+@media(max-width:540px){header{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}header h1{grid-column:1/3}header button{white-space:nowrap}header #step{justify-self:end;white-space:nowrap}#app nav{gap:3px}#app nav button{font-size:11px}#guide{left:28px}}
+@media(max-height:550px) and (orientation:landscape){main{display:grid;grid-template-columns:1fr 44%}#app article{height:100%}#guide{display:none}header h1{flex:1}header button{flex:none}}
+</style>
+<div id="app"><header><strong>武陵　/　80 × 80</strong><h1 id="name">逐线施工</h1><span id="step"></span><button id="start">从核心开始</button><button id="delta" hidden>只看改动</button><button id="repeat" hidden>北侧复制</button><button id="hot">东区连桥</button></header>
+<div id="meter"><div id="fill"></div></div>
+<main><article><nav><button id="auto">聚焦</button><button id="whole">全城</button><button id="less">−</button><button id="more">＋</button><button id="bg">显示邻线</button><button id="doneOnly">只看已铺</button><button id="names" class="on">设备名</button><small id="place"></small></nav>
+<div id="map"><canvas id="board" aria-label="武陵 80×80 施工坐标图"></canvas><div id="guide"></div></div>
+<footer id="hit"></footer></article>
+<aside><div id="filters">
+<div id="phases" hidden><button id="oldTab">① 拆旧</button><button id="newTab">② 建新</button></div>
+<input id="search" placeholder="搜物品、设备、原线路号或坐标，如 63,18">
+<div class="row"><select id="zone" aria-label="区域"></select><select id="cat" aria-label="施工类型"></select><button id="pending">只看未完</button></div><select id="pick" aria-label="施工清单"></select></div>
+<div id="details"></div>
+<div id="tools"><div class="row"><button id="prev">上一项</button><button id="finish" class="main">完成并继续</button><button id="next">下一项</button></div><small id="keys">← → 切换项目　空格标记　进度保存在本浏览器</small></div>
+</aside></main></div>
+<script>
+const {old,next,art}=/*DATA*/;
+const $=id=>document.getElementById(id),cv=$('board'),ctx=cv.getContext('2d')
+const images={},turn=([x,y])=>'('+x+', '+y+')',number=id=>id.replace('edge-','#')
+const layerName=k=>k==='pipe'?'管道':'传送带'
+const at=(z,p)=>z+':'+p.join()
+const key=old?'wuling-trim-389':'wuling-12-ovens-walk-v1'
+const hotLabel=old?'东区连桥':'截图连桥'
+$('hot').textContent=hotLabel;$('repeat').hidden=!next.blocks.length;$('delta').hidden=!old
+$('name').textContent=old?'389 版 · 逐线施工':'432 版 · 逐线施工'
+document.title='武陵主城 · '+$('name').textContent
+const option=(id,s)=>new Option(s,id)
+function scene(v){
+ const dict=new Map(v.tasks.map(t=>[t.id,t])),idx=new Map(),alias=new Map(),bridgeMap=new Map()
+ const devices=v.tasks.filter(t=>t.box),lines=v.tasks.filter(t=>t.path)
+ function put(x,y,id){const k=x+','+y;if(!idx.has(k))idx.set(k,new Set());idx.get(k).add(id)}
+ for(const d of devices){
+   const [x,y,w,h]=d.box
+   for(let u=x;u<x+w;u++)for(let z=y;z<y+h;z++)put(u,z,d.id)
+ }
+ for(const t of lines){
+   for(const id of t.members)alias.set(id,t.id)
+   for(const [x,y]of t.path)put(x,y,t.id)
+ }
+ for(const [x,y,z]of v.bridges)bridgeMap.set(at(z,[x,y]),true)
+ const delta=(v.delta??[]).map(id=>dict.get(id))
+ return {...v,dict,alias,idx,devices,lines,delta,bridgeMap}
+}
+const scenes={full:scene(next),remove:old&&scene(old)}
+scenes.build=scenes.full
+const state={full:new Set(),remove:new Set(),build:new Set()}
+const memory={full:{},remove:{},build:{}}
+let phase='full',tasks,dict,devices,lines,bridges,fields,seq,blocks,idx,done,alias,bridgeMap,actions
+let current,zone,cat,subset=[],section=null,mode=0,only=false,showNames=true,scale=28,cx=40,cy=40,W,H,px,py,drag=null,overview=false
+const removing=()=>phase==='remove',change=()=>phase!=='full'
+const byPoint=(x,y)=>idx.get(x+','+y)||[]
+const active=()=>dict.get(current)
+const flow=(a,b)=>a[0]<b[0]?'→':a[0]>b[0]?'←':a[1]<b[1]?'↓':'↑'
+const isCheck=(t,i)=>t.edit?.notes?.some(n=>n.i===i&&n.base&&n.already)
+const noteAt=(t,i)=>t.edit?.notes?.find(n=>n.i===i)
+const isConfirm=t=>t.edit?.runs?.every(([i,j])=>i===j&&isCheck(t,i))
+const action=t=>{
+ if(!change())return t.box?(t.kind==='设备'?'放置':'加装'):'铺设'
+ if(t.edit?.op==='configure')return removing()?'停取':'换料'
+ if(removing())return '拆除'
+ if(t.kind==='分汇流'||t.kind==='准入口')return '加装'
+ return isConfirm(t)?'核对底线':t.box?'放置':'铺设'
+}
+const label=t=>t.box?t.name+' '+turn(t.box):t.kind+' '+t.members.map(number).join('/')+(t.name===t.kind?'':' · '+t.name)
+const anchor=t=>t.box??t.path[change()&&t.edit?.runs?t.edit.runs[0][0]:0]
+const title=t=>(change()?action(t)+'　':'')+label(t)+(t.path?' '+turn(anchor(t)):'')
+function restore(){
+ try{
+   const prior=JSON.parse(localStorage.getItem(key)||'null')
+   const saved=JSON.parse(localStorage.getItem(key+'-steps2')||'null')
+   if(saved){
+     for(const k of Object.keys(state)){
+       if(!scenes[k])continue
+       const ids=new Set((k==='full'?scenes[k].tasks:scenes[k].delta).map(t=>t.id))
+       state[k]=new Set((saved.done?.[k]??[]).filter(i=>ids.has(i)))
+       memory[k]=saved.memory?.[k]??{}
+     }
+     if(scenes[saved.phase]&&(old||saved.phase==='full'))phase=saved.phase
+   }else if(prior){
+     // A coalesced line is complete only if every former segment was checked.
+     const complete=new Set(prior.done)
+     for(const t of next.tasks)if((t.members??[t.id]).every(id=>complete.has(id)))state.full.add(t.id)
+     memory.full={current:scenes.full.alias.get(prior.current)??prior.current,zone:prior.zone,cat:prior.cat}
+   }
+ }catch{}
+}
+function save(){
+ memory[phase]={current,zone,cat}
+ try{
+   localStorage.setItem(key+'-steps2',JSON.stringify({phase,memory,done:Object.fromEntries(Object.keys(state).map(k=>[k,[...state[k]]]))}))
+ }catch{$('keys').textContent='无法存储进度，关闭页面后会丢失'}
+}
+function progress(){
+ for(const [k,id,txt]of [['remove','oldTab','① 拆旧'],['build','newTab','② 建新']]){
+    if(!old)break
+    $(id).textContent=txt+'　'+state[k].size+'/'+scenes[k].delta.length
+    $(id).classList.toggle('on',k===phase)
+ }
+ const prefix=change()?(removing()?'拆旧 ':'建新 '):''
+ $('step').textContent=prefix+done.size+' / '+actions.length+' 项'
+ $('fill').style.width=done.size/actions.length*100+'%'
+}
+function switchTo(k,{id,area,resume=true}={}){
+ phase=k
+ const scene=scenes[k]
+ ;({tasks,dict,devices,lines,fields,bridges,seq,blocks,idx,alias,bridgeMap}=scene)
+ actions=change()?scene.delta:scene.tasks
+ done=state[k]
+ const prev=resume?memory[k]:{}
+ current=id??prev.current??actions.find(t=>!done.has(t.id))?.id??actions[0].id
+ const groups=['全部区域',...(!change()?[hotLabel,...(blocks.length?['北侧复制']:[])]:[]),...new Set(actions.map(t=>t.zone))]
+ const cats=['全部步骤','设备','传送带','管道','分汇流','准入口','直连','有自交的线路','含桥接','延后取货','原位换料']
+ const available=cats.filter(c=>actions.some(t=>matches(t,c)))
+ zone=area??(groups.includes(prev.zone)?prev.zone:'全部区域')
+ cat=available.includes(prev.cat)?prev.cat:'全部步骤'
+ $('zone').replaceChildren(...groups.map(n=>option(n,n)))
+ $('cat').replaceChildren(...available.map(n=>option(n,n)))
+ $('search').value='';only=false;mode=0
+ $('bg').classList.add('on');$('doneOnly').classList.remove('on')
+ $('app').dataset.phase=k;$('phases').hidden=!change()
+ $('delta').classList.toggle('on',change())
+ $('doneOnly').textContent=removing()?'隐藏已拆':'只看已铺'
+ $('guide').innerHTML=removing()?'<strong class="accent">432 旧图 · 拆除</strong>　<span>红拆除　蓝绿保留　黄停取</span>':change()?'<strong class="accent">389 新图 · 建造</strong>　<span>绿新增　黄核对或换料</span>':'<strong>全图施工</strong>　<span>传送带 · 管道 · 最后装准入口</span>'
+ filters()
+ if(change()&&!id&&!prev.current)showAll()
+}
+function matches(t,c){
+ return c==='全部步骤'||t.kind===c||c==='有自交的线路'&&t.self?.length||
+ c==='含桥接'&&t.path&&(change()?t.edit?.notes.some(n=>n.cross):t.path.slice(1,-1).some(p=>bridgeMap.has(at(t.layer,p))))||
+ c==='延后取货'&&t.pause||c==='原位换料'&&t.edit?.op==='configure'
+}
+function filters(reset=false){
+ $('zone').value=zone;$('cat').value=cat
+ const q=$('search').value.trim().toLowerCase(),m=q.match(/^(\d+)\s*[,， ]\s*(\d+)$/)
+ const src=zone===hotLabel?seq.map(k=>dict.get(k)):zone==='北侧复制'?blocks.flatMap(block=>block.map(k=>dict.get(k))):actions
+ subset=src.filter(t=>(['全部区域',hotLabel,'北侧复制'].includes(zone)||t.zone===zone)&&matches(t,cat)
+   &&(!only||!done.has(t.id))&&(!q||(m?[...byPoint(+m[1],+m[2])].includes(t.id):
+     [t.id,t.name,t.mini,t.tip,t.from,t.to,t.members?.map(number),t.members].join(' ').toLowerCase().includes(q))))
+ $('pick').replaceChildren(...subset.map((t,i)=>option(t.id,(done.has(t.id)?'✓ ':'')+(i+1)+' / '+subset.length+'　'+title(t))))
+ $('pending').classList.toggle('on',only)
+ $('repeat').classList.toggle('on',zone==='北侧复制');$('hot').classList.toggle('on',zone===hotLabel)
+ $('start').classList.toggle('on',!change()&&zone==='全部区域')
+ if(!subset.length){
+   $('hit').textContent=''
+   $('details').innerHTML=done.size===actions.length&&removing()?'<p class="notice">拆旧已完成，可以进入建新。</p><button data-phase="build">进入建新</button>':'<p>没有匹配的项目。</p><button data-clear>清除筛选</button>'
+   for(const k of ['prev','finish','next'])$(k).disabled=true
+   section=null;progress();save();paint();return
+ }
+ select(!reset&&subset.includes(active())?current:subset[0].id)
+}
+function jump(id){
+ const dest=alias.get(id)??id
+ if(!actions.some(t=>t.id===dest))return
+ zone='全部区域';cat='全部步骤';only=false;$('search').value='';current=dest;filters()
+}
+function select(id){
+ current=id;section=null;$('pick').value=id
+ let i=subset.indexOf(active())
+ $('prev').disabled=i===0;$('next').disabled=i===subset.length-1;$('finish').disabled=false
+ $('finish').textContent=done.has(id)?'撤销完成':removing()?'确认并继续':'完成并继续'
+ progress();details();save();focusView()
+ $('hit').innerHTML='<small>'+(change()?'点格子核对旧线与新线 · 白框为桥 · 红框为自交':'白框为桥，红框为自交 · 点格子查叠线')+' · 左上角 (0, 0)</small>'
+}
+
+const links=ls=>ls.map(t=>actions.includes(t)?'<button data-jump="'+t.id+'">'+label(t)+'</button>':'<small>'+label(t)+' · 保留</small>').join('')
+function bridgeAction(t,n){
+ const other=n.also?' · 同格另有'+layerName(n.also)+'，分层操作':''
+ if(n.base)return (n.already?'留用现有':'先铺')+n.flow+'，再装'+dict.get(n.base).name+other
+ if(!n.cross)return (n.fitting?'原'+n.fitting+'已拆，核对或补回 '+n.flow:'只动'+layerName(t.layer))+other
+ const keep=n.keep.length?'，保留 '+n.keep.join(' '):''
+ let text=n.self?'自交 · ':''
+ if(removing()){
+   if(n.owner)return text+'归入 '+number(n.owner)+'，勿重复拆'+other
+   if(n.here.length===2)text+=n.keep.length?'拆 '+n.flow+keep:'整桥拆除 '+n.here.join(' ')
+   else text+='拆旧线 '+n.flow+'，新桥稍后铺'
+ }else{
+   if(n.here.length===2)text+=n.first?'先直铺 '+n.flow+'，另一向稍后跨过':'铺 '+n.flow+keep+'，正交桥接'
+   else text+='旧桥改成 '+n.flow
+ }
+ return text+other
+}
+function taskSection(t){
+ if(!change())return ''
+ const other=removing()?'build':'remove',dest=scenes[other]
+ const related=new Set(),points=t.box?[t.box.slice(0,2)]:t.edit.runs.flatMap(([i,j])=>t.path.slice(i,j+1))
+ for(const p of points)for(const id of dest.idx.get(p.join())??[]){
+   const alt=dest.dict.get(id)
+   if(!alt?.edit||alt.layer!==t.layer)continue
+   if(alt.path&&!alt.edit.runs.some(([i,j])=>alt.path.slice(i,j+1).some(q=>q.join()===p.join())))continue
+   related.add(id)
+ }
+ const moved=dest.dict.get(t.id)
+ if(t.box&&moved?.box&&moved.edit)related.add(t.id)
+ if(!related.size)return ''
+ return '<div class="caption">'+(removing()?'对应新图':'对应旧图')+'</div><div class="flex">'+[...related].map(id=>'<button data-phase="'+other+'" data-target="'+id+'">'+label(dest.dict.get(id))+'</button>').join('')+'</div>'
+}
+function ranges(t){
+ const {runs,notes}=t.edit,p=t.path
+ let html='<p class="sub">'+(removing()?'只拆下面列出的格。灰色是原路径参照，不要沿灰线整条拆除。':'只铺绿色部分，黄色格先核对底线。点选一段放大。')+'</p>'
+ const important=notes.filter(n=>n.cross&&!n.owner)
+ if(important.length)html+='<p class="tip warn">'+(removing()?'按方向拆桥。若整桥一起消失，按标出的保留方向补回直段。':'穿过保留线时用正交桥接，另一方向不能拐弯。')+'</p>'
+ for(const [k,[i,j]]of runs.entries()){
+   const part=notes.filter(t=>t.i>=i&&t.i<=j)
+   const kind=part.some(n=>n.base&&n.already)?'核对':part.some(n=>n.cross)?'桥位':removing()?'拆':'铺'
+   const edges=[i,...t.turns.map(v=>v[1]).filter(x=>x>i&&x<j),...(i===j?[]:[j])]
+   const span=edges.map((v,j)=> (j?' '+flow(p[edges[j-1]],p[v])+' ':'')+turn(p[v])).join('')
+   const msg=part.map(n=>(i===j?'':turn(p[n.i])+' ')+bridgeAction(t,n))
+   const inDir=flow(p[i-1],p[i]),outDir=flow(p[j],p[j+1])
+   if(!part.some(n=>n.cross||n.base))msg.unshift(i===j?'方向 '+inDir+(inDir!==outDir?outDir:''):'进入 '+inDir+'　离开 '+outDir)
+   html+='<button class="part" data-run="'+k+'"><div class="pair"><strong>'+kind+' · '+(j-i+1)+' 格</strong><span>'+span+'</span></div><span class="accent">'+msg.join('<br>')+'</span></button>'
+ }
+ for(const n of notes.filter(v=>v.owner&&v.owner!==t.id))html+='<p class="sub">'+turn(p[n.i])+' '+bridgeAction(t,n)+'</p>'
+ return html
+}
+function details(){
+ const t=active(),box=$('details')
+ let html='<div id="heading"><em>'+action(t)+'</em><small>'+t.zone+'　/　'+(t.box?t.id:t.members.map(number).join(' · '))+'</small></div>'
+ if(removing()&&done.size===0&&t.id===actions[0].id)html+='<p class="tip warn">先暂停改造区取货和供料。黄框只清空旧料，不拆取货口。点击「聚焦」看当前一项。</p>'
+ if(removing()&&done.size===actions.length)html+='<p class="notice">拆旧已完成。</p><button data-phase="build">进入建新</button>'
+ if(phase==='build'&&done.size===actions.length)html+='<p class="notice">建新已核对完成。开机前检查原有准入口的物料、限额和方向。</p>'
+ if(phase==='build'&&state.remove.size<old.delta.length)html+='<p class="tip warn">还有 '+(old.delta.length-state.remove.size)+' 项拆旧未确认。施工前先核对旧线。</p>'
+ if(zone==='北侧复制'){
+   const i=blocks.findIndex(a=>a.includes(current))
+   html+='<p class="tip">先放存取线。原块范围 (0,0) 到 (18,9)，复制落点为 (19,0) 和 (38,0)。逐个检查取货和暗管选料。</p><div class="flex">'+blocks.map((_,j)=>'<button data-block="'+j+'" class="'+(i===j?'on':'')+'">'+['原块','副本一','副本二'][j]+'</button>').join('')+'</div>'
+   if(i>0)html+='<p><button id="markGroup">已核对这份副本，整块标记完成</button></p>'
+ }
+ if(t.box){
+   const [x,y,w,h]=t.box
+   html+='<h2>'+t.name+'</h2><p>左上 <b>'+turn(t.box)+'</b>　右下 '+turn([x+w-1,y+h-1])+'</p><p>尺寸 '+w+' × '+h+'　顺时针 '+t.r+'°</p>'
+   if(change()&&t.edit.op==='configure'){
+     const before=removing()?t.tip:t.edit.other,after=removing()?t.edit.other:t.tip
+     html+='<p class="notice">'+(removing()?'仅停取并清空旧料，保留原口。':'在原口换选料，按启动顺序恢复。')+'</p><p>旧 '+before.join(' · ')+'<br>新 '+after.join(' · ')+'</p>'
+   }else{
+     if(removing()){
+       const tail=t.edit.mate?'　新位置 '+turn(t.edit.mate):''
+       html+='<p class="notice">拆掉此处的'+t.name+'。'+tail+'</p>'
+       if(t.edit.under&&!t.edit.under.length)html+='<p class="tip warn">此处不留底管。若拆下附件后还留有一格管道，一并移除。</p>'
+       if(t.edit.under?.length)html+='<p class="tip warn">拆附件后底管应为 '+t.edit.under.join(' ')+'。若底管也消失，在建新时补回。</p>'
+     }else if(t.layer!=='device'){
+       const l=dict.get(t.base),end=layerName(t.layer)
+       html+='<p class="notice">'+(t.kind==='准入口'?'全部线路就位后，':'主线已铺后，')+'在 '+turn(t.box)+' 的'+end+'上加装'+t.name+'，底线方向 '+t.baseFlow+'。</p>'
+       if(!change()||l?.edit)html+='<div class="line">底线 <button data-jump="'+t.base+'">'+label(l)+'</button><small>'+(done.has(t.base)?'已确认':'待核对')+'</small></div>'
+       if(t.kind==='分汇流')html+='<p>先核对进出方向，再接分支。相邻附件之间不用另留一格。</p>'
+     }else if(change()&&t.edit.mate)html+='<p class="notice">原位置 '+turn(t.edit.mate)+'，在新位置放置。</p>'
+     if(t.tip.length)html+='<p class="tip '+(t.pause?'warn':'')+'">'+(removing()?'原设置 · ':'')+t.tip.join('<br>')+'</p>'
+   }
+   if(t.id==='core')html+='<p class="tip">先校准核心，从右侧源桩向左摆基段。'+(blocks.length?'北侧可以复制。':'')+'先摆设备，再铺整条主线。底带或底管铺过对应格后加装分汇流器，再接支路。准入口最后安装。开机前按施工图暂停 30 个取货口。</p>'
+   const rel=lines.filter(e=>[e.from,e.to].includes(t.id)||e.via?.some(v=>v.id===t.id))
+   if(rel.length)html+='<p>相连线路</p><div class="flex">'+links(rel)+'</div>'
+ }else{
+   const path=t.path,start=path[0],end=path.at(-1),inside=path.slice(1,-1)
+   const cross=bridges.filter(([x,y,z])=>z===t.layer&&inside.some(p=>p[0]===x&&p[1]===y))
+   const self=change()?t.self.filter(p=>t.edit.notes.some(n=>n.self&&turn(path[n.i])===turn(p))):t.self
+   html+='<h2>'+t.name+'　<small>'+layerName(t.layer)+' · '+(change()?t.edit.runs.reduce((n,[i,j])=>n+j-i+1,0)+' 格待处理':inside.length+' 格 · '+cross.length+' 处桥')+'</small></h2>'
+   html+='<p><i>出</i> '+dict.get(t.from).name+' '+t.src+' '+turn(start)+'<br><b>入</b> '+dict.get(t.to).name+' '+t.dst+' '+turn(end)+'</p>'
+   if(self.length)html+='<p class="tip warn">自交 '+self.map(turn).join('、')+'。'+(removing()?'按下面的方向处理，同一座桥只拆一次。':'同一条线会回到这里，第二次要正交跨过。')+'</p>'
+   if(t.via?.length){
+     const targets=t.via.filter(z=>!change()||dict.get(z.id).edit)
+     if(targets.length)html+='<p class="notice">'+(isConfirm(t)&&change()?'先核对现有底线，有缺口才补。':'先连续铺过以下格子。')+'<br>'+targets.map(v=>turn(path[v.i])+' '+dict.get(v.id).name+' · '+(dict.get(v.id).kind==='准入口'?'最后加装':'主线铺好后加装')).join('<br>')+'</p>'
+   }
+   if(change())html+=ranges(t)
+   else if(!inside.length)html+='<p class="tip">两端紧贴，直接核对端口方向，不加带管。</p>'
+   else{
+    html+='<p class="sub">第一格 '+turn(inside[0])+'　末格 '+turn(inside.at(-1))+'</p>'
+    html+='<p class="sub">从端口中心起算，最后一步进入设备。点单段放大。</p>'
+    html+=t.turns.map(([i,j,txt],k)=>'<button class="turn" data-part="'+k+'"><em>'+(k+1)+'</em>'+txt+'<strong>'+turn(path[j])+'</strong><span>'+(j===path.length-1?'入':'拐')+'</span></button>').join('')
+    if(cross.length)html+='<p class="sub">桥接坐标</p><div class="flex">'+cross.map(([x,y])=>'<button data-cell="'+x+','+y+'">'+x+', '+y+'</button>').join('')+'</div>'
+   }
+ }
+ if(change())html+=taskSection(t)
+ box.innerHTML=html;box.scrollTop=0
+}
+function advance(n){const t=subset[subset.indexOf(active())+n];if(t)select(t.id)}
+function clearFilters(){
+ zone='全部区域';cat='全部步骤';only=false;$('search').value='';filters()
+}
+function complete(){
+ if(!subset.length)return
+ const id=current,was=done.has(id),i=subset.indexOf(active())
+ if(was)done.delete(id);else done.add(id)
+ if(!was&&subset[i+1])current=subset[i+1].id
+ save()
+ if(!was&&removing()&&done.size===actions.length){switchTo('build');return}
+ if(!was&&i===subset.length-1&&removing()&&done.size<actions.length&&zone==='全部区域'&&cat==='全部步骤'&&!$('search').value){
+   current=actions.find(t=>!done.has(t.id)).id
+ }
+ filters()
+}
+$('details').onclick=e=>{
+ const btn=e.target.closest('button'),p=btn?.dataset
+ if(!p)return
+ if(p.phase){switchTo(p.phase,{id:p.target,resume:!p.target});return}
+ if(p.clear!=null){clearFilters();return}
+ const part=p.part??p.run
+ if(part!=null){section=section===+part?null:+part;focusView()}
+ if(p.jump)jump(p.jump)
+ if(p.block!=null)switchTo('full',{area:'北侧复制',id:blocks[+p.block][0],resume:false})
+ if(btn.id==='markGroup'){blocks.find(a=>a.includes(current)).forEach(id=>done.add(id));save();filters()}
+ if(p.cell){const [x,y]=p.cell.split(',').map(Number);hit(x,y);zoomAt(x+.5,y+.5,Math.min(W,H)/12)}
+}
+$('start').onclick=()=>switchTo('full',{id:'core',resume:false})
+$('delta').onclick=()=>switchTo(state.remove.size===old.delta.length?'build':'remove',{resume:false})
+$('oldTab').onclick=()=>switchTo('remove')
+$('newTab').onclick=()=>switchTo('build')
+$('hot').onclick=()=>switchTo('full',{area:hotLabel,id:next.seq[0],resume:false})
+$('repeat').onclick=()=>switchTo('full',{area:'北侧复制',id:next.blocks[0][0],resume:false})
+$('prev').onclick=()=>advance(-1);$('next').onclick=()=>advance(1);$('finish').onclick=complete
+$('zone').onchange=()=>{zone=$('zone').value;$('search').value='';filters(true)}
+$('cat').onchange=()=>{cat=$('cat').value;filters(true)}
+$('pending').onclick=()=>{only=!only;filters()}
+$('pick').onchange=()=>select($('pick').value)
+$('search').oninput=()=>{zone='全部区域';cat='全部步骤';filters(true)}
+window.onkeydown=e=>{
+ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+ if(!['ArrowLeft','ArrowRight',' '].includes(e.key))return
+ e.preventDefault();if(e.key===' ')complete();else advance(e.key==='ArrowLeft'?-1:1)
+}
+
+const X=x=>px+x*scale,Y=y=>py+y*scale
+function zoomAt(x,y,s){
+ cx=Math.max(0,Math.min(80,x));cy=Math.max(0,Math.min(80,y));scale=Math.min(78,Math.max(2.5,s));paint()
+}
+function frame(x,y,w,h,pad=2){
+ zoomAt(x+w/2,y+h/2,Math.min((W-40)/(w+pad*2),(H-40)/(h+pad*2)))
+}
+function showAll(){overview=true;section=null;frame(0,0,80,80,0)}
+function focusView(){
+ const t=active()
+ if(!t)return
+ overview=false
+ document.querySelectorAll('[data-part],[data-run]').forEach(el=>el.classList.toggle('on',+(el.dataset.run??el.dataset.part)===section))
+ if(t.box){if(zone==='北侧复制')frame(19*blocks.findIndex(a=>a.includes(current)),0,19,10,1)
+ else frame(...t.box,4);return}
+ let path=t.path
+ if(section!=null){let [i,j]=(change()?t.edit.runs:t.turns)[section];path=path.slice(i,j+1)}
+ let a=path.map(p=>p[0]),b=path.map(p=>p[1]),x=Math.min(...a),y=Math.min(...b)
+ frame(x,y,Math.max(...a)-x+1,Math.max(...b)-y+1,section===null?2:2.6)
+}
+function txt(s,x,y,col,f,back=false){
+ ctx.font='600 '+f+'px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle'
+ if(back){ctx.lineWidth=3.5;ctx.strokeStyle='#111b23';ctx.strokeText(s,x,y)}
+ ctx.fillStyle=col;ctx.fillText(s,x,y)
+}
+function rect(x,y,w,h,col,outline=false,width=1){
+ if(outline){ctx.strokeStyle=col;ctx.lineWidth=width;ctx.strokeRect(X(x),Y(y),scale*w,scale*h)}
+ else{ctx.fillStyle=col;ctx.fillRect(X(x),Y(y),scale*w,scale*h)}
+}
+const dot=(p,col,r,s)=>{
+ const x=X(p[0]+.5),y=Y(p[1]+.5)
+ ctx.fillStyle=col;ctx.strokeStyle='#0b171e';ctx.lineWidth=1.5
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();ctx.stroke()
+ if(r>=6)txt(s,x,y,'#0b171e',Math.min(15,r*1.2))
+}
+const stroke=(points,color,width)=>{
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath()
+ points.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](X(x+.5),Y(y+.5)))
+ ctx.stroke()
+}
+function arrow(x,y,u,v,color,size){
+ const dx=u-x,dy=v-y,xx=X(x+.5),yy=Y(y+.5)
+ ctx.fillStyle=color;ctx.beginPath()
+ for(const [a,b]of [[1,0],[-.8,-.88],[-.8,.88]])ctx.lineTo(xx+size*(a*dx+b*dy),yy+size*(a*dy-b*dx))
+ ctx.closePath();ctx.fill()
+}
+function paint(){
+ const t=subset.length?active():null
+ px=W/2-cx*scale;py=H/2-cy*scale
+ ctx.fillStyle='#0c1218';ctx.fillRect(0,0,W,H);ctx.lineCap='round';ctx.lineJoin='round'
+ rect(0,0,80,80,'#1a232c')
+ for(const [b,k]of fields){
+  rect(...b,({hui:'#382635',ming:'#383630',heng:'#27383a'})[k])
+  rect(...b,'#9f8f7755',true,2)
+ }
+ for(let i=0;i<=80;i++){
+  ctx.strokeStyle=i%5?'#2e3d48':'#495964';ctx.lineWidth=i%5?.8:1.3;ctx.beginPath()
+  ctx.moveTo(X(i),Y(0));ctx.lineTo(X(i),Y(80));ctx.moveTo(X(0),Y(i));ctx.lineTo(X(80),Y(i));ctx.stroke()
+ }
+ const relevant=new Set(t?[current,t.from,t.to]:[])
+ const hidden=d=>mode===2&&change()&&d.edit&&removing()&&done.has(d.id)&&d.edit.op!=='configure'&&d!==t
+ const editColor=removing()?'#ff7970':'#62ffb6'
+ const edited=new Set(change()?subset.map(t=>t.id):[])
+ const hiAll=change()&&overview
+ for(const d of devices){
+  const [x,y,w,h]=d.box;if(X(x+w)<0||Y(y+h)<0||X(x)>W||Y(y)>H||hidden(d))continue
+  if(!removing()&&d.layer!=='device'&&(!change()||d.edit)&&!done.has(d.id)&&!relevant.has(d.id)&&!hiAll)continue
+  if(t?.via?.some(z=>z.id===d.id)&&!done.has(d.id)&&(!change()||d.edit))continue
+  const focus=relevant.has(d.id),img=images[d.type],marked=hiAll&&edited.has(d.id)
+  ctx.globalAlpha=focus?.99:marked?.78:done.has(d.id)&&!removing()?.75:hiAll?.27:.51
+  rect(x+.02,y+.02,w-.04,h-.04,'#4d5d67')
+  if(img?.naturalWidth){
+   ctx.save();ctx.translate(X(x+w/2),Y(y+h/2));ctx.rotate(d.r*Math.PI/180)
+   const a=scale*(d.r%180?h:w),b=scale*(d.r%180?w:h)
+   ctx.drawImage(img,-a/2,-b/2,a,b);ctx.restore()
+  }
+  ctx.globalAlpha=1
+  if(focus||marked||done.has(d.id)){
+    const col=(marked||d===t&&change())?(d.edit?.op==='configure'?'#ffd06b':editColor):focus?(t?.to===d.id?'#ffd17f':'#75f0c8'):'#4caa98'
+    if(marked||d===t&&change())rect(...d.box,col+(done.has(d.id)?'22':'55'))
+    rect(...d.box,col,true,focus?2.5:1.5)
+  }
+  if(showNames&&(focus||scale*w>50)&&scale*w>25){
+   const sz=Math.min(15,scale*w/(d.mini.length+.5),scale*h*.45)
+   if(sz>7)txt(d.mini,X(x+w/2),Y(y+h/2),focus?'#fff':'#d5dde3',sz,true)
+  }
+  if(focus&&scale>=15)for(const p of d.ports){
+   const [a,b]=p.cell,[u,v]=p.outside,k=p.direction==='output'?1:-1
+   arrow(a+(u-a)*.37,b+(v-b)*.37,a+(u-a)*(.37+k),b+(v-b)*(.37+k),p.kind==='pipe'?'#53deff':'#ffbb4d',scale*.108)
+  }
+ }
+ if(zone==='北侧复制')for(const [i,items]of blocks.entries())rect(19*i,0,19,10,items.includes(current)?'#ffe48d':'#9ab3be',true,3)
+ for(const e of lines){
+  if(e===t||hidden(e))continue
+  const near=t&&([e.from,e.to].includes(current)||e.via?.some(z=>z.id===current))
+  if(!removing()&&t?.kind==='分汇流'&&near&&e.id!==t.base&&!done.has(e.id)&&mode===2)continue
+  if((mode===1||mode===2&&!removing()&&!done.has(e.id)&&(!change()||e.edit))&&!near)continue
+  ctx.globalAlpha=near?.87:done.has(e.id)&&!removing()?.73:hiAll?.17:t?.box?.37:.27
+  stroke(e.path,e.layer==='belt'?'#ffb258':'#50cee9',Math.max(1.5,scale*.14))
+ }
+ ctx.globalAlpha=1
+ if(!mode)for(const [x,y,k]of bridges)if(scale>8){
+  rect(x+.14,y+.14,.72,.72,k==='pipe'?'#42667e':'#4d5963')
+  rect(x+.14,y+.14,.72,.72,'#94a4ad',true)
+ }
+ if(t?.box&&t.layer!=='device'){
+    rect(...t.box,change()?editColor:'#ffe9a3',true,3)
+ }
+ const half=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2]
+ function showEdit(e,selected){
+   const p=e.path
+   for(const [k,[i,j]] of e.edit.runs.entries()){
+     const points=[half(p[i],p[i-1]),...p.slice(i,j+1),half(p[j],p[j+1])]
+     const c=isCheck(e,i)?'#ffdc80':editColor
+     ctx.globalAlpha=selected?(section===null||section===k?1:.22):done.has(e.id)?.28:.77
+     stroke(points,'#10181e',Math.max(3,scale*.52));stroke(points,c,Math.max(2,scale*.36))
+     for(let z=i;z<=j;z++){
+       const [x,y]=p[z],n=noteAt(e,z)
+       if(!selected&&scale<13)continue
+       if(n?.cross||n?.base)rect(x+.07,y+.07,.86,.86,n.self?'#ff4b78':n.base?'#ffdc80':'#f6f9ff',true,Math.max(1.5,scale*.058))
+       if(n?.keep?.length){
+          const u=n.keep[0],h=u==='←'||u==='→',s=u==='←'||u==='↑'?-1:1
+          stroke(h?[[x-.45,y],[x+.45,y]]:[[x,y-.45],[x,y+.45]],'#58d9ee',scale*.105)
+          arrow(x+(h?s*.33:0),y+(h?0:s*.33),x+(h?s*1.33:0),y+(h?0:s*1.33),'#8ff8ff',scale*.08)
+       }
+       if(scale>=10){
+        const [nx,ny]=p[z+1],dx=nx-x,dy=ny-y
+        arrow(x+dx*.19,y+dy*.19,x+dx*1.19,y+dy*1.19,'#13222b',Math.max(1.5,scale*.12))
+       }
+     }
+   }
+   ctx.globalAlpha=1
+ }
+ if(hiAll)for(const e of lines)if(edited.has(e.id)&&!hidden(e)&&e!==t)showEdit(e,false)
+ if(t?.path){
+  const c=t.layer==='pipe'?'#44dcff':'#ffc555',p=t.path
+  const r=Math.min(15,scale*.39)
+  if(change()){
+    stroke(p,'#b0c0cc66',Math.max(1.5,scale*.14))
+    showEdit(t,true)
+    if(!overview){
+     dot(p[0],'#aec2c9',r,'出');dot(p.at(-1),'#aec2c9',r,'入')
+    }
+  }else{
+   const [i,j]=section===null?[0,p.length-1]:t.turns[section]
+   if(section!==null)stroke(p,'#afb6ba7a',scale*.14)
+   const a=p.slice(i,j+1)
+   stroke(a,'#0e141a',scale*.39);stroke(a,c,scale*.255)
+   for(let k=i+1;k<j;k++){
+    let [x,y]=p[k],[u,v]=p[k+1]
+    if(bridgeMap.has(at(t.layer,p[k])))rect(x+.1,y+.1,.8,.8,'#def3ff',true,Math.max(1,scale*.056))
+    arrow(x,y,u,v,'#13222b',Math.max(1.4,scale*.105))
+   }
+   if(section===null)for(const [index,[,end]]of t.turns.slice(0,-1).entries())dot(p[end],'#ffedc8',r,String(index+1))
+   if(section===null)for(const [x,y]of t.self)rect(x+.04,y+.04,.92,.92,'#ff6176',true,Math.max(2,scale*.09))
+   for(const v of t.via){
+     const [x,y]=p[v.i],gate=dict.get(v.id).kind==='准入口'
+     rect(x+.06,y+.06,.88,.88,gate?'#d59bff':'#79ffcb',true,Math.max(2,scale*.07))
+   }
+   dot(p[i],'#77f4c9',r,i===0?'出':String(section));dot(p[j],'#ffd07d',r,j===p.length-1?'入':String(section+1))
+  }
+ }
+ ctx.fillStyle='#0e171ff2';ctx.fillRect(0,0,W,21);ctx.fillRect(0,0,26,H)
+ const gap=scale<8?10:scale<22?5:1
+ for(let i=0;i<80;i+=gap){
+  const col=i%5?'#91a6b4':'#fff1cd'
+  if(X(i+.5)>30)txt(i,X(i+.5),11,col,12)
+  if(Y(i+.5)>24)txt(i,13,Y(i+.5),col,12)
+ }
+ txt('格',13,11,'#96b3c6',10)
+}
+function hit(x,y){
+ const point=[x,y],a=[...byPoint(x,y)].map(i=>dict.get(i))
+ const controls=a.map(t=>{
+   const onList=!change()||t.edit
+   const caption=t.box?t.name:t.kind+' '+t.members.map(number).join('/')+' · '+t.name
+   const part=t.path&&change()?t.edit?.runs?.findIndex(([i,j])=>t.path.slice(i,j+1).some(p=>turn(p)===turn(point))):undefined
+   if(!onList||part<0){
+      const handled=t.path&&change()&&t.edit?.notes?.find(n=>n.owner&&turn(t.path[n.i])===turn(point))
+      if(handled)return '<small>同桥 · 见 '+number(handled.owner)+'</small>'
+      return '<small>保留 · '+caption+'</small>'
+   }
+   return '<button data-id="'+t.id+'"'+(part>=0?' data-run="'+part+'"':'')+'>'+caption+'</button>'
+ })
+ $('hit').innerHTML='<b>'+turn(point)+'</b>'+(controls.length?controls.join(''):' 空格')
+}
+$('hit').onclick=e=>{
+ const {id,run}=e.target.dataset
+ if(!id)return
+ subset.includes(dict.get(id))?select(id):jump(id)
+ if(run!=null){section=+run;focusView();$('details').querySelector('[data-run="'+run+'"]')?.scrollIntoView({block:'nearest'})}
+}
+$('whole').onclick=showAll
+$('auto').onclick=()=>{section=null;focusView()}
+
+$('less').onclick=()=>zoomAt(cx,cy,scale/1.4);$('more').onclick=()=>zoomAt(cx,cy,scale*1.4)
+function layer(n){
+ mode=mode===n?0:n
+ $('bg').classList.toggle('on',mode===0);$('doneOnly').classList.toggle('on',mode===2)
+ paint()
+}
+$('bg').onclick=()=>layer(mode===2?0:1);$('doneOnly').onclick=()=>layer(2)
+$('names').onclick=()=>{showNames=!showNames;$('names').classList.toggle('on',showNames);paint()}
+cv.onwheel=e=>{
+ e.preventDefault()
+ const a=(e.offsetX-W/2),b=(e.offsetY-H/2),s=Math.min(78,Math.max(2.5,scale*(e.deltaY>0?.83:1.2)))
+ zoomAt(cx+a/scale-a/s,cy+b/scale-b/s,s)
+}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.offsetX,e.offsetY,cx,cy]}
+cv.onpointermove=e=>{
+ if(drag)zoomAt(drag[2]-(e.offsetX-drag[0])/scale,drag[3]-(e.offsetY-drag[1])/scale,scale)
+ let x=Math.floor((e.offsetX-px)/scale),y=Math.floor((e.offsetY-py)/scale)
+ $('place').textContent=x>=0&&x<80&&y>=0&&y<80?turn([x,y]):''
+}
+cv.onpointerup=e=>{
+ if(drag&&Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1])<5){
+  const x=Math.floor((e.offsetX-px)/scale),y=Math.floor((e.offsetY-py)/scale)
+  if(x>=0&&x<80&&y>=0&&y<80)hit(x,y)
+ }
+ drag=null
+}
+cv.onpointercancel=()=>drag=null
+function resize(){
+ W=cv.clientWidth;H=cv.clientHeight
+ let ratio=Math.min(2,window.devicePixelRatio||1)
+ cv.width=W*ratio;cv.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);if(overview)showAll();else focusView()
+}
+restore();switchTo(phase);
+new ResizeObserver(resize).observe($('map'))
+resize();layer(0)
+Promise.all(Object.entries(art).map(([t,url])=>{const img=images[t]=new Image();img.src=url;return img.decode()})).then(paint)
+</script></html>

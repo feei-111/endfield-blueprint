@@ -1,9 +1,10 @@
+import {budget,buildCost} from './cost.mjs';
 import {Worker} from 'node:worker_threads';
 import {availableParallelism} from 'node:os';
 import {candidate} from './candidate.mjs';
 import {outlineFor} from './planning.mjs';
 import {assemble} from './modules.mjs';
-import {decode,simulate,verifyAll} from './verify.mjs';
+import {decode,simulate,verifyAll,screen} from './verify.mjs';
 import {openGPU} from './gpu.mjs';
 import {capacity,dispatch} from './scheduler.mjs';
 import {cpsat} from './cpsat.mjs';
@@ -33,18 +34,29 @@ function workerFor(p,gpu) {
 }
 
 const areaOf=x=>x.context.size[0]*x.context.size[1];
-const compare=(a,b)=>areaOf(a)-areaOf(b)||a.count-b.count;
+const byArea=(a,b)=>areaOf(a)-areaOf(b)||a.count-b.count;
 const unexpected=e=>e instanceof TypeError||e instanceof ReferenceError||e instanceof SyntaxError;
 
 export async function search(p,previous,library) {
   const {spec,area,request}=p;
+  const rank=result=>{
+    if(!result.rank){
+      const b=result.b??decode(result.saved);
+      const {devices}=budget(b,spec,false);
+      const {effort}=buildCost(b);
+      result.rank=spec.objective==='devices'?[devices,effort]:[effort,devices];
+    }
+    return result.rank;
+  };
+  const weighted=spec.objective==='devices'||spec.objective==='build';
+  const compare=(a,b)=>weighted?(rank(a)[0]-rank(b)[0]||rank(a)[1]-rank(b)[1]||byArea(a,b)):byArea(a,b);
   const start=performance.now(),elapsed=()=>Math.round(performance.now()-start);
   const deadline=Date.now()+1000*(spec.seconds??90);
   const attempts=spec.attempts??(area>=250?6:14);
   let startIndex=spec.start??0;
   const mode=spec.mode??'auto';
   const errors=new Set(),pool=[];
-  const log={mode,workers:0,attempts:0,evaluations:0,refinements:0,simulations:0};
+  const log={mode,workers:0,attempts:0,evaluations:0,refinements:0,simulations:0,screened:0,discarded:0};
   const record=message=>{
     errors.add(message);
     if(process.env.END_FIELD_DEBUG)console.error(message);
@@ -58,6 +70,13 @@ export async function search(p,previous,library) {
     const ready=elapsed();
     try {
       const b=decode(result.saved);
+      if(best||['eda','lns','cp-sat'].includes(result.method)){
+        const filter=await screen(b,p,result.context);
+        if(filter){
+          log.screened++;
+          if(!filter.pass){log.discarded++;record('短测无产出 '+filter.stopped.join());return;}
+        }
+      }
       log.simulations++;
       const extra=result.method==='lns'||result.method==='cp-sat';
       const parallel=result.context.run.observationSeconds>=600 && lanes>1;
@@ -72,7 +91,7 @@ export async function search(p,previous,library) {
       if(result.seed)edaSeed=result.seed;
       log.firstLayoutMs??=ready;
       log.firstVerifiedMs??=elapsed();
-      console.error('通过验收 · '+result.context.size.join('×')+' · '+result.method);
+      if(process.env.END_FIELD_DEBUG)console.error('通过验收 · '+result.context.size.join('×')+' · '+result.method);
     } catch(e) {
       if(unexpected(e))throw e;
       record(e.message);
@@ -103,8 +122,8 @@ export async function search(p,previous,library) {
     record(e.message);
   }
 
-  const automatic=mode==='auto' && (best?.method.startsWith('paired-') || best?.method==='library');
-  const first=mode==='first'||(mode==='auto' && area>=250 && spec.attempts===undefined);
+  const automatic=!weighted && mode==='auto' && (best?.method.startsWith('paired-') || best?.method==='library');
+  const first=mode==='first'||(!weighted && mode==='auto' && area>=250 && spec.attempts===undefined);
   const enough=()=>automatic || first && best;
   const compact=mode==='compact';
   const local=spec.lns==='on'||(spec.lns!=='off' && compact);
@@ -125,7 +144,7 @@ export async function search(p,previous,library) {
       options.continuationStep=refineIndex++;
       outline={width:p.size[0],height:p.size[1]};
       log.refinements++;
-    }else if(p.expected.udpipe_unloader_2!==undefined || p.expected.udpipe_unloader_1!==undefined){
+    }else if(weighted || spec.maxDevices!=null || spec.reservedDevices!=null || p.expected.udpipe_unloader_2!==undefined || p.expected.udpipe_unloader_1!==undefined){
       options.conduitTopology=['shared','trunk','local'][variant%3];
     }
     const wide=!!gpu?.backend.available && !options.seed && index%2===1 && options.maxEvaluations>=8192;

@@ -1,0 +1,12 @@
+{
+  "name":"双基地紫晶零件",
+  "resources":{"紫晶矿":30},
+  "sink":"warehouse",
+  "targets":{"紫晶零件":30},
+  "warmup":240,
+  "observe":300,
+  "bases":[
+    {"base":"wuling_protocol_core","spec":{"targets":{"紫晶纤维":30},"onlyInputs":["紫晶矿"],"mode":"first"}},
+    {"base":"wuling_old_dam_construction_site","spec":{"targets":{"紫晶零件":30},"external":["紫晶纤维"],"onlyInputs":["紫晶纤维"],"mode":"first"}}
+  ]
+}

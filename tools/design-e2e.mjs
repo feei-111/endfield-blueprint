@@ -13,7 +13,7 @@ const save=(path,v)=>writeFileSync(join(target,path),JSON.stringify(v,null,2)+'\
 const read=path=>JSON.parse(readFileSync(join(target,path),'utf8'));
 const actions=[];
 function run(...args){
-  const result=execFileSync(process.execPath,[cli,...args],{cwd:target,encoding:'utf8',maxBuffer:32*1024*1024});
+  const result=execFileSync(process.execPath,[cli,...args,'--full'],{cwd:target,encoding:'utf8',maxBuffer:32*1024*1024});
   return JSON.parse(result);
 }
 function session(name){

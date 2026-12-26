@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 7,
+  "blueprintId": "7ae9fd29-2001-43ce-b959-ac800535dfd2",
+  "version": "",
+  "name": "紫晶零件 30/min",
+  "description": "自动规划产线（EDA）\n目标：紫晶零件 30/min\n范围：6 × 8\n存取线：直线；上侧贴合基地内置存取线\n供电：外部供电，已布置供电桩",
+  "baseId": "valley4_protocol_core",
+  "initialGridPoint": {
+    "x": 0,
+    "y": 0
+  },
+  "entities": {
+    "eda-device-1": {
+      "id": "eda-device-1",
+      "definitionId": "furnance_1",
+      "position": {
+        "x": 0,
+        "y": 2
+      },
+      "rotation": 0,
+      "config": {
+        "channelRecipes": {
+          "default": "r_furnace_quartz_glass_from_quartz_sand_basic"
+        },
+        "recipeChannels[0].manualRecipeOnly": true,
+        "portGroups[0].ports[0].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[0].ports[1].acceptRule": {
+          "base": {
+            "kind": "item",
+            "itemId": "item_quartz_sand"
+          },
+          "exclude": []
+        },
+        "portGroups[0].ports[2].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[0].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[1].acceptRule": {
+          "base": {
+            "kind": "item",
+            "itemId": "item_quartz_glass"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[2].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[1].priorityGroup": 1
+      },
+      "tags": []
+    },
+    "eda-device-0": {
+      "id": "eda-device-0",
+      "definitionId": "cmpt_mc_1",
+      "position": {
+        "x": 2,
+        "y": 5
+      },
+      "rotation": 270,
+      "config": {
+        "channelRecipes": {
+          "default": "r_component_glass_cmpt_from_quartz_glass_basic"
+        },
+        "recipeChannels[0].manualRecipeOnly": true,
+        "portGroups[0].ports[0].acceptRule": {
+          "base": {
+            "kind": "item",
+            "itemId": "item_quartz_glass"
+          },
+          "exclude": []
+        },
+        "portGroups[0].ports[1].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[0].ports[2].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[0].acceptRule": {
+          "base": {
+            "kind": "item",
+            "itemId": "item_glass_cmpt"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[1].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[2].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[0].priorityGroup": 1
+      },
+      "tags": []
+    },
+    "eda-source-2": {
+      "id": "eda-source-2",
+      "definitionId": "unloader_1",
+      "position": {
+        "x": 0,
+        "y": 0
+      },
+      "rotation": 0,
+      "config": {
+        "storageSlotGroups[0].slots[0].lock": "item_quartz_sand",
+        "storageSlotGroups[0].slots[0].initialItemType": "item_quartz_sand",
+        "storageSlotGroups[0].slots[0].initialCount": 1,
+        "storageSlotGroups[0].slots[0].ignoreStock": true,
+        "portGroups[0].ports[0].acceptRule": {
+          "base": {
+            "kind": "item",
+            "itemId": "item_quartz_sand"
+          },
+          "exclude": []
+        },
+        "portGroups[0].ports[0].priorityGroup": 1
+      },
+      "tags": []
+    },
+    "eda-output-3": {
+      "id": "eda-output-3",
+      "definitionId": "storager_1",
+      "position": {
+        "x": 3,
+        "y": 2
+      },
+      "rotation": 180,
+      "config": {
+        "storageSlotGroups[0].slots[0].lock": "item_glass_cmpt",
+        "storageSlotGroups[1].slots[0].lock": "item_glass_cmpt",
+        "storageSlotGroups[2].slots[0].lock": "item_glass_cmpt",
+        "storageSlotGroups[3].slots[0].lock": "item_glass_cmpt",
+        "storageSlotGroups[4].slots[0].lock": "item_glass_cmpt",
+        "storageSlotGroups[5].slots[0].lock": "item_glass_cmpt",
+        "channelRecipes": {
+          "warehouse_submit": "r_warehouse_submit"
+        },
+        "portGroups[0].ports[0].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[0].ports[1].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[0].ports[2].acceptRule": {
+          "base": {
+            "kind": "item",
+            "itemId": "item_glass_cmpt"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[0].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[1].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        },
+        "portGroups[1].ports[2].acceptRule": {
+          "base": {
+            "kind": "none"
+          },
+          "exclude": []
+        }
+      },
+      "tags": []
+    },
+    "eda-power-0": {
+      "id": "eda-power-0",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 0,
+        "y": 6
+      },
+      "rotation": 180,
+      "config": {},
+      "tags": []
+    },
+    "eda-route-0": {
+      "id": "eda-route-0",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 1,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "eda-route-1": {
+      "id": "eda-route-1",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 1,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "eda-route-2": {
+      "id": "eda-route-2",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 5,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    }
+  },
+  "entityOrder": [
+    "eda-device-1",
+    "eda-device-0",
+    "eda-source-2",
+    "eda-output-3",
+    "eda-power-0",
+    "eda-route-0",
+    "eda-route-1",
+    "eda-route-2"
+  ],
+  "slotLinks": [
+    {
+      "id": "eda-warehouse-0",
+      "linkType": "share-all",
+      "source": {
+        "entityId": "eda-source-2",
+        "storageSlotGroupId": "unloader_buffer",
+        "slotId": "slot_1"
+      },
+      "target": {
+        "entityId": "warehouse",
+        "storageSlotGroupId": "warehouse",
+        "slotId": "item_quartz_sand"
+      }
+    }
+  ],
+  "regions": [],
+  "createdAt": "2026-12-24T11:24:23.730Z",
+  "updatedAt": "2026-12-24T11:24:23.730Z"
+}

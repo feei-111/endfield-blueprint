@@ -11,6 +11,10 @@ const result = await build({
   absWorkingDir: root, tsconfig: join(root,'tsconfig.app.json'), nodePaths: [deps],
   stdin: {resolveDir:root, loader:'ts', contents: `
     export {createRegistryContract} from "@/registry";
+    export {createWorldDocument} from "@/domain/document/world-document";
+    export {compileSimulationTopology} from "@/simulation/topology/compiler";
+    export {createFactorioDenseRegionalDocument} from "@/simulation/factorio-dense/factorio-dense-regional-document";
+    export {collectBaseFacilityUsage} from "@/shared/base-facility-limits";
     export {resolveRegistryDisplayName} from "@/shared/i18n";
     export {readPlanningInput} from "@/scripts/eda/planning-input";
     export {createProductionNetwork} from "@/blueprint-planner/production-network";
@@ -25,6 +29,8 @@ const result = await build({
     export {createEditorStateReadWrite} from "@/editor/state-impl";
     export {createWorkspaceState} from "@/domain/document/workspace-state";
     export {createFactorioDenseBlueprintEngine} from "@/simulation/factorio-dense/blueprint-engine";
+    export {compileFactorioDenseTopologyLayout} from "@/simulation/factorio-dense/factorio-dense-topology";
+    export {FactorioDenseSimulationKernel} from "@/simulation/factorio-dense/factorio-dense-simulation-kernel";
     export {resolveDeviceOperatingStatus} from "@/simulation/projection";
     export {resolveEntityRangeGridRect} from "@/shared/geometry/entity-range";
     export {findDirectPortConnections} from "@/shared/port-connections";

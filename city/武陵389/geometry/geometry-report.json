@@ -1,0 +1,144 @@
+{
+  "stage": 2,
+  "pass": true,
+  "geometryPass": true,
+  "productionVerified": false,
+  "source": "../blueprint.json",
+  "board": [
+    80,
+    80
+  ],
+  "options": {
+    "base": "wuling_protocol_core",
+    "targets": {
+      "重息壤": 48,
+      "灼铜零件": 6,
+      "优质芽针针剂": 3,
+      "铜封重装组件": 30,
+      "铜封明壤元件": 30,
+      "辉铜能量块": 60
+    },
+    "allWithin": [
+      80,
+      80
+    ],
+    "maxResources": {
+      "赤铜矿": 600,
+      "清水": "infinite",
+      "惰气": 80,
+      "息壤气": 250,
+      "沉积酸": "infinite",
+      "源矿": 600
+    },
+    "required": {
+      "magic_balancer_1_xiranite_enr": 5,
+      "magic_balancer_1_copper_enr": 1,
+      "gas_reactor_gas_copper_bright_clear_1": 1,
+      "tools_proc_battery_6_1": 1,
+      "liquid_transmuter_2_solid_xiranite_powder_1": 2
+    },
+    "equipment": {
+      "recipe": "winder_equip_script_4_3",
+      "limit": 30
+    },
+    "exactCounts": {
+      "power_sta_1": 1,
+      "xiranite_oven_1": 12
+    },
+    "maxDevices": 392,
+    "reservedDevices": 216,
+    "lock": [
+      "core"
+    ],
+    "objective": "devices",
+    "board": [
+      80,
+      80
+    ],
+    "attempts": 1,
+    "seconds": 1,
+    "seed": 101,
+    "islands": true,
+    "islandArea": 300,
+    "clearance": 0,
+    "gasClear": true
+  },
+  "network": {
+    "entities": 2715,
+    "devices": 385,
+    "tracks": 2330,
+    "edges": 343,
+    "formations": 6,
+    "outside": 0,
+    "occupied": 5735
+  },
+  "solver": {
+    "attempts": 1,
+    "found": true,
+    "groups": 241,
+    "placedBeforePower": 262,
+    "tests": 5266,
+    "widthCandidates": 0,
+    "widthRejected": 0,
+    "searchFailure": "power coverage: 火-A",
+    "capacity": {
+      "feasible": true,
+      "overloaded": 0,
+      "tested": 1209,
+      "worstDeficit": 0
+    },
+    "referencePlacement": true,
+    "estimatedDistance": 1934,
+    "disconnected": 0,
+    "elapsedMs": 52
+  },
+  "checks": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 80,
+      "height": 80,
+      "area": 6400
+    },
+    "moved": 0,
+    "rotated": 0,
+    "locked": 1,
+    "placementErrors": 0,
+    "unpowered": 0,
+    "powered": 142,
+    "gas": 13,
+    "formations": 6,
+    "crossings": 29,
+    "slotLinks": 98,
+    "verifiedRoundTrip": true,
+    "pending": 328,
+    "direct": 15,
+    "reserved": 576,
+    "distance": 1934,
+    "limits": [
+      {
+        "name": "武陵城",
+        "deviceCount": 318,
+        "pressure": 385,
+        "deviceCountContributingBaseIds": [
+          "wuling_protocol_core"
+        ],
+        "pressureContributingBaseIds": [
+          "wuling_protocol_core"
+        ],
+        "id": "map02_lv002",
+        "deviceCountLimit": 608,
+        "pressureLimit": 1280
+      }
+    ],
+    "outside": 0,
+    "disconnected": 0,
+    "disconnectedIds": []
+  },
+  "widthPass": true,
+  "nextStage": {
+    "pendingRouting": 328,
+    "directConnections": 15,
+    "routeWork": "phase-3"
+  }
+}

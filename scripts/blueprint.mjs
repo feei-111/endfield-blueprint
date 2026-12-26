@@ -8,20 +8,39 @@ import {search} from './search.mjs';
 import {balanceBranches} from './branch.mjs';
 import {libraryFor} from './library.mjs';
 
-const read=file=>JSON.parse(readFileSync(file,'utf8'));
-const print=o=>console.log(JSON.stringify(o,null,2));
-const usage=`node blueprint.mjs find [物品关键词]
+import {read} from './design-state.mjs';
+import {compact} from './compact.mjs';
+const full=process.argv.includes('--full');
+function print(o){
+  if(o.pass===false)process.exitCode=1;
+  console.log(full?JSON.stringify(o,null,2):JSON.stringify(compact(command,o)));
+}
+const usage=`node blueprint.mjs doctor [--full]\nnode blueprint.mjs find [物品关键词]
 node blueprint.mjs bases
 node blueprint.mjs plan spec.json
+node blueprint.mjs trim grid.json或已有成果 新目录 [选项.json]
+node blueprint.mjs feasibility 源蓝图或几何规格.json 输出目录 [选项.json]
+node blueprint.mjs geometry-check 成果目录
+node blueprint.mjs width 几何目录
+node blueprint.mjs route 几何目录 输出目录 [选项.json]
+node blueprint.mjs grid-check 规格.json 新目录
+node blueprint.mjs joint 布线目录 新目录 [选项.json]
+node blueprint.mjs route-check 布线目录
 node blueprint.mjs make spec.json 输出目录
 node blueprint.mjs make 物品名 每分钟产量 输出目录
 node blueprint.mjs refine 已有成果目录 新输出目录 [追加轮数]
 node blueprint.mjs check 成果目录
 node blueprint.mjs edit 会话.json [操作.json | JSON | -]
-node blueprint.mjs share 成果目录 [回读文件]`;
+node blueprint.mjs share 成果目录 [回读文件]
+node blueprint.mjs auto 来源 新输出目录 [选项.json]
+node blueprint.mjs modules [关键词] [模块目录]
+node blueprint.mjs region make rebuild|规格.json 新输出目录
+node blueprint.mjs region check 成果目录
+node blueprint.mjs region query 成果目录 [JSON]
+默认简报，追加 --full 查看完整输出`;
 
 function brief(stats,game,dir) {
-  return {directory:resolve(dir),base:stats.base,size:stats.size,powerKW:stats.powerKW,targets:stats.targets,
+  return {directory:resolve(dir),base:stats.base,cost:stats.cost,size:stats.size,powerKW:stats.powerKW,targets:stats.targets,
     inputs:stats.inputs,streams:stats.streams,counts:stats.counts,byproducts:stats.ports.filter(q=>q.role==='byproduct'),startup:stats.startup,
     bus:stats.bus,connections:stats.connections,warmup:stats.warmup,observed:stats.observed,
     cycleSkip:stats.cycleSkip,powerMode:stats.powerMode,exchange:game.summary};
@@ -93,9 +112,33 @@ async function check(dir) {
   print(brief(stats,game,dir));
 }
 
-const [command,...args]=process.argv.slice(2);
+const [command,...args]=process.argv.slice(2).filter(t=>t!=='--full');
 try {
-  if(command==='edit'){
+  if(command==='doctor'){
+    const {doctor}=await import('./doctor.mjs');
+    print(await doctor());
+  }else if(['width','route','route-check'].includes(command)){
+    const {routeCommand}=await import('./native-route.mjs');
+    print(await routeCommand(command,...args));
+  }else if(command==='feasibility'||command==='geometry-check'){
+    const {feasibility,checkGeometry}=await import('./native.mjs');
+    print(command==='feasibility'?await feasibility(...args):checkGeometry(args[0]));
+  }else if(command==='trim'){
+    const {trim}=await import('./trim.mjs');print(await trim(...args));
+  }else if(command==='auto'){
+    const {automate}=await import('./design.mjs');
+    print(await automate(...args));
+  }else if(command==='grid-check'){
+    const {gridCheck}=await import('./grid-check.mjs');print(await gridCheck(...args));
+  }else if(command==='joint'){
+    const {jointCommand}=await import('./joint.mjs');print(await jointCommand(...args));
+  }else if(command==='region'){
+    const {regionCommand}=await import('./region.mjs');
+    print(await regionCommand(...args));
+  }else if(command==='modules'){
+    const {listParts}=await import('./parts.mjs');
+    print(listParts(args[1],args[0]));
+  }else if(command==='edit'){
     const {edit}=await import('./design.mjs');
     print(await edit(...args));
   }else if(command==='share'){
@@ -126,8 +169,8 @@ try {
   else if(!command || command==='--help') console.log(usage);
   else throw new Error(usage);
 } catch(e) {
-  if(['edit','share'].includes(command))print({ok:false,index:e.index,op:e.op,id:e.id,error:e.message,committed:false});
-  if(process.env.END_FIELD_DEBUG||!['edit','share'].includes(command))console.error(process.env.END_FIELD_DEBUG?e.stack:e.message);
+  if(!full||['edit','share','auto','region'].includes(command))print({ok:false,index:e.index,op:e.op,id:e.id,error:e.message,committed:false});
+  if(process.env.END_FIELD_DEBUG||full&&!['edit','share','auto','region'].includes(command))console.error(process.env.END_FIELD_DEBUG?e.stack:e.message);
   process.exitCode=1;
 }
 

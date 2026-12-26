@@ -1,0 +1,65 @@
+{
+  "stage": 3,
+  "pass": true,
+  "productionVerified": false,
+  "geometry": "../geometry",
+  "board": [
+    80,
+    80
+  ],
+  "edges": 343,
+  "direct": 15,
+  "mode": "source",
+  "attempts": [
+    {
+      "mode": "source",
+      "pass": true,
+      "ms": 14,
+      "stats": {
+        "bridges": 84,
+        "expanded": 0,
+        "initial": 328,
+        "reroutes": 0,
+        "rounds": 1,
+        "routed": 328,
+        "reused": 328
+      },
+      "verified": 343,
+      "width": {
+        "feasible": true,
+        "overloaded": 0,
+        "tested": 1209,
+        "worstDeficit": 0
+      }
+    }
+  ],
+  "verified": 343,
+  "missing": [],
+  "stats": {
+    "bridges": 84,
+    "expanded": 0,
+    "initial": 328,
+    "reroutes": 0,
+    "rounds": 1,
+    "routed": 328,
+    "reused": 328
+  },
+  "elapsedMs": 158,
+  "limits": [
+    {
+      "name": "武陵城",
+      "deviceCount": 389,
+      "pressure": 889,
+      "deviceCountContributingBaseIds": [
+        "wuling_protocol_core"
+      ],
+      "pressureContributingBaseIds": [
+        "wuling_protocol_core"
+      ],
+      "id": "map02_lv002",
+      "deviceCountLimit": 608,
+      "pressureLimit": 1280
+    }
+  ],
+  "entities": 2715
+}

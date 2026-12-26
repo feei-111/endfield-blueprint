@@ -51,7 +51,7 @@ const conduitNames = {
   单口暗管入口:'udpipe_loader_1', 双口暗管入口:'udpipe_loader_2'
 };
 
-function exactCounts(input={}) {
+export function exactCounts(input={}) {
   requireThat(input && typeof input==='object' && !Array.isArray(input),'exactCounts 须为对象');
   const result={};
   for(const [name,n] of Object.entries(input)){
@@ -77,7 +77,8 @@ export function checkCounts(expected,entities) {
 }
 
 export function prepare(spec) {
-  fields(spec,['name','targets','base','external','onlyInputs','maxSize','maxPower','options','attempts','evaluations','start','seconds','observe','recipes','exactCounts','workers','mode','gpu','library','lns','cpSat','cycleSkip']);
+  fields(spec,['name','targets','base','external','onlyInputs','maxSize','maxPower','maxDevices','reservedDevices','objective','options','attempts','evaluations','start','seconds','observe','recipes','exactCounts','workers','mode','gpu','library','lns','cpSat','cycleSkip','screen']);
+  requireThat(spec.screen===undefined||typeof spec.screen==='boolean','screen 须为布尔值');
   const expected=exactCounts(spec.exactCounts);
   requireThat(spec.workers===undefined || Number.isInteger(spec.workers) && spec.workers>=1 && spec.workers<=16,'workers 需要 1 到 16 的整数');
   requireThat(spec.mode===undefined || ['auto','first','compact'].includes(spec.mode),'mode 可选 auto / first / compact');
@@ -98,9 +99,11 @@ export function prepare(spec) {
   fields(options,Object.keys(choices));
   for (const [k,v] of Object.entries(options)) requireThat(choices[k].includes(v),k+' 可选 '+choices[k].join(' / '));
   const size=spec.maxSize??[70,70];
-  requireThat(Array.isArray(size) && size.length===2 && size.every(x=>Number.isSafeInteger(x)&&x>0&&x<=70),'maxSize 需要 [宽,高]，各为 1 到 70 的整数');
+  requireThat(Array.isArray(size) && size.length===2 && size.every(x=>Number.isSafeInteger(x)&&x>0&&x<=80),'maxSize 需要 [宽,高]，各为 1 到 80 的整数');
   for (const k of ['attempts','evaluations','seconds','observe','start'])
     if (spec[k]!==undefined) requireThat(Number.isSafeInteger(spec[k]) && spec[k]>=(k==='start'?0:1),'无效的 '+k);
+  for(const k of ['maxDevices','reservedDevices'])if(spec[k]!==undefined)requireThat(Number.isSafeInteger(spec[k])&&spec[k]>=0,k+' 须为非负整数');
+  if(spec.objective!==undefined)requireThat(['area','devices','build'].includes(spec.objective),'无效的 objective');
   if (spec.maxPower!==undefined) requireThat(Number.isFinite(spec.maxPower)&&spec.maxPower>=0,'maxPower 须为非负数');
   const name=spec.name??outs.map(t=>itemName(t.itemId)+' '+t.perMinute+'/min').join(' + ');
   requireThat(typeof name==='string' && name.trim(),'蓝图名不能为空');
@@ -138,6 +141,7 @@ export function prepare(spec) {
       perDevice:rc.inputs.map(f=>flow({itemId:f.itemId,perMinute:60*f.amount/rc.durationSeconds}))}));
   const incompatible=b=>network.nodes.find(n=>n.definition.placementWhitelist && !n.definition.placementWhitelist.some(a=>a.baseId===b.id));
   if (spec.base===undefined && (incompatible(base)||net.some(f=>E.itemLogisticsKind(registry,f.itemId)==='pipe'))) base=baseFor('武陵');
+  requireThat(size.every(x=>x<=70)||base.id==='wuling_protocol_core','仅武陵主城支持大于 70 的 maxSize');
   request.plan.sourceBaseId=base.id;
   const blocked=incompatible(base);
   if (blocked) throw new Error(base.tag+base.name+' 不支持 '+label(blocked.definition)+'，请检查地区或指定外供');

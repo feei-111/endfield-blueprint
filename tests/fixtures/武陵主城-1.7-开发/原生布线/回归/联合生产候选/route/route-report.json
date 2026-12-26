@@ -1,0 +1,121 @@
+{
+  "stage": 3,
+  "pass": false,
+  "productionVerified": false,
+  "geometry": "../../../../原生布局/final",
+  "board": [
+    80,
+    80
+  ],
+  "edges": 328,
+  "direct": 37,
+  "mode": "adjusted",
+  "attempts": [
+    {
+      "mode": "adjusted",
+      "pass": false,
+      "ms": 329,
+      "stats": {
+        "bridges": 73,
+        "expanded": 5185656,
+        "initial": 258,
+        "reroutes": 2361,
+        "rounds": 28,
+        "routed": 268,
+        "reused": 0
+      },
+      "reason": "仍有 23 条线路未接通",
+      "verified": 305,
+      "width": {
+        "feasible": false,
+        "overloaded": 378,
+        "tested": 1648,
+        "worstDeficit": 7,
+        "worst": {
+          "after": 75,
+          "available": 5,
+          "axis": "y",
+          "edges": [
+            "edge-166",
+            "edge-167",
+            "edge-178",
+            "edge-182",
+            "edge-184",
+            "edge-192",
+            "edge-208",
+            "edge-210",
+            "edge-218",
+            "edge-219",
+            "edge-233",
+            "edge-236"
+          ],
+          "kind": "pipe",
+          "missing": 7,
+          "required": 12,
+          "side": "lower",
+          "slots": [
+            6,
+            20,
+            32,
+            46,
+            59
+          ]
+        }
+      }
+    }
+  ],
+  "verified": 305,
+  "missing": [
+    "edge-159",
+    "edge-210",
+    "edge-233",
+    "edge-265",
+    "edge-223",
+    "edge-115",
+    "edge-264",
+    "edge-274",
+    "edge-211",
+    "edge-236",
+    "edge-275",
+    "edge-178",
+    "edge-269",
+    "edge-192",
+    "edge-130",
+    "edge-218",
+    "edge-171",
+    "edge-74",
+    "edge-72",
+    "edge-24",
+    "edge-278",
+    "edge-166",
+    "edge-184"
+  ],
+  "stats": {
+    "bridges": 73,
+    "expanded": 5185656,
+    "initial": 258,
+    "reroutes": 2361,
+    "rounds": 28,
+    "routed": 268,
+    "reused": 0
+  },
+  "elapsedMs": 393,
+  "reason": "仍有 23 条线路未接通",
+  "limits": [
+    {
+      "name": "武陵城",
+      "deviceCount": 369,
+      "pressure": 824,
+      "deviceCountContributingBaseIds": [
+        "wuling_protocol_core"
+      ],
+      "pressureContributingBaseIds": [
+        "wuling_protocol_core"
+      ],
+      "id": "map02_lv002",
+      "deviceCountLimit": 608,
+      "pressureLimit": 1280
+    }
+  ],
+  "entities": 2599
+}

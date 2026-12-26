@@ -3,7 +3,7 @@ import {registry as r,definition,rect,requireThat as assert} from './planning.mj
 import {lns,extractNetwork} from './lns.mjs';
 import {solve} from './cpsat.mjs';
 import {Router} from './routing.mjs';
-import {decode,verifyAll} from './verify.mjs';
+import {decode,verifyAll,screen} from './verify.mjs';
 import {refresh,values,fixed,inside,region,logistics,route,same,key,ports} from './design-graph.mjs';
 import {sync,validate,planOf} from './design-state.mjs';
 import {measure,conditions,noRegression,differences} from './design-analysis.mjs';
@@ -14,7 +14,7 @@ async function pinned(s,p,q,variant,deadline){
   const net=extractNetwork(s.b);
   assert(net&&net.machines.length<=32&&net.routes.length>0&&net.routes.length<=32,'CP-SAT 只处理至多 32 个节点和 32 条非空短线');
   assert(!s.ctx.connections.length&&!net.routes.some(t=>!t.path.length),'图外接口或零长度直连请用局部搜索');
-  const bound=q.region&&region(q.region);
+  const bound=q.region&&region(q.region,s.b.baseId);
   const nodes=net.machines.map(e=>{
     const d=definition(e),t=rect(e),hint=[t.x,t.y,e.rotation/90];
     const locked=!!s.ctx.locks[e.id]||e.definitionId==='loader_1'||e.definitionId==='unloader_1';
@@ -82,12 +82,12 @@ export async function optimize(s,q={}){
   assert(Number.isSafeInteger(rounds)&&rounds>0&&rounds<=128,'rounds 需要 1–128');
   assert(['auto','lns','cp-sat','route'].includes(q.method??'auto'),'未知求解方法');
   assert(!s.pending.length&&!s.orphans.length,'请先重连待接线路或处理孤线');
-  const box=q.region&&region(q.region),ids=q.ids&&new Set(q.ids);
+  const box=q.region&&region(q.region,s.b.baseId),ids=q.ids&&new Set(q.ids);
   if(ids)for(const id of ids)assert(Object.hasOwn(s.b.entities,id),'未知可移动设备 '+id);
   const network=extractNetwork(s.b);
   assert(network,'无法完整还原线路，请先修复缺口');
   const fixedNodes=network.machines.filter(e=>((ids&&!ids.has(e.id))||(box&&!inside(rect(e),box))));
-  const setting=conditions([s]),base=await measure(s,setting);
+  const setting=conditions([s]),base=s.last&&same(s.last.settings,setting)?s.last:await measure(s,setting);
   let best=base,attempts=[];
   const deadline=Date.now()+1000*(q.seconds??p.spec.seconds??90);
   for(let i=0;i<rounds&&Date.now()<deadline;i++){
@@ -120,11 +120,18 @@ export async function optimize(s,q={}){
       if(box)for(const e of values(trial.b)){
         if(!same(e,s.b.entities[e.id])&&!logistics(e))assert(inside(rect(e),box),'设备超出选区 '+e.id);
       }
+      if(box)for(const e of [...values(trial.b),...values(s.b)]){
+        if(logistics(e)&&!same(trial.b.entities[e.id],s.b.entities[e.id]))assert(inside(rect(e),box),'线路变化超出选区 '+e.id);
+      }
       if(q.size)assert(trial.ctx.size.every((v,i)=>v<=q.size[i]),'未达到指定场地');
       trial.ctx.locks=structuredClone(s.ctx.locks);sync(trial,p);validate(trial,p);
+      if(q.screen!==false){
+        record.screen=await screen(trial.b,p,trial.ctx);
+        if(record.screen&&!record.screen.pass)throw Error('短测未通过 '+record.screen.stopped.join());
+      }
       const m=await measure(trial,setting);
       record.delta=differences(best,m);record.pass=m.pass;
-      const reject=noRegression(base,m)||(s.baseline&&noRegression(s.baseline,m));
+      const reject=noRegression(best,m)||noRegression(base,m)||(s.baseline&&noRegression(s.baseline,m));
       if(reject)throw Error(reject);
       const score=a=>[a.space.area,a.logistics.length,a.powerKW,a.efficiency.blocked];
       const diff=score(m).map((n,i)=>n-score(best)[i]).find(x=>x!==0);
@@ -139,5 +146,5 @@ export async function optimize(s,q={}){
     }
   }
   s.iteration=(s.iteration??0)+attempts.length;s.last=best;
-  return {improved:best!==base,passed:best.pass,attempts,delta:differences(base,best),targets:best.targets,area:best.space.area};
+  return {improved:best!==base,passed:best.pass,attempts,issues:best.issues.filter(i=>i.severity!=='info'),delta:differences(base,best),targets:best.targets,area:best.space.area};
 }

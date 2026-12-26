@@ -47,3 +47,27 @@ export async function openGPU(log) {
     return null;
   }finally{clearTimeout(timer);}
 }
+
+// Exercise the bundled planner shader, including device creation and readback.
+// One fixed 1x1 node at (2,1), four rotations, no edges. A zeroed result fails.
+export async function probeGPU(open=openGPU){
+  const log={evaluations:0};
+  const gpu=await open(log);
+  if(!gpu)return {available:false,...log};
+  let available=false;
+  try{
+    const geometry=new Int32Array(4*80);
+    for(let i=0;i<4;i++){
+      geometry.set([1,1,-1],80*i);
+      geometry[80*i+40]=1;
+    }
+    const result=await gpu.backend.search({chains:1,geometry,
+      parameters:new Int32Array([1,0,4,4,2,17,8000,3,1,0]),
+      poses:new Int32Array([2,1,0]),edges:new Int32Array(1),overlaps:new Int32Array(1)});
+    const pose=result?.poses?.[0]?.[0];
+    available=result?.evaluations===2&&pose?.x===2&&pose.y===1;
+  }catch(error){log.fallbackReason=error.message;}
+  finally{gpu.close();}
+  if(!available)log.fallbackReason??='WebGPU 布局计算回读失败';
+  return {available,...log};
+}

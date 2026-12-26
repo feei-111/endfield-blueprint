@@ -1,3 +1,4 @@
+import {budget} from './cost.mjs';
 import * as E from './engine.mjs';
 import {availableParallelism} from 'node:os';
 import {Worker} from 'node:worker_threads';
@@ -5,6 +6,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {registry as r, definition, label, rect, flow, round, itemName, requireThat,checkCounts} from './planning.mjs';
 
 export function decode(text) {
+  text=text.replace(/^\uFEFF/,'');
   const b=E.decodeRemoteNativeBlueprint(JSON.parse(text));
   const parsed=E.parseBlueprintTransferText(text,r);
   requireThat(parsed && parsed.entityOrder.length===b.entityOrder.length,'网页导入校验失败');
@@ -111,7 +113,8 @@ export function inspect(b,p,ctx) {
     requireThat(!p.request.plan.targets.some(x=>x.itemId===entry.itemId),'不能直接外供成品 '+entry.name);
     requireThat(!p.allowed || p.allowed.includes(entry.itemId),'出现未允许的输入 '+entry.name);
   }
-  return {powerKW:power,counts};
+  const cost=budget(b,p.spec);
+  return {powerKW:power,counts,cost};
 }
 
 export async function simulate(b,p,ctx) {
@@ -123,7 +126,7 @@ async function simulateInspected(b,p,ctx,physical) {
   const report=await E.executeFactorioDenseBlueprint(r,{...ctx.run,blueprint:b,cycleSkip},undefined,2);
   const rate=id=>report.probes.find(x=>x.id===id)?.perMinute;
   const results=p.request.plan.targets.map(x=>({...flow(x),actual:round(rate(x.itemId))}));
-  const pass=E.meetsProductionTargets(p.request,report) && E.meetsOperatingLimits(ctx.supplyAudit,report)
+  const pass=report.status==='completed'&&report.observationSeconds===ctx.run.observationSeconds&&!report.diagnostics.some(t=>t.severity==='error')&&E.meetsProductionTargets(p.request,report) && E.meetsOperatingLimits(ctx.supplyAudit,report)
     && E.meetsReactorProduction(r,{seed:{network:{nodes:ctx.nodes}}},report);
   const problems=report.diagnostics.filter(d=>d.severity==='error').map(d=>d.message);
   requireThat(pass,'仿真未通过 '+report.status+' '+results.map(f=>f.name+' '+f.actual+'/'+f.perMinute).join('、')+' '+problems.slice(0,2).join(' '));
@@ -291,4 +294,17 @@ export async function verifyAll(b,p,ctx) {
   if(native.status==='rejected')throw native.reason;
   if(converted.status==='rejected')throw converted.reason;
   return {stats:native.value,game:converted.value};
+}
+
+// A short run can eliminate a stalled layout. It can never accept one.
+// Keep all warmup, warehouse and seed settings identical to final validation.
+export async function screen(b,p,ctx){
+  const run=ctx.run;
+  if(run.observationSeconds<=90||p.spec.screen===false)return;
+  inspect(b,p,ctx);
+  const report=await E.executeFactorioDenseBlueprint(r,{...run,blueprint:b,observationSeconds:60,
+    collectAnalysis:false,cycleSkip:false},undefined,2);
+  const stopped=p.request.plan.targets.filter(t=>t.perMinute>=2&&
+    report.probes.find(v=>v.id===t.itemId)?.amount===0).map(t=>itemName(t.itemId));
+  return {seconds:report.observationSeconds,stopped,pass:report.status==='completed'&&!stopped.length};
 }

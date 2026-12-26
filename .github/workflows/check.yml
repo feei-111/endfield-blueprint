@@ -10,7 +10,23 @@ permissions:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    name: Test ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-22.04, target: linux-x64}
+          - {os: ubuntu-22.04-arm, target: linux-arm64}
+          - {os: windows-2025, target: win32-x64}
+          - {os: windows-11-arm, target: win32-arm64}
+          - {os: macos-15, target: darwin-arm64}
+          - {os: macos-15-intel, target: darwin-x64}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: '1'
+      TARGET: ${{ matrix.target }}
+      MACOSX_DEPLOYMENT_TARGET: '13.0'
     steps:
       - uses: actions/checkout@v6
         with:
@@ -18,14 +34,60 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Check the bundled examples without optional dependencies
+      - uses: actions/setup-python@v6
+        if: matrix.target != 'win32-arm64'
+        with:
+          python-version: '3.12'
+      - name: Verify process architecture and optional dependencies
+        run: |
+          node -e "require('node:assert/strict').equal(process.platform+'-'+process.arch, process.env.TARGET)"
+          python --version
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install OR-Tools where a native wheel exists
+        if: matrix.target != 'win32-arm64'
+        run: python -m pip install --target .python -r requirements.txt
+      - name: Compile standalone solver and run CTest
+        run: |
+          cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release -DENDFIELD_PORTABLE=ON
+          cmake --build native/build --config Release --parallel 3
+          ctest --test-dir native/build -C Release --output-on-failure
+          cmake --install native/build --config Release --prefix bin/${{ matrix.target }}
+      - name: Verify solver discovery and probe WebGPU
+        run: |
+          node --input-type=module -e "import {doctor} from './scripts/doctor.mjs'; const d=await doctor(); console.log(d); if(!d.native.available || (!d.cpSat.available && d.platform!=='win32-arm64')) process.exitCode=1"
+      - name: Regression tests
+        run: npm test
+      - name: Check both construction phases and routing layers
+        run: node --test tools/walk/walk-plan.test.mjs
+      - name: Check the seven examples
         run: node tools/check-examples.mjs
-      - name: Install the optional CP-SAT solver
-        run: python3 -m pip install --target .python -r requirements.txt
-      - name: Test the solver and simulation
-        run: node --test --test-concurrency=1 scripts/test.mjs scripts/*.test.mjs
-      - name: Build portable archives
-        run: python3 tools/package.py
+      - name: Test a standalone installation in a path containing Chinese and spaces
+        run: |
+          python tools/package.py --platform ${{ matrix.target }}
+          python tools/test-package.py ${{ matrix.target }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.target }}
+          path: bin/${{ matrix.target }}/endfield-geometry*
+          if-no-files-found: error
+
+  package:
+    needs: verify
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v8
+        with:
+          path: bin
+      - name: Assemble and recheck the universal ZIP
+        run: |
+          python3 tools/package.py --universal
+          python3 tools/test-package.py linux-x64
       - uses: actions/upload-artifact@v7
         with:
           name: endfield-blueprint

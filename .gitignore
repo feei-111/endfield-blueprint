@@ -22,3 +22,8 @@ Thumbs.db
 .idea/
 .vscode/
 .playwright-mcp/
+
+# Native build output
+/native/build/
+/tests/fixtures/**/geometry-recheck.json
+/bin/

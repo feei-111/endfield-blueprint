@@ -1,0 +1,64 @@
+{
+  "source": "blueprint.json",
+  "constraints": "constraints.json",
+  "diagnostic": false,
+  "field": {
+    "miner_2": 30,
+    "miner_3": 6,
+    "miner_4": 30,
+    "water_pump_1": 31,
+    "gas_pump_1": 17
+  },
+  "emergencySeconds": 1800,
+  "observe": 600,
+  "warmup": 900,
+  "rebuild": [
+    "铜封明壤元件",
+    "铜封重装组件",
+    "辉铜能量块"
+  ],
+  "startup": {
+    "seconds": 900,
+    "items": [
+      "赤铜块",
+      "息壤",
+      "分离芯",
+      "衡铜",
+      "衡息壤",
+      "致密源石粉末"
+    ],
+    "pause": [
+      "R-in0",
+      "R-in1",
+      "R-in2",
+      "R-in3",
+      "R-in4",
+      "R-in5",
+      "R-in6",
+      "R-in7",
+      "装备-key",
+      "装备-xi",
+      "N-t0",
+      "N-b0",
+      "N-t1",
+      "N-b1",
+      "N-t2",
+      "N-b2",
+      "N-t3",
+      "N-b3",
+      "N-t4",
+      "N-b4",
+      "M-t0",
+      "M-t1",
+      "M-t2",
+      "M-t3",
+      "M-t4",
+      "M-b0",
+      "M-b1",
+      "M-b2",
+      "M-b3",
+      "M-b4"
+    ],
+    "continuous": true
+  }
+}

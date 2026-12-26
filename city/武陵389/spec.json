@@ -1,0 +1,15 @@
+{
+  "source": "blueprint.json",
+  "constraints": "constraints.json",
+  "board": [
+    80,
+    80
+  ],
+  "attempts": 1,
+  "seconds": 1,
+  "seed": 101,
+  "islands": true,
+  "islandArea": 300,
+  "clearance": 0,
+  "gasClear": true
+}

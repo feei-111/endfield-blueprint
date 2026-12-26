@@ -7,7 +7,7 @@ const names=flows=>flows.map(f=>itemName(f.itemId)+' '+round(f.perMinute)).join(
 const list=a=>a.length?a.map(s=>'<li>'+esc(s)+'</li>').join(''):'';
 const text=(x,y,s,size=11,fill='#1d333b')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+fill+'" text-anchor="middle" dominant-baseline="central">'+esc(s)+'</text>';
 
-function drawEntity(e,n) {
+export function drawEntity(e,n) {
   const d=definition(e),name=label(d),box=rect(e);
   const x=box.x*36,y=box.y*36,w=box.width*36,h=box.height*36;
   const small=box.width===1&&box.height===1;
@@ -62,11 +62,11 @@ export function render(b,report,ctx) {
     return '<tr>'+values.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>';
   }).join('');
   const t=report.exchange;
-  const status=t.simulated?'交换文件在相同外部供料条件下通过回读仿真。':t.supplement?.passed?'交换文件需另补启动物料或外部暗管供料，补齐后回读仿真达标。':t.geometry?'交换文件仅通过布局回读，复测未达标。请使用原生文件。':'未生成可核对布局的交换文件。';
+  const status=report.regional?'原生文件已通过区域联测。交换文件未做区域仿真，请按表复核供料和启动物料。':t.simulated?'交换文件在相同外部供料条件下通过回读仿真。':t.supplement?.passed?'交换文件需另补启动物料或外部暗管供料，补齐后回读仿真达标。':t.geometry?'交换文件仅通过布局回读，复测未达标。请使用原生文件。':'未生成可核对布局的交换文件。';
   const startup=report.startup.map(s=>(s.device??s.entityId)+' ('+s.x+', '+s.y+') · '+s.name+' × '+s.count);
   const links=report.connections.map(c=>(c.direction==='input'?'接入':'送出')+itemName(c.itemId)+' ('+c.position.x+', '+c.position.y+') '+directions[c.edge]+'侧');
   const waste=report.ports.filter(q=>q.role==='byproduct').map(q=>'处理'+q.name+' '+q.actual+'/min · ('+q.x+', '+q.y+')');
-  const flows=report.inputs.map(q=>q.name+' · 计划 '+q.perMinute+' / 实测 '+q.actual);
+  const flows=report.regional?Object.entries(ctx.pulls).map(([k,v])=>k+' · '+v):report.inputs.map(q=>q.name+' · 计划 '+q.perMinute+' / 实测 '+q.actual);
   const sources=report.ports.filter(q=>q.role==='supply' && b.entities[q.entityId].definitionId.startsWith('udpipe_unloader_'));
   const pipes=sources.map(q=>{
     const rates=report.streams.filter(s=>s.entityId===q.entityId).map(s=>s.perMinute);
@@ -98,13 +98,13 @@ footer{padding-top:16px;color:#4f666b} .detail{overflow:auto;margin-top:18px}
 <div id="map"><svg viewBox="-30 -30 ${w+48} ${h+48}" xmlns="http://www.w3.org/2000/svg">${grid}</svg></div>
 <div id="info">选择设备查看坐标、旋转角度与物流方向。</div>
 <small>左上格为 (0, 0)，向右为 X 正向，向下为 Y 正向。白色箭头为输入，深色箭头为输出。外部存取线不计入占地。</small></section>
-<aside><h2>实测产出 · 每分钟</h2><ul>${list(report.targets.map(q=>q.name+' × '+q.actual+'　目标 '+q.perMinute))}</ul>
-<h2>输入 · 每分钟</h2><ul>${list(flows)}</ul>
+<aside><h2>${report.regional?'区域合计':'实测产出'} · 每分钟</h2><ul>${list(report.targets.map(q=>q.name+' × '+q.actual+'　目标 '+q.perMinute))}</ul>
+<h2>${report.regional?'本地取货与暗管':'输入'} · 每分钟</h2><ul>${list(flows)}</ul>
 <h2>接线与启动</h2><ul>${list([report.bus,'接入外部电网',...pipes,...valves,...links,...waste,...startup].filter(Boolean))}</ul>
-<small>仿真假定外部持续供料、供电充足，检查了供电桩覆盖。预热 ${report.warmup} 秒，观测 ${report.observed} 秒。输入实测包含设备和物流缓存变化。</small>
+<small>${report.regional?'按区域供给和共享库存联测，假定电力充足，':'仿真假定外部持续供料、供电充足，'}检查了供电桩覆盖。预热 ${report.warmup} 秒，观测 ${report.observed} 秒。输入实测包含设备和物流缓存变化。</small>
 <p>${esc(status)}</p><small>AKE 文件无法保留全部设置，详见验收明细。游戏内分享码需在游戏中创建。</small></aside></main>
 <section class="detail"><h2>设备清单</h2><p>${esc(Object.entries(report.counts).map(([k,v])=>k+' × '+v).join('　'))}</p>
-<table><thead><tr><th>左上格</th><th>设备</th><th>占地</th><th>旋转</th><th>用途</th><th>计划输入 / 分</th><th>计划输出 / 分</th></tr></thead><tbody>${steps}</tbody></table></section>
+<table><thead><tr><th>左上格</th><th>设备</th><th>占地</th><th>旋转</th><th>用途</th><th>${report.regional?'实测':'计划'}输入 / 分</th><th>${report.regional?'实测':'计划'}输出 / 分</th></tr></thead><tbody>${steps}</tbody></table></section>
 <footer>IndustrialPlanner · ${report.revision.slice(0,8)}　/　${esc(report.engine)} · ${report.ticksPerSecond} tick/s</footer>
 <script>
 const svg=document.querySelector('svg');

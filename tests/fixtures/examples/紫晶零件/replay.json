@@ -1,0 +1,182 @@
+{
+  "revision": "46b0491749740b232f9bc352a1990c6135a6c1b1",
+  "spec": {
+    "targets": {
+      "紫晶零件": 30
+    }
+  },
+  "context": {
+    "run": {
+      "engine": {
+        "kind": "factorio-dense",
+        "ticksPerSecond": 2
+      },
+      "scene": {
+        "externalEntities": [],
+        "externalSlotLinks": [],
+        "initialSlots": [
+          {
+            "entityId": "eda-source-2",
+            "storageGroupId": "unloader_buffer",
+            "slotId": "slot_1",
+            "itemType": "item_quartz_sand",
+            "count": 1,
+            "ignoreStock": true
+          }
+        ],
+        "scheduledSlots": [],
+        "powerMode": "infinite"
+      },
+      "probes": [
+        {
+          "id": "item_glass_cmpt",
+          "itemId": "item_glass_cmpt",
+          "direction": "input",
+          "entityIds": [
+            "eda-output-3"
+          ]
+        },
+        {
+          "id": "stash-submit:eda-output-3",
+          "entityIds": [
+            "eda-output-3"
+          ],
+          "itemId": "item_glass_cmpt",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:0",
+          "entityIds": [
+            "eda-source-2"
+          ],
+          "itemId": "item_quartz_sand",
+          "direction": "output"
+        },
+        {
+          "id": "boundary:1",
+          "entityIds": [
+            "eda-output-3"
+          ],
+          "itemId": "item_glass_cmpt",
+          "direction": "input"
+        }
+      ],
+      "warmupSeconds": 180,
+      "observationSeconds": 300,
+      "inventorySampleCount": 9,
+      "maxWallTimeMs": 120000,
+      "collectAnalysis": true,
+      "activeActivityIds": []
+    },
+    "nodes": [
+      {
+        "entity": {
+          "id": "eda-device-1"
+        },
+        "inputs": [
+          {
+            "itemId": "item_quartz_sand",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_quartz_glass",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_furnace_quartz_glass_from_quartz_sand_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-device-0"
+        },
+        "inputs": [
+          {
+            "itemId": "item_quartz_glass",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_input_buffer"
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "itemId": "item_glass_cmpt",
+            "perMinute": 30,
+            "storageGroupIds": [
+              "item_output_buffer"
+            ]
+          }
+        ],
+        "recipeId": "r_component_glass_cmpt_from_quartz_glass_basic",
+        "purpose": "production"
+      },
+      {
+        "entity": {
+          "id": "eda-source-2"
+        },
+        "inputs": [],
+        "outputs": [
+          {
+            "itemId": "item_quartz_sand",
+            "perMinute": 30
+          }
+        ],
+        "recipeId": null,
+        "purpose": "supply"
+      },
+      {
+        "entity": {
+          "id": "eda-output-3"
+        },
+        "inputs": [
+          {
+            "itemId": "item_glass_cmpt",
+            "perMinute": 30
+          }
+        ],
+        "outputs": [],
+        "recipeId": null,
+        "purpose": "product"
+      }
+    ],
+    "connections": [],
+    "boundaries": [
+      {
+        "id": "boundary:0",
+        "entityId": "eda-source-2",
+        "role": "supply",
+        "itemId": "item_quartz_sand",
+        "name": "紫晶矿",
+        "perMinute": 30
+      },
+      {
+        "id": "boundary:1",
+        "entityId": "eda-output-3",
+        "role": "product",
+        "itemId": "item_glass_cmpt",
+        "name": "紫晶零件",
+        "perMinute": 30
+      }
+    ],
+    "size": [
+      6,
+      8
+    ],
+    "supplyAudit": {
+      "operatingLimits": [],
+      "splitterCount": 0,
+      "bufferedAdmissions": 0,
+      "startupProduction": [],
+      "startupStorage": []
+    }
+  }
+}

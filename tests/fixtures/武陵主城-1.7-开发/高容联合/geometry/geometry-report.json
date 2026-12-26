@@ -1,0 +1,210 @@
+{
+  "stage": 2,
+  "pass": false,
+  "geometryPass": true,
+  "productionVerified": false,
+  "source": "../process.json",
+  "board": [
+    80,
+    80
+  ],
+  "options": {
+    "base": "wuling_protocol_core",
+    "targets": {
+      "重息壤": 48,
+      "灼铜零件": 6,
+      "优质芽针针剂": 3,
+      "铜封重装组件": 30,
+      "铜封明壤元件": 30,
+      "辉铜能量块": 60
+    },
+    "allWithin": [
+      80,
+      80
+    ],
+    "maxResources": {
+      "赤铜矿": 600,
+      "清水": "infinite",
+      "惰气": 80,
+      "息壤气": 250,
+      "沉积酸": "infinite",
+      "源矿": 600
+    },
+    "required": {
+      "magic_balancer_1_xiranite_enr": 5,
+      "magic_balancer_1_copper_enr": 1,
+      "gas_reactor_gas_copper_bright_clear_1": 1,
+      "tools_proc_battery_6_1": 1
+    },
+    "equipment": {
+      "recipe": "winder_equip_script_4_3",
+      "limit": 30
+    },
+    "exactCounts": {
+      "power_sta_1": 1,
+      "xiranite_oven_1": 14
+    },
+    "board": [
+      80,
+      80
+    ],
+    "lock": [
+      "core"
+    ],
+    "attempts": 350,
+    "seconds": 45,
+    "seed": 101,
+    "islands": true,
+    "islandArea": 300,
+    "clearance": 0,
+    "gasClear": true
+  },
+  "network": {
+    "entities": 2643,
+    "devices": 406,
+    "tracks": 2237,
+    "edges": 351,
+    "formations": 6,
+    "outside": 481,
+    "occupied": 6143
+  },
+  "solver": {
+    "attempts": 350,
+    "beforeAccess": 71,
+    "capacity": {
+      "feasible": false,
+      "overloaded": 1681,
+      "tested": 2874,
+      "worstDeficit": 17,
+      "worst": {
+        "after": 15,
+        "available": 12,
+        "axis": "y",
+        "edges": [
+          "edge-16",
+          "edge-18",
+          "edge-20",
+          "edge-22",
+          "edge-24",
+          "edge-28",
+          "edge-29",
+          "edge-30",
+          "edge-35",
+          "edge-36",
+          "edge-37",
+          "edge-38",
+          "edge-39",
+          "edge-201",
+          "edge-253",
+          "edge-254",
+          "edge-256",
+          "edge-258",
+          "edge-262",
+          "edge-263",
+          "edge-299",
+          "edge-301",
+          "edge-302",
+          "edge-337",
+          "edge-339",
+          "edge-341",
+          "edge-343",
+          "edge-345",
+          "edge-348"
+        ],
+        "kind": "belt",
+        "missing": 17,
+        "required": 29,
+        "side": "upper",
+        "slots": [
+          5,
+          14,
+          31,
+          32,
+          36,
+          37,
+          38,
+          39,
+          52,
+          53,
+          78,
+          79
+        ]
+      }
+    },
+    "connectivityTests": 20019,
+    "disconnected": 14,
+    "estimatedDistance": 3400,
+    "found": true,
+    "groups": 216,
+    "initialDistance": 3168,
+    "tests": 63542464,
+    "widthCandidates": 10,
+    "widthRejected": 10,
+    "elapsedMs": 2777
+  },
+  "checks": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 80,
+      "height": 80,
+      "area": 6400
+    },
+    "moved": 401,
+    "rotated": 118,
+    "locked": 1,
+    "placementErrors": 0,
+    "unpowered": 0,
+    "powered": 147,
+    "gas": 15,
+    "formations": 6,
+    "crossings": 29,
+    "slotLinks": 105,
+    "verifiedRoundTrip": true,
+    "pending": 311,
+    "direct": 40,
+    "reserved": 567,
+    "distance": 3400,
+    "limits": [
+      {
+        "name": "武陵城",
+        "deviceCount": 337,
+        "pressure": 406,
+        "deviceCountContributingBaseIds": [
+          "wuling_protocol_core"
+        ],
+        "pressureContributingBaseIds": [
+          "wuling_protocol_core"
+        ],
+        "id": "map02_lv002",
+        "deviceCountLimit": 608,
+        "pressureLimit": 1280
+      }
+    ],
+    "outside": 0,
+    "disconnected": 14,
+    "disconnectedIds": [
+      "edge-65",
+      "edge-75",
+      "edge-78",
+      "edge-201",
+      "edge-206",
+      "edge-253",
+      "edge-254",
+      "edge-256",
+      "edge-258",
+      "edge-262",
+      "edge-263",
+      "edge-73",
+      "edge-80",
+      "edge-82"
+    ]
+  },
+  "widthPass": false,
+  "reason": "存在必经截面过窄，需重新摆位",
+  "nextStage": {
+    "pendingRouting": 311,
+    "directConnections": 40,
+    "routeWork": "phase-3"
+  }
+}

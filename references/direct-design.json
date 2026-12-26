@@ -1,0 +1,16 @@
+[
+{"op":"new","spec":{"targets":{"紫晶零件":30},"onlyInputs":["紫晶矿"],"maxSize":[10,15],"options":{"warehousePortPlacement":"any"}}},
+{"op":"add","id":"mine","x":0,"y":0,"type":"unloader_1","item":"紫晶矿"},
+{"op":"add","id":"pickup","x":5,"y":0,"type":"unloader_1","item":"紫晶纤维"},
+{"op":"add","id":"ore","x":0,"y":2,"type":"furnance_1"},
+{"op":"add","id":"part","x":5,"y":2,"type":"cmpt_mc_1"},
+{"op":"add","id":"store","x":0,"y":6,"type":"storager_1"},
+{"op":"add","id":"goal","x":5,"y":6,"type":"storager_1"},
+{"op":"add","id":"pole","x":3,"y":7,"type":"power_diffuser_1"},
+{"op":"connect","from":"mine","to":"ore"},
+{"op":"connect","from":"pickup","to":"part"},
+{"op":"connect","from":"part","to":"goal"},
+{"op":"connect","from":"ore","to":"store"},
+{"op":"direct","store":"store","pickup":"pickup","item":"紫晶纤维"},
+{"op":"simulate"}
+]

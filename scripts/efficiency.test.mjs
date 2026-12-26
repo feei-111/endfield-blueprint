@@ -1,0 +1,153 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {mkdtempSync,rmSync,existsSync,writeFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {assemble} from './modules.mjs';
+import {prepare} from './planning.mjs';
+import {open,read} from './design-state.mjs';
+import {change,edit,automate} from './design.mjs';
+import {compact} from './compact.mjs';
+import {screen} from './verify.mjs';
+import {readPart,listParts} from './parts.mjs';
+import {regionCommand,simulateRegion} from './region.mjs';
+
+const ref=name=>fileURLToPath(new URL('../references/'+name,import.meta.url));
+const spec={targets:{紫晶零件:30},onlyInputs:['紫晶矿'],maxSize:[8,15],maxPower:30,exactCounts:{精炼炉:1,供电桩:1}};
+const block={op:'configure',id:'a0',config:{'portGroups[0].ports[1].acceptRule':{base:{kind:'none'},exclude:[]}}};
+function setup(t){
+  const dir=mkdtempSync(join(tmpdir(),'ef-feedback-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const path=join(dir,'session.json'),source=join(dir,'blueprint.json');
+  const plan=prepare(spec),a=assemble(plan);
+  writeFileSync(source,a.saved);
+  const start={op:'open',source,spec};
+  const use=async(...ops)=>(await edit(path,JSON.stringify(ops))).results.at(-1).value;
+  return {dir,path,start,use,plan,a};
+}
+test('简报折叠回执，显式详情仍完整，分字段分页与上下游查询',async t=>{
+  const {path,use}=setup(t);
+  const full=await edit(path,ref('bottle-design.json'));
+  const summary=compact('edit',full);
+  assert.equal(summary.results.length,1);
+  assert.equal(summary.results[0].value.targets[0].actual,30);
+  assert.ok(JSON.stringify(summary).length<JSON.stringify(full).length/5);
+  const detail=await edit(path,'{"op":"devices","id":"shape","detail":true}');
+  assert.equal(compact('edit',detail).results[0].value[0].ports.length,6);
+  const q={op:'devices',related:'shape',direction:'up',limit:1,fields:['id','measured.work']};
+  const one=await use(q),two=await use({...q,offset:one.next});
+  assert.equal(one.total,2);assert.notEqual(one.items[0].id,two.items[0].id);
+  assert.equal(one.items[0]['measured.work'],1);
+  const space=await use({op:'space',section:'rectangles',fields:['area'],limit:2});
+  assert.ok(space.total>=space.items.length);
+  await assert.rejects(use({...q,limit:-1}),/limit/);
+});
+test('自动修复筛选冲突，短测后完整验收，保留锁与线路 ID，追踪版本增量',async t=>{
+  const {path,use,start}=setup(t);
+  const old=await use(start,block,{op:'lock',ids:['a0','in0']},{op:'diagnose'});
+  assert.equal(old.issues[0].action,'repair-port');
+  const issues=await use({op:'issues',code:'port-conflict',region:[0,0,3,5],fields:['line','port','position.x']});
+  assert.equal(issues.items[0].line,'wire-1');assert.equal(issues.items[0]['position.x'],0);
+  const reply=await use({op:'repair',rounds:1});
+  assert.equal(reply.result.attempts[0].screen.seconds,60);
+  assert.equal(read(path).last.observed,300);
+  const delta=await use({op:'changes',since:1});
+  assert.equal(delta.records[0].delta.targets[0].delta,30);
+  assert.ok(delta.records[0].lines.includes('wire-1'));
+  assert.equal(read(path).b.entities.a0.config['portGroups[0].ports[1].acceptRule'].base.kind,'none');
+  await assert.rejects(edit(path,'{"revision":1,"ops":[{"op":"read"}]}'),/版本冲突/);
+});
+test('缺电恢复、锁定拒绝与待接线路重新布线',async t=>{
+  const {path,start,use}=setup(t);
+  await use(start,{op:'simulate'});
+  const fix=await use({op:'move',id:'power',x:0,y:13},{op:'repair'});
+  assert.equal(fix.result.passed,true);
+  const link=await use({op:'disconnect',id:'wire-1',pending:true},{op:'repair'});
+  assert.equal(link.result.passed,true);
+  assert.ok(read(path).lines.some(l=>l.id==='wire-1'));
+  await use({op:'move',id:'power',x:0,y:13},{op:'lock',id:'power'});
+  const bad=await use({op:'repair',rounds:1});
+  assert.equal(bad.result.passed,false);
+  assert.equal(read(path).b.entities.power.position.y,13);
+});
+test('供电桩被删后重新放置，未改变上限或产量',async t=>{
+  const {path,start,use}=setup(t);
+  await use(start,{op:'delete',id:'power'});
+  const m=await use({op:'repair',rounds:1});
+  assert.equal(m.result.passed,true);
+  assert.equal(read(path).last.powerKW,30);
+});
+test('直接改造、模块记录与两次拼接，断带补格和整条缺线恢复',async t=>{
+  const {path,dir,use}=setup(t);
+  const ops=read(ref('direct-design.json'));
+  const v=await use(...ops);
+  assert.equal(v.targets[0].actual,30);
+  const s=read(path);
+  assert.ok(!s.b.entities.pickup&&!s.b.entities.store&&s.lines.some(l=>l.from==='ore'&&l.to==='part'));
+  for(const from of ['mine','ore']){
+    const trial=structuredClone(s.b);
+    const line=s.lines.find(l=>l.from===from),id=line.cells[Math.floor(line.cells.length/2)];
+    delete trial.entities[id];trial.entityOrder=trial.entityOrder.filter(x=>x!==id);
+    const source=join(dir,from+'.json');
+    writeFileSync(source,JSON.stringify(trial));
+    const state=open({source,spec:s.spec});
+    const {result}=await change(state,{op:'repair',rounds:1});
+    assert.equal(result.passed,true);assert.equal(result.targets[0].actual,30);
+    assert.equal(result.attempts[0].fixes[0].method,from==='mine'?'restore-leg':'fill-gap');
+  }
+  const library=join(dir,'parts');
+  await use({op:'learn',name:'紫晶',library});
+  assert.ok(readPart('紫晶',library).recipes.length);
+  assert.equal(listParts(library,'紫晶').length,1);
+  const merge={op:'merge',name:'紫晶',library};
+  const two=await edit(join(dir,'double.json'),JSON.stringify([{op:'new',spec:{...s.spec,targets:{紫晶零件:60},maxSize:[16,9]}},
+    {...merge,prefix:'left-'},{...merge,prefix:'right-',x:8},{op:'simulate'}]));
+  assert.equal(two.results.at(-1).value.targets[0].actual,60);
+  await assert.rejects(use({...merge,prefix:'other-'}),/重叠|碰撞|同层/);
+});
+test('禁止拆除锁定的储存箱、错接物料及自动导出未通过方案',async t=>{
+  const {path,use,dir}=setup(t);
+  const ops=read(ref('direct-design.json')),pair=ops.at(-2);
+  await use(...ops.slice(0,-2));
+  await assert.rejects(use({...pair,item:'赤铜矿'}),/物料/);
+  await use({op:'lock',id:'store'});
+  await assert.rejects(use(pair),/锁定/);
+  const out=join(dir,'reject');
+  const report=await automate(path,out,JSON.stringify({pairs:[pair],rounds:1}));
+  assert.equal(report.pass,false);assert.equal(existsSync(join(out,'blueprint.json')),false);
+});
+test('短测能剔除停产方案，可关闭，区域重组与区域查询',async t=>{
+  const {plan,a,dir}=setup(t);
+  const b=JSON.parse(a.saved);
+  Object.assign(b.entities.a0.config,block.config);
+  assert.equal((await screen(b,plan,a.context)).pass,false);
+  assert.equal(await screen(b,{...plan,spec:{screen:false}},a.context),undefined);
+  const out=join(dir,'rebuilt'),input=read(ref('rebuild.json'));
+  const f=join(dir,'two.json');
+  writeFileSync(f,JSON.stringify({...input,observe:120,warmup:300}));
+  const report=await regionCommand('make',f,out);
+  assert.equal(report.area,4283);assert.equal(report.deliveries.passed,12);
+  assert.ok(report.pass&&report.direct.重息壤.consumed===24);
+  assert.equal(report.direct.晦状赤铜.pull,0);
+  const m=await regionCommand('query',out,'{"section":"devices","id":"M-dark-craft","fields":["outputs"]}');
+  assert.equal(m.items[0].outputs[0].perMinute,30);
+  const docs=[1,2].map(i=>read(join(out,'base-'+i,'blueprint.json')));
+  assert.throws(()=>simulateRegion({...input,direct:{赤铜块:30}},docs),/直供/);
+  assert.throws(()=>simulateRegion({...input,resources:{息壤:60}},docs),/自然资源/);
+  assert.throws(()=>simulateRegion({...input,maxPower:1},docs),/功率/);
+  const corrupted=structuredClone(docs);
+  corrupted[1].entities['M-feed0'].config['storageSlotGroups[0].slots[0].ignoreStock']=true;
+  assert.throws(()=>simulateRegion(input,corrupted),/无限/);
+});
+test('从需求创建两基地，禁止无限中间物，净入仓实测与供料不足',async t=>{
+  const {dir}=setup(t),out=join(dir,'two');
+  const result=await regionCommand('make',ref('two-bases.json'),out);
+  assert.ok(result.pass);
+  assert.equal(result.rates.紫晶零件,30);
+  assert.equal((await regionCommand('check',out)).pass,true);
+  const docs=[1,2].map(i=>read(join(out,'base-'+i,'blueprint.json')));
+  const spec=read(join(out,'region.json'));
+  spec.resources.紫晶矿=10;
+  assert.equal(simulateRegion(spec,docs).pass,false);
+});

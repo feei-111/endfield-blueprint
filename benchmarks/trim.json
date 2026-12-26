@@ -1,0 +1,394 @@
+{
+  "pass": true,
+  "objective": "devices",
+  "before": {
+    "devices": 432,
+    "pressure": 955,
+    "cap": 608,
+    "reserved": 216,
+    "available": 392,
+    "over": 40,
+    "effort": 11155,
+    "placements": 513,
+    "beltBridges": 100,
+    "pipeBridges": 11,
+    "adjacentBridges": 46,
+    "longestRun": 4,
+    "selfCrossings": 3,
+    "bends": 607,
+    "strokes": 935,
+    "tiles": 2269,
+    "detour": 342,
+    "singles": 32,
+    "doubles": 0,
+    "poles": 35,
+    "boxes": 32
+  },
+  "runs": [
+    {
+      "cost": {
+        "devices": 432,
+        "pressure": 955,
+        "cap": 608,
+        "reserved": 216,
+        "available": 392,
+        "over": 40,
+        "effort": 11155,
+        "placements": 513,
+        "beltBridges": 100,
+        "pipeBridges": 11,
+        "adjacentBridges": 46,
+        "longestRun": 4,
+        "selfCrossings": 3,
+        "bends": 607,
+        "strokes": 935,
+        "tiles": 2269,
+        "detour": 342,
+        "singles": 32,
+        "doubles": 0,
+        "poles": 35,
+        "boxes": 32
+      },
+      "op": "original"
+    },
+    {
+      "cost": {
+        "devices": 405,
+        "pressure": 907,
+        "cap": 608,
+        "reserved": 216,
+        "available": 392,
+        "over": 13,
+        "effort": 10332,
+        "placements": 486,
+        "beltBridges": 73,
+        "pipeBridges": 11,
+        "adjacentBridges": 23,
+        "longestRun": 3,
+        "selfCrossings": 0,
+        "bends": 628,
+        "strokes": 956,
+        "tiles": 2282,
+        "detour": 332,
+        "singles": 32,
+        "doubles": 0,
+        "poles": 35,
+        "boxes": 32
+      },
+      "op": "route",
+      "seed": 7,
+      "stats": {
+        "initial": 30697,
+        "iterations": 160000,
+        "score": 26746
+      }
+    },
+    {
+      "cost": {
+        "devices": 391,
+        "pressure": 896,
+        "cap": 608,
+        "reserved": 216,
+        "available": 392,
+        "over": 0,
+        "effort": 10588,
+        "placements": 472,
+        "beltBridges": 73,
+        "pipeBridges": 14,
+        "adjacentBridges": 24,
+        "longestRun": 3,
+        "selfCrossings": 0,
+        "bends": 650,
+        "strokes": 978,
+        "tiles": 2420,
+        "detour": 358,
+        "singles": 26,
+        "doubles": 0,
+        "poles": 29,
+        "boxes": 30
+      },
+      "op": "simplify",
+      "changes": [
+        {
+          "op": "bypass",
+          "ids": [
+            "ore0-sp2",
+            "ore1-sp2",
+            "ore2-sp2",
+            "ore3-sp2",
+            "ore4-sp2",
+            "ore5-sp2",
+            "ore6-sp2"
+          ]
+        },
+        {
+          "op": "share-storage",
+          "removed": "XB70",
+          "retained": "滤-B"
+        },
+        {
+          "op": "share-storage",
+          "removed": "丙-dense2-out",
+          "retained": "装备-box"
+        },
+        {
+          "op": "remove-pole",
+          "removed": "eastpole0"
+        },
+        {
+          "op": "remove-pole",
+          "removed": "centerpole1"
+        },
+        {
+          "op": "remove-pole",
+          "removed": "centerpole11"
+        },
+        {
+          "op": "remove-pole",
+          "removed": "centerpole4"
+        },
+        {
+          "op": "share-power",
+          "removed": "lowerpole6",
+          "retained": "lowerpole1",
+          "position": {
+            "x": 48,
+            "y": 77
+          }
+        },
+        {
+          "op": "share-power",
+          "removed": "lowerpole5",
+          "retained": "lowerpole3",
+          "position": {
+            "x": 27,
+            "y": 70
+          }
+        },
+        {
+          "op": "share-single",
+          "removed": "H-S-gas",
+          "retained": "M-M-s-g1",
+          "item": "item_gas_xiranite",
+          "load": 24,
+          "capacity": 120
+        },
+        {
+          "op": "share-single",
+          "removed": "N-sM-g1",
+          "retained": "N-M-g1",
+          "item": "item_gas_xiranite",
+          "load": 36,
+          "capacity": 120
+        },
+        {
+          "op": "share-single",
+          "removed": "H-fuel",
+          "retained": "H-E-gas",
+          "item": "item_gas_xiranite",
+          "load": 12,
+          "capacity": 120
+        },
+        {
+          "op": "share-single",
+          "removed": "XG76",
+          "retained": "N-M-g1",
+          "item": "item_gas_xiranite",
+          "load": 72,
+          "capacity": 120
+        },
+        {
+          "op": "share-single",
+          "removed": "RG-s",
+          "retained": "火-gas",
+          "item": "item_gas_xiranite",
+          "load": 24,
+          "capacity": 120
+        },
+        {
+          "op": "share-single",
+          "removed": "M-M-s-g1",
+          "retained": "火-gas",
+          "item": "item_gas_xiranite",
+          "load": 48,
+          "capacity": 120
+        }
+      ],
+      "alternatives": {
+        "single": 12,
+        "dual": 2
+      }
+    },
+    {
+      "cost": {
+        "devices": 389,
+        "pressure": 889,
+        "cap": 608,
+        "reserved": 216,
+        "available": 392,
+        "over": 0,
+        "effort": 10458,
+        "placements": 469,
+        "beltBridges": 71,
+        "pipeBridges": 13,
+        "adjacentBridges": 19,
+        "longestRun": 3,
+        "selfCrossings": 0,
+        "bends": 648,
+        "strokes": 976,
+        "tiles": 2414,
+        "detour": 350,
+        "singles": 26,
+        "doubles": 0,
+        "poles": 29,
+        "boxes": 30
+      },
+      "op": "route",
+      "seed": 13,
+      "stats": {
+        "initial": 27584,
+        "iterations": 160000,
+        "score": 27170
+      },
+      "screen": {
+        "pass": true,
+        "maintenance": [
+          60,
+          60
+        ],
+        "short": [],
+        "power": true
+      }
+    }
+  ],
+  "settings": {
+    "storage": true,
+    "maxDevices": 392,
+    "reservedDevices": 216,
+    "lock": [
+      "core"
+    ],
+    "simple": true,
+    "seed": 7,
+    "seedStep": 6,
+    "rounds": 2,
+    "ms": 20000,
+    "iterations": 160000,
+    "rates": {
+      "ore0-water": 60,
+      "ore1-water": 60,
+      "ore2-water": 60,
+      "ore3-water": 60,
+      "ore4-water": 60,
+      "ore5-water": 60,
+      "ore6-water": 60,
+      "炉1LW": 90,
+      "炉1RW": 90,
+      "炉1gas": 6,
+      "炉2LW": 90,
+      "炉2RW": 90,
+      "炉2gas": 6,
+      "炉3LW": 90,
+      "炉3RW": 90,
+      "炉3gas": 6,
+      "RG-s": 18,
+      "火-gas": 6,
+      "火-gas2": 36,
+      "FG": 15,
+      "XG70": 36,
+      "H-E-gas": 6,
+      "H-S-gas": 6,
+      "H-fuel": 6,
+      "H-s-fuel": 6,
+      "M-M-g1": 18,
+      "M-M-s-g1": 18,
+      "N-M-g1": 18,
+      "N-sM-g1": 18,
+      "XG76": 36,
+      "火-acid": 6,
+      "针-udpipe_unloader_1:1": 29
+    }
+  },
+  "flowBounds": {
+    "ore0-water": 60,
+    "ore1-water": 60,
+    "ore2-water": 60,
+    "ore3-water": 60,
+    "ore4-water": 60,
+    "ore5-water": 60,
+    "ore6-water": 60,
+    "炉1LW": 90,
+    "炉1RW": 90,
+    "炉1gas": 6,
+    "炉2LW": 90,
+    "炉2RW": 90,
+    "炉2gas": 6,
+    "炉3LW": 90,
+    "炉3RW": 90,
+    "炉3gas": 6,
+    "RG-s": 18,
+    "火-gas": 6,
+    "火-gas2": 36,
+    "FG": 15,
+    "XG70": 36,
+    "H-E-gas": 6,
+    "H-S-gas": 6,
+    "H-fuel": 6,
+    "H-s-fuel": 6,
+    "M-M-g1": 18,
+    "M-M-s-g1": 18,
+    "N-M-g1": 18,
+    "N-sM-g1": 18,
+    "XG76": 36,
+    "火-acid": 6,
+    "针-udpipe_unloader_1:1": 29
+  },
+  "measured": {
+    "rates": {
+      "铜封重装组件": 30,
+      "辉铜能量块": 60,
+      "铜封明壤元件": 30
+    },
+    "net": {
+      "重息壤": 48,
+      "灼铜零件": 6,
+      "优质芽针针剂": 3
+    },
+    "maintenance": [
+      60,
+      60
+    ],
+    "produced": 15,
+    "consumed": 15
+  },
+  "selected": 3,
+  "after": {
+    "devices": 389,
+    "pressure": 889,
+    "cap": 608,
+    "reserved": 216,
+    "available": 392,
+    "over": 0,
+    "effort": 10458,
+    "placements": 469,
+    "beltBridges": 71,
+    "pipeBridges": 13,
+    "adjacentBridges": 19,
+    "longestRun": 3,
+    "selfCrossings": 0,
+    "bends": 648,
+    "strokes": 976,
+    "tiles": 2414,
+    "detour": 350,
+    "singles": 26,
+    "doubles": 0,
+    "poles": 29,
+    "boxes": 30
+  },
+  "edges": 343,
+  "saved": 43,
+  "verified": [
+    7200,
+    7200
+  ]
+}

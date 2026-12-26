@@ -1,6 +1,6 @@
 # Endfield Blueprint · 终末地基建蓝图生成器
 
-[v1.1.0 更新说明](docs/releases/v1.1.0.md) · [AI 蓝图编辑器](references/editor.md) · [English](README_EN.md) · [让 AI 安装](#让-ai-自动安装) · [手动安装](#手动安装) · [调用示例](#调用-skill) · [示例蓝图](examples) · [参数与验收](references/usage.md) · [算法与测试](docs/architecture.md) · [MIT](LICENSE)
+[v1.2.0 更新说明](docs/releases/v1.2.0.md) · [武陵 389 版](city/武陵389/README.md) · [AI 蓝图编辑器](references/editor.md) · [English](README_EN.md) · [让 AI 安装](#让-ai-自动安装) · [手动安装](#手动安装) · [调用示例](#调用-skill) · [示例蓝图](examples) · [参数与验收](references/usage.md) · [算法与测试](docs/architecture.md) · [MIT](LICENSE)
 
 > **非官方声明**
 >
@@ -16,9 +16,27 @@
 
 这套产线预热 450 秒后，在一小时仿真中产出 **7,200 个息壤**。两台采种机各用 50 个锦草启动。双口暗管两路各供清水 90/min，单口供惰气 6/min。仿真假设外部供料和电力充足。
 
+## 设备额度与武陵单主城
+
+[389 名额版原生图](city/武陵389/blueprint.json) · [逐线施工](city/武陵389/逐线施工.html) · [改造清单](city/武陵389/局部改造.md) · [20 小时报告](city/武陵389/交易联测/report.json)
+
+武陵单主城实测设备计数从 432 降到 389，保留 80×80 场地、12 台天有洪炉、两台气转固和一台高容电池热能池。维护 7,200/7,200 次，三站逐时交易供料足额。「只看改动」先显示旧图拆除，再显示新图建造，分别记录进度。桥接与自交按方向标注。普通施工先铺主线、再装分汇流器、接支路，准入口最后安装。下载 HTML 到本地浏览器打开，首次开机请按 [供料和启动说明](city/武陵389/README.md) 操作。图外 216 个名额是测试预算，实际可用数请按玩家地图填写。
+
 ## 安装 Skill
 
 准备一个能读写本地文件、运行命令的 AI 客户端，例如 Codex 或 Claude Code。运行 `node --version` 确认 **Node.js 22 或更高版本**。基础规划和仿真无需安装其他依赖。只想用命令行可以[直接生成蓝图](#命令行生成第一张蓝图)。
+
+### 平台与环境检查
+
+优先下载 [Releases](https://github.com/feei-111/endfield-blueprint/releases/latest) 的 `endfield-blueprint.zip`。同一个安装包包含以下六种原生程序，按当前 Node.js 进程的平台与架构自动选择。GitHub 自动生成的 Source code 只有源码。
+
+| 系统 | x64 | ARM64 | CI 测试环境 |
+|---|---|---|---|
+| Windows | win32-x64 | win32-arm64 | Server 2025、Windows 11 ARM |
+| Linux | linux-x64 | linux-arm64 | Ubuntu 22.04，glibc |
+| macOS | darwin-x64 | darwin-arm64 | macOS 15，Intel 与 Apple Silicon |
+
+解压后进入含 `SKILL.md` 的目录运行 `node scripts/blueprint.mjs doctor --full`。查看 `native.available`、`cpSat.available` 和 `gpu.available`。基础 JS 可以单独运行。诊断会测试原生网格、用 CP-SAT 求解紫晶零件布局，并在有硬件时检查 GPU 计算回读。Windows ARM64 的 CI 测试无原生 OR-Tools 时的降级。GLIBC 以外的 Linux 发行版可按[源码构建说明](references/native-stages.md)自行编译。
 
 ### 让 AI 自动安装
 
@@ -28,7 +46,8 @@
 安装来源为 <仓库地址或本地路径>。
 请把 endfield-blueprint 安装为当前 AI 客户端的用户级 Skill，供我在多个项目中使用。
 如果是仓库地址，请下载仓库；如果是 ZIP，请先解压。找到含 SKILL.md 和 scripts/blueprint.mjs 的目录，
-把整个技能目录安装为 endfield-blueprint，保留 scripts、references、agents 和许可文件。
+把整个技能目录安装为 endfield-blueprint，保留 bin、scripts、references、native、agents 和许可文件。
+运行 node scripts/blueprint.mjs doctor。需要高密度重布或供电验收且 native.available 为 false 时，按 references/native-stages.md 排查。
 检查 Node.js 版本是否至少为 22。用安装后的脚本在当前工作区的新目录生成每分钟 30 个紫晶零件的蓝图，
 再执行 check 复测。告诉我安装路径、实际产量、施工图位置和下次调用方式。
 ```
@@ -168,16 +187,46 @@ node scripts/blueprint.mjs check output/parts-compact
 | [中容谷地电池](examples/中容谷地电池) | 15×14 | 6 | 90 kW | 直接达标 |
 | [高容谷地电池](examples/高容谷地电池) | 45×37 | 6 | 505 kW | 补料后达标 |
 
+## 已有图减设备和施工优化
+
+向 AI 描述下列需求即可。
+
+> 用 $endfield-blueprint 优化这份蓝图。地图已有设施占 216 个名额，锁定核心。先减少设备，再减少连桥、自交和转弯。保持原产量、原料边界及全部指定设备，输出新图和改动清单。
+
+原生程序通过 doctor 检查后，可以用下面的命令从旧版原图重新优化并短测，或复查随包提供的定稿。不同平台、迭代预算和种子会影响搜索结果。
+
+```sh
+BP=scripts/blueprint.mjs
+CITY=city/武陵389
+BASE=tests/fixtures/武陵主城-1.7-开发/高容联合/12炉
+node "$BP" trim "$BASE/short.json" output/trim "$CITY/trim-options.json"
+node "$BP" route-check "$CITY/routing"
+node "$BP" grid-check "$CITY/short.json" output/power
+```
+
+把 short.json 换为 grid.json 即可按 20 小时观测。逐时交易用 `python3 tools/ledger.py output/power` 核算，需要先生成 20 小时电网报告。区域、多基地和低开销查询见 [效率与区域验收](references/efficiency.md)。设备预算、删减及换口参数见 [施工优化](references/trim.md)。
+
 ## 可选求解器
 
-- **CP-SAT** 可联合求解小规模设备、供电和短线路布局。使用已装好 pip 的 Python 运行 `python3 -m pip install --target .python -r requirements.txt`。
+使用 Release 通用包可直接运行原生布局、供电与高密度路径优化。从源码构建需要 CMake 3.18+、C++20 和 JsonCpp 开发库。
+
+```sh
+cmake -S native -B native/build -DCMAKE_BUILD_TYPE=Release
+cmake --build native/build --config Release -j 4
+ctest --test-dir native/build -C Release --output-on-failure
+```
+
+[按阶段构建和复验](references/native-stages.md)
+
+
+- **CP-SAT** 可联合求解小规模设备、供电和短线路布局。可指定 `ENDFIELD_PYTHON` 为解释器路径。使用已装好 pip 的 Python 运行 `python3 -m pip install --target .python -r requirements.txt`。
 - **WebGPU** 用于批量摆位。若本地有兼容显卡和驱动，可运行 `npm ci --ignore-scripts --no-audit --no-fund` 安装 Node 绑定。用 `report.json` 中的 `search.gpu.evaluations` 核对实际参与次数。
 
 缺少以上依赖时仍可用 CPU 搜索和仿真。不同的设备、时间预算及可选求解器会影响结果。搜索得到的紧凑布局没有全局最小面积保证。
 
 ## 测试与打包
 
-在仓库根目录运行。未安装 OR-Tools 时会跳过依赖它的测试。
+完整测试在源码仓库根目录运行，需要先构建原生程序及安装 OR-Tools。
 
 ```sh
 npm test
@@ -185,7 +234,7 @@ node tools/check-examples.mjs
 python3 tools/package.py
 ```
 
-最后一条命令在 `dist/` 生成可单独安装的技能包和示例包。参见[构建说明](docs/architecture.md)与[性能数据](benchmarks)。
+最后一条命令在 `dist/` 生成含原生源码的技能包、基础示例包和武陵 389 单城包。CI 用 `--universal` 加入六种预编译程序。参见[构建说明](docs/architecture.md)与[性能数据](benchmarks)。
 
 ## 许可与致谢
 

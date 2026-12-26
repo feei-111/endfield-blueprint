@@ -1,0 +1,126 @@
+{
+  "stage": 2,
+  "pass": true,
+  "geometryPass": true,
+  "productionVerified": false,
+  "source": "../../v1.json",
+  "board": [
+    80,
+    80
+  ],
+  "options": {
+    "base": "wuling_protocol_core",
+    "targets": {
+      "重息壤": 48,
+      "灼铜零件": 6,
+      "优质芽针针剂": 3,
+      "铜封重装组件": 30,
+      "铜封明壤元件": 30,
+      "辉铜能量块": 60
+    },
+    "allWithin": [
+      80,
+      80
+    ],
+    "maxResources": {
+      "赤铜矿": 600,
+      "清水": "infinite",
+      "惰气": 80,
+      "息壤气": 250,
+      "沉积酸": "infinite",
+      "源矿": 600
+    },
+    "required": {
+      "magic_balancer_1_xiranite_enr": 5,
+      "magic_balancer_1_copper_enr": 1,
+      "gas_reactor_gas_copper_bright_clear_1": 1
+    },
+    "equipment": {
+      "recipe": "winder_equip_script_4_3",
+      "limit": 30
+    },
+    "board": [
+      80,
+      80
+    ],
+    "lock": [
+      "core"
+    ],
+    "attempts": 48,
+    "seconds": 30,
+    "seed": 107,
+    "islands": true,
+    "islandArea": 500,
+    "clearance": 12,
+    "gasClear": true
+  },
+  "network": {
+    "entities": 2527,
+    "devices": 387,
+    "tracks": 2140,
+    "edges": 328,
+    "formations": 6,
+    "outside": 332,
+    "occupied": 5851
+  },
+  "solver": {
+    "attempts": 48,
+    "beforeAccess": 73,
+    "connectivityTests": 14086,
+    "disconnected": 0,
+    "estimatedDistance": 2962,
+    "found": true,
+    "groups": 204,
+    "initialDistance": 3334,
+    "tests": 22648760,
+    "elapsedMs": 1199
+  },
+  "checks": {
+    "bounds": {
+      "x": 0,
+      "y": 0,
+      "width": 80,
+      "height": 80,
+      "area": 6400
+    },
+    "moved": 366,
+    "rotated": 126,
+    "locked": 1,
+    "placementErrors": 0,
+    "unpowered": 0,
+    "powered": 140,
+    "gas": 13,
+    "formations": 6,
+    "crossings": 30,
+    "slotLinks": 100,
+    "verifiedRoundTrip": true,
+    "pending": 291,
+    "direct": 37,
+    "reserved": 537,
+    "distance": 2962,
+    "limits": [
+      {
+        "name": "武陵城",
+        "deviceCount": 320,
+        "pressure": 387,
+        "deviceCountContributingBaseIds": [
+          "wuling_protocol_core"
+        ],
+        "pressureContributingBaseIds": [
+          "wuling_protocol_core"
+        ],
+        "id": "map02_lv002",
+        "deviceCountLimit": 608,
+        "pressureLimit": 1280
+      }
+    ],
+    "outside": 0,
+    "disconnected": 0,
+    "disconnectedIds": []
+  },
+  "nextStage": {
+    "pendingRouting": 291,
+    "directConnections": 37,
+    "routeWork": "phase-3"
+  }
+}

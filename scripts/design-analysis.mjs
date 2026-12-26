@@ -141,7 +141,8 @@ export async function measure(s,settings=conditions([s])){
         const supply=sum([...new Set(suppliers.map(l=>l.from))].map(x=>byId.get(x)?.outputs.find(t=>t.itemId===f.itemId)?.perMinute??0));
         if(actual+1e-4<need&&d.idle>0){
           const links=(suppliers.length?suppliers:incoming).map(l=>({line:l.id,port:l.in,from:l.from,out:l.out}));
-          flag(suppliers.some(l=>source(b.entities[l.from]))?'raw-shortage':'input-wait',{device:id,itemId:f.itemId,actual,need,links});
+          const conflict=links.find(l=>issues.some(t=>t.code==='port-conflict'&&t.line===l.line));
+          if(!conflict)flag(suppliers.some(l=>source(b.entities[l.from]))?'raw-shortage':'input-wait',{device:id,itemId:f.itemId,actual,need,links});
           if(suppliers.length&&supply<need-1e-4)flag('capacity-mismatch',{device:id,itemId:f.itemId,supply,need,links});
         }
       }
@@ -194,7 +195,7 @@ export async function measure(s,settings=conditions([s])){
       flag('required-recipe',{name,required});
     }
   }
-  const pass=!invalid&&E.meetsProductionTargets(p.request,run)&&E.meetsOperatingLimits(ctx.supplyAudit,run)
+  const pass=!invalid&&run.status==='completed'&&duration===observe&&!run.diagnostics.some(t=>t.severity==='error')&&E.meetsProductionTargets(p.request,run)&&E.meetsOperatingLimits(ctx.supplyAudit,run)
     &&E.meetsReactorProduction(r,{seed:{network:{nodes:ctx.nodes}}},run)&&
     ctx.run.probes.filter(x=>x.id.startsWith('oven:')).every(x=>{
       const target=targets.find(y=>y.itemId===x.itemId);

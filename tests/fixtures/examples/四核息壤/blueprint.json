@@ -1,0 +1,2029 @@
+{
+  "schemaVersion": 7,
+  "blueprintId": "9d50f71e-5458-4bda-a331-576fe70a20e6",
+  "version": "",
+  "name": "息壤 120/min",
+  "description": "范围：28 × 15\n存取线：无需接入，协议储存箱自动入仓\n供电：接入外部电网\n双口暗管供清水，单口暗管供惰气。每台采种机预置 50 个锦草。",
+  "baseId": "wuling_protocol_core",
+  "initialGridPoint": {
+    "x": 0,
+    "y": 0
+  },
+  "entities": {
+    "oven0": {
+      "id": "oven0",
+      "definitionId": "xiranite_oven_1",
+      "position": {
+        "x": 8,
+        "y": 1
+      },
+      "rotation": 180,
+      "config": {},
+      "tags": []
+    },
+    "oven1": {
+      "id": "oven1",
+      "definitionId": "xiranite_oven_1",
+      "position": {
+        "x": 8,
+        "y": 9
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "furnace0": {
+      "id": "furnace0",
+      "definitionId": "furnance_1",
+      "position": {
+        "x": 9,
+        "y": 6
+      },
+      "rotation": 270,
+      "config": {},
+      "tags": []
+    },
+    "seed0": {
+      "id": "seed0",
+      "definitionId": "seedcol_1",
+      "position": {
+        "x": 1,
+        "y": 0
+      },
+      "rotation": 90,
+      "config": {
+        "storageSlotGroups[0].slots[0].initialItemType": "item_plant_grass_1",
+        "storageSlotGroups[0].slots[0].initialCount": 50
+      },
+      "tags": []
+    },
+    "plant0": {
+      "id": "plant0",
+      "definitionId": "planter_1_liquid",
+      "position": {
+        "x": 1,
+        "y": 5
+      },
+      "rotation": 270,
+      "config": {},
+      "tags": []
+    },
+    "box0": {
+      "id": "box0",
+      "definitionId": "storager_1",
+      "position": {
+        "x": 3,
+        "y": 12
+      },
+      "rotation": 90,
+      "config": {
+        "channelRecipes": {
+          "warehouse_submit": "r_warehouse_submit"
+        }
+      },
+      "tags": []
+    },
+    "post0": {
+      "id": "post0",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 7,
+        "y": 7
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "oven2": {
+      "id": "oven2",
+      "definitionId": "xiranite_oven_1",
+      "position": {
+        "x": 15,
+        "y": 1
+      },
+      "rotation": 180,
+      "config": {},
+      "tags": []
+    },
+    "oven3": {
+      "id": "oven3",
+      "definitionId": "xiranite_oven_1",
+      "position": {
+        "x": 14,
+        "y": 9
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "furnace1": {
+      "id": "furnace1",
+      "definitionId": "furnance_1",
+      "position": {
+        "x": 17,
+        "y": 6
+      },
+      "rotation": 90,
+      "config": {},
+      "tags": []
+    },
+    "seed1": {
+      "id": "seed1",
+      "definitionId": "seedcol_1",
+      "position": {
+        "x": 22,
+        "y": 0
+      },
+      "rotation": 270,
+      "config": {
+        "storageSlotGroups[0].slots[0].initialItemType": "item_plant_grass_1",
+        "storageSlotGroups[0].slots[0].initialCount": 50
+      },
+      "tags": []
+    },
+    "plant1": {
+      "id": "plant1",
+      "definitionId": "planter_1_liquid",
+      "position": {
+        "x": 22,
+        "y": 6
+      },
+      "rotation": 90,
+      "config": {},
+      "tags": []
+    },
+    "box1": {
+      "id": "box1",
+      "definitionId": "storager_1",
+      "position": {
+        "x": 20,
+        "y": 12
+      },
+      "rotation": 270,
+      "config": {
+        "channelRecipes": {
+          "warehouse_submit": "r_warehouse_submit"
+        }
+      },
+      "tags": []
+    },
+    "post1": {
+      "id": "post1",
+      "definitionId": "power_diffuser_1",
+      "position": {
+        "x": 19,
+        "y": 9
+      },
+      "rotation": 0,
+      "config": {},
+      "tags": []
+    },
+    "diffuser0": {
+      "id": "diffuser0",
+      "definitionId": "vaporizer_1",
+      "position": {
+        "x": 13,
+        "y": 6
+      },
+      "rotation": 90,
+      "config": {},
+      "tags": []
+    },
+    "gas0": {
+      "id": "gas0",
+      "definitionId": "udpipe_unloader_1",
+      "position": {
+        "x": 0,
+        "y": 11
+      },
+      "rotation": 270,
+      "config": {
+        "storageSlotGroups[0].slots[0].ignoreStock": true
+      },
+      "tags": []
+    },
+    "water0": {
+      "id": "water0",
+      "definitionId": "udpipe_unloader_2",
+      "position": {
+        "x": 23,
+        "y": 12
+      },
+      "rotation": 270,
+      "config": {
+        "storageSlotGroups[0].slots[0].ignoreStock": true
+      },
+      "tags": []
+    },
+    "belt37": {
+      "id": "belt37",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 6,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt38": {
+      "id": "belt38",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 7,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt39": {
+      "id": "belt39",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 8,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt50": {
+      "id": "belt50",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 19,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt51": {
+      "id": "belt51",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 20,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt52": {
+      "id": "belt52",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 21,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt67": {
+      "id": "belt67",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 6,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt82": {
+      "id": "belt82",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 21,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt97": {
+      "id": "belt97",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 6,
+        "y": 2
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt112": {
+      "id": "belt112",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 21,
+        "y": 2
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt127": {
+      "id": "belt127",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 6,
+        "y": 3
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt142": {
+      "id": "belt142",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 21,
+        "y": 3
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt151": {
+      "id": "belt151",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 0,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt157": {
+      "id": "belt157",
+      "definitionId": "log_connector",
+      "rotation": 0,
+      "position": {
+        "x": 6,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt158": {
+      "id": "belt158",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 7,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt171": {
+      "id": "belt171",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 20,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt172": {
+      "id": "belt172",
+      "definitionId": "log_connector",
+      "rotation": 0,
+      "position": {
+        "x": 21,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt178": {
+      "id": "belt178",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 27,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt181": {
+      "id": "belt181",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 0,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt187": {
+      "id": "belt187",
+      "definitionId": "log_connector",
+      "rotation": 0,
+      "position": {
+        "x": 6,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt188": {
+      "id": "belt188",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 7,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt201": {
+      "id": "belt201",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 20,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt202": {
+      "id": "belt202",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 21,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt208": {
+      "id": "belt208",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 27,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt217": {
+      "id": "belt217",
+      "definitionId": "log_connector",
+      "rotation": 0,
+      "position": {
+        "x": 6,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt218": {
+      "id": "belt218",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 7,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt219": {
+      "id": "belt219",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 8,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt223": {
+      "id": "belt223",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 12,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt227": {
+      "id": "belt227",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 16,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt231": {
+      "id": "belt231",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 20,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt232": {
+      "id": "belt232",
+      "definitionId": "log_connector",
+      "rotation": 0,
+      "position": {
+        "x": 21,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt238": {
+      "id": "belt238",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 27,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt247": {
+      "id": "belt247",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 6,
+        "y": 7
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt262": {
+      "id": "belt262",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 21,
+        "y": 7
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt277": {
+      "id": "belt277",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 6,
+        "y": 8
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt283": {
+      "id": "belt283",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 12,
+        "y": 8
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt287": {
+      "id": "belt287",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 16,
+        "y": 8
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt291": {
+      "id": "belt291",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 20,
+        "y": 8
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt292": {
+      "id": "belt292",
+      "definitionId": "log_connector",
+      "rotation": 0,
+      "position": {
+        "x": 21,
+        "y": 8
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt307": {
+      "id": "belt307",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 6,
+        "y": 9
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt322": {
+      "id": "belt322",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 21,
+        "y": 9
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt337": {
+      "id": "belt337",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 6,
+        "y": 10
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt352": {
+      "id": "belt352",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 21,
+        "y": 10
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt367": {
+      "id": "belt367",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 6,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt380": {
+      "id": "belt380",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 19,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt381": {
+      "id": "belt381",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 20,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt382": {
+      "id": "belt382",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 21,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt397": {
+      "id": "belt397",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 6,
+        "y": 12
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt410": {
+      "id": "belt410",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 19,
+        "y": 12
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt457": {
+      "id": "belt457",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 6,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt458": {
+      "id": "belt458",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 7,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt459": {
+      "id": "belt459",
+      "definitionId": "belt_turn_cw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 8,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt469": {
+      "id": "belt469",
+      "definitionId": "belt_turn_ccw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 18,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "belt470": {
+      "id": "belt470",
+      "definitionId": "belt_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 19,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe38": {
+      "id": "pipe38",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 7,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe39": {
+      "id": "pipe39",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 8,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe40": {
+      "id": "pipe40",
+      "definitionId": "pipe_admission",
+      "rotation": 270,
+      "position": {
+        "x": 9,
+        "y": 0
+      },
+      "config": {
+        "portGroups[0].ports[0].admissionRule": {
+          "itemId": "item_gas_inert",
+          "limit": null,
+          "perMinuteLimit": 6
+        }
+      },
+      "tags": []
+    },
+    "pipe41": {
+      "id": "pipe41",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 10,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe42": {
+      "id": "pipe42",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 11,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe43": {
+      "id": "pipe43",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 12,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe44": {
+      "id": "pipe44",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 13,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe45": {
+      "id": "pipe45",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 14,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe46": {
+      "id": "pipe46",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 15,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe47": {
+      "id": "pipe47",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 16,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe48": {
+      "id": "pipe48",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 17,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe49": {
+      "id": "pipe49",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 18,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe50": {
+      "id": "pipe50",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 19,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe51": {
+      "id": "pipe51",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 20,
+        "y": 0
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe68": {
+      "id": "pipe68",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 7,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe74": {
+      "id": "pipe74",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 13,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe75": {
+      "id": "pipe75",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 14,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe81": {
+      "id": "pipe81",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 20,
+        "y": 1
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe98": {
+      "id": "pipe98",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 7,
+        "y": 2
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe104": {
+      "id": "pipe104",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 13,
+        "y": 2
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe105": {
+      "id": "pipe105",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 14,
+        "y": 2
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe111": {
+      "id": "pipe111",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 20,
+        "y": 2
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe128": {
+      "id": "pipe128",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 7,
+        "y": 3
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe134": {
+      "id": "pipe134",
+      "definitionId": "pipe_connector",
+      "rotation": 0,
+      "position": {
+        "x": 13,
+        "y": 3
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe135": {
+      "id": "pipe135",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 14,
+        "y": 3
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe141": {
+      "id": "pipe141",
+      "definitionId": "pipe_splitter",
+      "rotation": 180,
+      "position": {
+        "x": 20,
+        "y": 3
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe158": {
+      "id": "pipe158",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 7,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe164": {
+      "id": "pipe164",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 13,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe171": {
+      "id": "pipe171",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 20,
+        "y": 4
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe188": {
+      "id": "pipe188",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 7,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe194": {
+      "id": "pipe194",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 13,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe195": {
+      "id": "pipe195",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 14,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe201": {
+      "id": "pipe201",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 20,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe202": {
+      "id": "pipe202",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 21,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe203": {
+      "id": "pipe203",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 22,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe204": {
+      "id": "pipe204",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 23,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe205": {
+      "id": "pipe205",
+      "definitionId": "pipe_splitter",
+      "rotation": 90,
+      "position": {
+        "x": 24,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe206": {
+      "id": "pipe206",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 25,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe207": {
+      "id": "pipe207",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 26,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe208": {
+      "id": "pipe208",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 27,
+        "y": 5
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe217": {
+      "id": "pipe217",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 6,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe218": {
+      "id": "pipe218",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 7,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe238": {
+      "id": "pipe238",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 27,
+        "y": 6
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe247": {
+      "id": "pipe247",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 6,
+        "y": 7
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe268": {
+      "id": "pipe268",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 27,
+        "y": 7
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe277": {
+      "id": "pipe277",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 6,
+        "y": 8
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe298": {
+      "id": "pipe298",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 27,
+        "y": 8
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe307": {
+      "id": "pipe307",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 6,
+        "y": 9
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe328": {
+      "id": "pipe328",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 27,
+        "y": 9
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe332": {
+      "id": "pipe332",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 1,
+        "y": 10
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe333": {
+      "id": "pipe333",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 2,
+        "y": 10
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe334": {
+      "id": "pipe334",
+      "definitionId": "pipe_connector",
+      "rotation": 0,
+      "position": {
+        "x": 3,
+        "y": 10
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe335": {
+      "id": "pipe335",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 4,
+        "y": 10
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe336": {
+      "id": "pipe336",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 5,
+        "y": 10
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe337": {
+      "id": "pipe337",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 6,
+        "y": 10
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe358": {
+      "id": "pipe358",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 27,
+        "y": 10
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe364": {
+      "id": "pipe364",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 3,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe365": {
+      "id": "pipe365",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 4,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe366": {
+      "id": "pipe366",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 5,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe367": {
+      "id": "pipe367",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 6,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe368": {
+      "id": "pipe368",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 7,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe374": {
+      "id": "pipe374",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 13,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe380": {
+      "id": "pipe380",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 19,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe381": {
+      "id": "pipe381",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 20,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe382": {
+      "id": "pipe382",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 21,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe383": {
+      "id": "pipe383",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 22,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe384": {
+      "id": "pipe384",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 23,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe385": {
+      "id": "pipe385",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 24,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe387": {
+      "id": "pipe387",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 26,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe388": {
+      "id": "pipe388",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 27,
+        "y": 11
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe397": {
+      "id": "pipe397",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 6,
+        "y": 12
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe398": {
+      "id": "pipe398",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 7,
+        "y": 12
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe404": {
+      "id": "pipe404",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 13,
+        "y": 12
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe410": {
+      "id": "pipe410",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 19,
+        "y": 12
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe427": {
+      "id": "pipe427",
+      "definitionId": "pipe_splitter",
+      "rotation": 180,
+      "position": {
+        "x": 6,
+        "y": 13
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe428": {
+      "id": "pipe428",
+      "definitionId": "pipe_turn_ccw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 7,
+        "y": 13
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe434": {
+      "id": "pipe434",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 13,
+        "y": 13
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe440": {
+      "id": "pipe440",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 90,
+      "position": {
+        "x": 19,
+        "y": 13
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe457": {
+      "id": "pipe457",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 0,
+      "position": {
+        "x": 6,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe458": {
+      "id": "pipe458",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 7,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe459": {
+      "id": "pipe459",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 8,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe460": {
+      "id": "pipe460",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 9,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe461": {
+      "id": "pipe461",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 10,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe462": {
+      "id": "pipe462",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 11,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe463": {
+      "id": "pipe463",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 12,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe464": {
+      "id": "pipe464",
+      "definitionId": "pipe_splitter",
+      "rotation": 90,
+      "position": {
+        "x": 13,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe465": {
+      "id": "pipe465",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 14,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe466": {
+      "id": "pipe466",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 15,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe467": {
+      "id": "pipe467",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 16,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe468": {
+      "id": "pipe468",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 17,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe469": {
+      "id": "pipe469",
+      "definitionId": "pipe_straight_1x1",
+      "rotation": 180,
+      "position": {
+        "x": 18,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    },
+    "pipe470": {
+      "id": "pipe470",
+      "definitionId": "pipe_turn_cw_1x1",
+      "rotation": 270,
+      "position": {
+        "x": 19,
+        "y": 14
+      },
+      "config": {},
+      "tags": []
+    }
+  },
+  "entityOrder": [
+    "oven0",
+    "oven1",
+    "furnace0",
+    "seed0",
+    "plant0",
+    "box0",
+    "post0",
+    "oven2",
+    "oven3",
+    "furnace1",
+    "seed1",
+    "plant1",
+    "box1",
+    "post1",
+    "diffuser0",
+    "gas0",
+    "water0",
+    "belt37",
+    "belt38",
+    "belt39",
+    "belt50",
+    "belt51",
+    "belt52",
+    "belt67",
+    "belt82",
+    "belt97",
+    "belt112",
+    "belt127",
+    "belt142",
+    "belt151",
+    "belt157",
+    "belt158",
+    "belt171",
+    "belt172",
+    "belt178",
+    "belt181",
+    "belt187",
+    "belt188",
+    "belt201",
+    "belt202",
+    "belt208",
+    "belt217",
+    "belt218",
+    "belt219",
+    "belt223",
+    "belt227",
+    "belt231",
+    "belt232",
+    "belt238",
+    "belt247",
+    "belt262",
+    "belt277",
+    "belt283",
+    "belt287",
+    "belt291",
+    "belt292",
+    "belt307",
+    "belt322",
+    "belt337",
+    "belt352",
+    "belt367",
+    "belt380",
+    "belt381",
+    "belt382",
+    "belt397",
+    "belt410",
+    "belt457",
+    "belt458",
+    "belt459",
+    "belt469",
+    "belt470",
+    "pipe38",
+    "pipe39",
+    "pipe40",
+    "pipe41",
+    "pipe42",
+    "pipe43",
+    "pipe44",
+    "pipe45",
+    "pipe46",
+    "pipe47",
+    "pipe48",
+    "pipe49",
+    "pipe50",
+    "pipe51",
+    "pipe68",
+    "pipe74",
+    "pipe75",
+    "pipe81",
+    "pipe98",
+    "pipe104",
+    "pipe105",
+    "pipe111",
+    "pipe128",
+    "pipe134",
+    "pipe135",
+    "pipe141",
+    "pipe158",
+    "pipe164",
+    "pipe171",
+    "pipe188",
+    "pipe194",
+    "pipe195",
+    "pipe201",
+    "pipe202",
+    "pipe203",
+    "pipe204",
+    "pipe205",
+    "pipe206",
+    "pipe207",
+    "pipe208",
+    "pipe217",
+    "pipe218",
+    "pipe238",
+    "pipe247",
+    "pipe268",
+    "pipe277",
+    "pipe298",
+    "pipe307",
+    "pipe328",
+    "pipe332",
+    "pipe333",
+    "pipe334",
+    "pipe335",
+    "pipe336",
+    "pipe337",
+    "pipe358",
+    "pipe364",
+    "pipe365",
+    "pipe366",
+    "pipe367",
+    "pipe368",
+    "pipe374",
+    "pipe380",
+    "pipe381",
+    "pipe382",
+    "pipe383",
+    "pipe384",
+    "pipe385",
+    "pipe387",
+    "pipe388",
+    "pipe397",
+    "pipe398",
+    "pipe404",
+    "pipe410",
+    "pipe427",
+    "pipe428",
+    "pipe434",
+    "pipe440",
+    "pipe457",
+    "pipe458",
+    "pipe459",
+    "pipe460",
+    "pipe461",
+    "pipe462",
+    "pipe463",
+    "pipe464",
+    "pipe465",
+    "pipe466",
+    "pipe467",
+    "pipe468",
+    "pipe469",
+    "pipe470"
+  ],
+  "slotLinks": [
+    {
+      "id": "supply-gas0",
+      "linkType": "share-all",
+      "source": {
+        "entityId": "gas0",
+        "storageSlotGroupId": "unloader_buffer",
+        "slotId": "slot_1"
+      },
+      "target": {
+        "entityId": "warehouse",
+        "storageSlotGroupId": "warehouse",
+        "slotId": "item_gas_inert"
+      }
+    },
+    {
+      "id": "supply-water0",
+      "linkType": "share-all",
+      "source": {
+        "entityId": "water0",
+        "storageSlotGroupId": "unloader_buffer",
+        "slotId": "slot_1"
+      },
+      "target": {
+        "entityId": "warehouse",
+        "storageSlotGroupId": "warehouse",
+        "slotId": "item_liquid_water"
+      }
+    }
+  ],
+  "regions": [],
+  "createdAt": "2026-12-24T13:13:07.414Z",
+  "updatedAt": "2026-12-24T13:13:07.414Z"
+}
