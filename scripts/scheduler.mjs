@@ -10,7 +10,7 @@ export function capacity(spec,attempts,evaluations){
   return {limit,initial};
 }
 
-export async function dispatch({limit,initial,deadline,next,run,collect,verify,compare,improves,stats}){
+export async function dispatch({limit,initial,deadline,next,run,collect,verify,compare,improves,stats,freeMemory=freemem}){
   const started=performance.now();
   const tune=new PlannerAutomaticConcurrency(limit,started,0,initial);
   const pending=new Map(),ready=[];
@@ -68,7 +68,7 @@ export async function dispatch({limit,initial,deadline,next,run,collect,verify,c
       }
       const old=tune.target;
       tune.observe({at:now,evaluations,activeWorkers:active,pendingVerifications:ready.length,
-        busyMs,lagMs:peakLag,pressure:freemem()<256*2**20?'critical':'nominal'});
+        busyMs,lagMs:peakLag,pressure:freeMemory()<256*2**20?'critical':'nominal'});
       peakLag=0;
       if(old!==tune.target)stats.changes.push({ms:Math.round(now-started),target:tune.target});
       active-=cost;

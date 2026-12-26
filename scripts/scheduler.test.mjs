@@ -5,22 +5,22 @@ import {prepare} from './planning.mjs';
 import {search} from './search.mjs';
 import {assemble} from './modules.mjs';
 import {decode,simulate,inspect} from './verify.mjs';
-import {setTimeout as wait} from 'node:timers/promises';
 
 test('有空线程即补任务，长回放占用并发额度，使用已验收候选',async()=>{
   let i=0,slowDone=false,refilled=false,active=0,peak=0;
+  // Exercise normal refilling independently of runner memory pressure and timer jitter.
+  const {promise:secondSlotUsed,resolve:releaseFirst}=Promise.withResolvers();
   const stats={},completed=[],verified=[];
   const run=async(slot,index)=>{
     active++;
     peak=Math.max(peak,active);
-    if(index===2)refilled=!slowDone;
-    await wait(index===0?50:1);
-    if(index===0)slowDone=true;
+    if(index===0){await secondSlotUsed;slowDone=true;}
+    if(index===2){refilled=!slowDone;releaseFirst();}
     active--;
     if(index===2)return {saved:'a',context:{run:{observationSeconds:600}}};
     return {evaluations:7};
   };
-  await dispatch({initial:2,limit:2,deadline:Date.now()+3000,stats,run,
+  await dispatch({initial:2,limit:2,deadline:Date.now()+3000,stats,run,freeMemory:()=>2**30,
     next:()=>i<5?i++:null,collect:(r,id)=>completed.push(id),
     verify:async(r,cost)=>{assert.equal(cost,2);assert.equal(active,0);verified.push(r.saved);},
     compare:()=>0,improves:()=>true});
@@ -31,6 +31,16 @@ test('有空线程即补任务，长回放占用并发额度，使用已验收�
   assert.deepEqual(completed.sort(),[0,1,2,3,4]);
   assert.deepEqual(verified,['a']);
   assert.deepEqual(capacity({workers:1},8,50000),{limit:1,initial:1});
+});
+
+test('低内存时收缩并发，剩余任务继续完成',async()=>{
+  let i=0;
+  const stats={};
+  await dispatch({initial:2,limit:2,deadline:Date.now()+3000,stats,freeMemory:()=>0,
+    next:()=>i<4?i++:null,run:async()=>({evaluations:1}),collect:()=>{}});
+  assert.equal(stats.changes[0].target,1);
+  assert.equal(stats.completed,4);
+  assert.equal(stats.refills,0);
 });
 
 test('已到时间上限不再派发任务，拒绝无效优化开关',async()=>{
