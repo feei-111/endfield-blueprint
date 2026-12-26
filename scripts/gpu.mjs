@@ -2,6 +2,13 @@
 import {MessageChannel} from 'node:worker_threads';
 import {PlannerGpuLayout,PlannerGpuLayoutQueue} from './engine.mjs';
 
+export function hardwareAdapter(info){
+  if(!info||info.isFallbackAdapter)return false;
+  const name=[info.vendor,info.device,info.architecture,info.description].join(' ');
+  // Some Dawn backends report WARP as a non-fallback adapter.
+  return !/microsoft[ -]basic[ -]render[ -]driver|swiftshader|llvmpipe|lavapipe|\bwarp\b/i.test(name);
+}
+
 export async function openGPU(log) {
   let timer;
   try {
@@ -17,7 +24,7 @@ export async function openGPU(log) {
       gpu.requestAdapter({powerPreference:'high-performance'}),
       new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('等待显卡超时')),3000);})
     ]);
-    if(!adapter || adapter.info.isFallbackAdapter)throw Error('硬件 WebGPU 不可用');
+    if(!adapter || !hardwareAdapter(adapter.info))throw Error('硬件 WebGPU 不可用');
     const {vendor,device,description,architecture}=adapter.info;
     log.adapter=device||description||[vendor,architecture].join(' ');
     const backend=new PlannerGpuLayout(adapter);

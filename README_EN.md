@@ -20,7 +20,7 @@ Use an AI client that can read and write local files and run commands, such as C
 
 Use [endfield-blueprint.zip from Releases](https://github.com/feei-111/endfield-blueprint/releases/latest). It bundles native solvers for Windows, Linux (glibc) and macOS, each on x64 and ARM64. The CLI selects the binary matching the Node.js process. GitHub source archives require a local build for native features.
 
-Run `node scripts/blueprint.mjs doctor --full` in the extracted folder. Check `native.available`, `cpSat.available` and `gpu.available` separately. The checks run a grid audit, a small CP-SAT problem and a WebGPU layout with readback when available. CI tests Ubuntu 22.04, Windows Server 2025, Windows 11 ARM and macOS 15. Windows ARM64 tests the fallback without OR-Tools. To override Python detection, set `ENDFIELD_PYTHON` to the interpreter path.
+Run `node scripts/blueprint.mjs doctor --full` in the extracted folder. Check `native.available`, `cpSat.available` and `gpu.available` separately. The checks run a grid audit, a small CP-SAT problem and a WebGPU layout with readback when available. CI tests Ubuntu 22.04, Windows Server 2025, Windows 11 ARM and macOS 15 (Intel) and 26 (Apple Silicon). Windows ARM64 tests the fallback without OR-Tools. To override Python detection, set `ENDFIELD_PYTHON` to the interpreter path.
 
 ### Ask your AI assistant to install it
 

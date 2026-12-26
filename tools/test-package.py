@@ -28,7 +28,8 @@ with TemporaryDirectory(prefix="终末地 安装 ") as tmp:
 
     status = run("doctor")
     assert status["platform"] == platform and status["native"]["available"], status
-    assert Path(status["native"]["path"]).parent == skill / "bin" / platform, status
+    expected = "endfield-geometry.exe" if platform.startswith("win32-") else "endfield-geometry"
+    assert Path(status["native"]["path"]).samefile(skill / "bin" / platform / expected), status
     assert not status["cpSat"]["available"]
     spec = cwd / "生产 需求.json"
     spec.write_text('{"targets":{"紫晶零件":30},"gpu":"on"}', encoding="utf-8-sig")

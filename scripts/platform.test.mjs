@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {basename,join} from 'node:path';
 import {nativePaths,pythonCandidates,detectPython} from './platform.mjs';
-import {probeGPU} from './gpu.mjs';
+import {hardwareAdapter,probeGPU} from './gpu.mjs';
 
 test('原生程序按正在运行的 Node 进程选择平台、架构和扩展名',()=>{
   for(const os of ['linux','darwin','win32'])for(const arch of ['arm64','x64']){
@@ -23,6 +23,9 @@ test('自动选择 Python 3，显式覆盖失败时不偷偷改用其他解释�
 });
 
 test('WebGPU 缺失及无效回读不会报成实际加速',async()=>{
+  for(const device of ['microsoft-basic-render-driver','Microsoft Basic Render Driver','SwiftShader','llvmpipe'])
+    assert.equal(hardwareAdapter({device,isFallbackAdapter:false}),false);
+  assert.equal(hardwareAdapter({device:'nvidia-geforce-rtx-5070-ti-laptop-gpu'}),true);
   const missing=await probeGPU(async log=>{log.fallbackReason='offline';return null;});
   assert.equal(missing.available,false);
   assert.equal(missing.fallbackReason,'offline');

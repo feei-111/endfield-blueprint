@@ -34,7 +34,7 @@
 |---|---|---|---|
 | Windows | win32-x64 | win32-arm64 | Server 2025、Windows 11 ARM |
 | Linux | linux-x64 | linux-arm64 | Ubuntu 22.04，glibc |
-| macOS | darwin-x64 | darwin-arm64 | macOS 15，Intel 与 Apple Silicon |
+| macOS | darwin-x64 | darwin-arm64 | macOS 15 Intel、macOS 26 Apple Silicon |
 
 解压后进入含 `SKILL.md` 的目录运行 `node scripts/blueprint.mjs doctor --full`。查看 `native.available`、`cpSat.available` 和 `gpu.available`。基础 JS 可以单独运行。诊断会测试原生网格、用 CP-SAT 求解紫晶零件布局，并在有硬件时检查 GPU 计算回读。Windows ARM64 的 CI 测试无原生 OR-Tools 时的降级。GLIBC 以外的 Linux 发行版可按[源码构建说明](references/native-stages.md)自行编译。
 
